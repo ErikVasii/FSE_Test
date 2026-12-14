@@ -23,12 +23,12 @@ Bienvenue aux travaux pratiques de MEC8470. Ce site contient l'énoncé de chaqu
 
 Les travaux pratiques comptent pour **35 %** de la note finale :
 
-- 20 % : oraux ;
-- 15 % : examen de laboratoire.
+- 20 % : oraux pendant les séances ;
+- 15 % : oral final, à la fin de la session.
 
 ## Oraux
 
-L'évaluation des TP se fait par des oraux. La section **Préparer l'oral**, à la fin de chaque page, indique les points à maîtriser. Gardez vos fichiers d'instructions et vos fichiers de résultats : ils servent de support à l'oral.
+L'évaluation des TP se fait uniquement par des oraux : des oraux pendant les séances, puis un oral final à la fin de la session. La section **Préparer l'oral**, à la fin de chaque page, indique les points à maîtriser. Gardez vos fichiers d'instructions et vos fichiers de résultats : ils servent de support à l'oral.
 
 ## Conseils pour réussir
 
