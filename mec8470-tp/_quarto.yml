@@ -6,7 +6,6 @@ project:
     - CREDITS.md
   resources:
     - "**/fichiers-etudiants/*"   # fichiers téléchargeables (.dat, .txt, .xlsx)
-    - "**/donnees/*.csv"          # données lues par les pages interactives
 
 lang: fr
 

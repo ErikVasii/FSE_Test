@@ -23,7 +23,7 @@ $
 $ Note : toutes les valeurs numeriques de ce fichier sont exprimees dans le systeme [N,mm,s]
 $
 $ ### NOEUDS ###
-$ Note : position des noeuds 14, 22, 23, 24, 25, 26, 27 a modifier en fonction de votre numero d'equipe
+$ Note : position des noeuds 14, 22, 23, 24, 25, 26, 27 a modifier selon L1 = 2600 mm et L2 = 2300 mm
 GRID, 11, , 0.0,    -480.0, 0.0, , 126,
 GRID, 12, , 0.0,    0.0,    0.0, , 126,
 GRID, 13, , 0.0,    915.0,  0.0, , 126,
@@ -50,11 +50,11 @@ MAT1, 1, 200.0+3, , 0.3, 7.85-9,
     , 180.0, 180.0,  90.0,
 $
 $ ### PROPRIETES DE SECTION ###
-$ Note : commandes PBAR 11 et 12 a modifier en fonction de votre numero d'equipe
+$ Note : commandes PBAR 11 et 12 a modifier (valeurs actuelles : design original, 2 MC 460 X 86)
 $ ---
 $ PBAR 10 : 2 MC 460 X 86 + 2 plaques de recouvrement (Bogie)
-$ PBAR 11 : 2 MC 460 X ?? (Sans masse non structurale)
-$ PBAR 12 : 2 MC 460 X ?? (Avec masse non structurale)
+$ PBAR 11 : 2 MC 460 X 77.2 (Sans masse non structurale)
+$ PBAR 12 : 2 MC 460 X 77.2 (Avec masse non structurale)
 $ PBAR 13 : W 460 X 128
 $ PBAR 14 : S 460 X 81
 $ PBAR 15 : S 460 X 81 sur le plan de symetrie

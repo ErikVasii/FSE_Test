@@ -42,7 +42,7 @@ from _tp1 import *
 
 # Mise en situation
 
-On étudie le bouclier anti-radiation présenté dans la [page du TP1](index.qmd) : géométrie, sections, conditions aux limites et chargement. Cette séance commence par le modèle de **votre** variante du design (exercice A), appelé ensuite « configuration initiale ».
+On étudie le bouclier anti-radiation présenté dans la [page du TP1](index.qmd) : géométrie, sections, conditions aux limites et chargement. Cette séance commence par le modèle du design étudié (exercice A), appelé ensuite « configuration initiale ».
 
 On étudie ensuite trois défaillances de la jonction entre les poutres 15 et 2, au nœud 13 (exercices B à D). Ces situations pourraient survenir si les deux poutres étaient boulonnées et que le joint perdait de son efficacité (@fig-joint). Ce sont parmi les pires scénarios : cette zone est la plus sollicitée de la structure, à la fois en flexion et en torsion.
 
@@ -62,9 +62,9 @@ On étudie ensuite trois défaillances de la jonction entre les poutres 15 et 2,
 
 ## Données de référence
 
-Valeurs de votre équipe :
+Valeurs du design étudié :
 
-{{< include _ref-equipe.qmd >}}
+{{< include _ref-donnees.qmd >}}
 
 {{< include _ref-maillage.qmd >}}
 
@@ -188,14 +188,14 @@ format_carte("SPC1")
 
 :::
 
-## Étape 2 – Exercice A : modèle de votre variante
+## Étape 2 – Exercice A : modèle du design étudié
 
 Apportez au fichier de départ les modifications suivantes :
 
 1. Corrigez, au besoin, le module de Young dans la carte `MAT1`.
 2. Corrigez la position du nœud 14 pour tenir compte de la longueur $L_1$.
 3. Corrigez les positions des nœuds 22 à 27 pour tenir compte de la longueur $L_2$. Placez le nœud 22 à mi-chemin des nœuds 21 et 23.
-4. Modifiez les cartes `PBAR 11` et `PBAR 12` pour que les propriétés de section correspondent à votre assemblage 2 MC 460 × ?? (profilés et formules ci-dessous). Dans `PBAR 12`, ne modifiez pas le champ `NSM`.
+4. Modifiez les cartes `PBAR 11` et `PBAR 12` pour que les propriétés de section correspondent à l'assemblage 2 MC 460 × 77,2 (profilés et formules ci-dessous). Dans `PBAR 12`, ne modifiez pas le champ `NSM`.
 
 ::: {.callout-tip}
 ## Données pour les cartes PBAR 11 et 12
@@ -286,7 +286,7 @@ CBAR, EID, PID, GA, GB, X1, X2, X3,
 - **Équilibre** : la somme des réactions `T3` aux nœuds 11 et 14 doit égaler la somme des charges verticales du tableau `APPLIED FORCES`.
 - **Relâchement effectif** : dans le tableau des efforts, l'effort qui correspond au degré de liberté relâché doit être nul (à l'arrondi près) à l'extrémité concernée de l'élément 15. Si ce n'est pas le cas, le relâchement est mal orienté.
 - **Hiérarchie** : les flèches des exercices B, C et D doivent être plus grandes que celle de l'exercice A. Comparez-les entre elles.
-- **Modifications de l'exercice A** : vérifiez dans l'écho du fichier, au début du `.F06`, que les coordonnées des nœuds 14 et 22 à 27 correspondent à vos $L_1$ et $L_2$.
+- **Modifications de l'exercice A** : vérifiez dans l'écho du fichier, au début du `.F06`, que les coordonnées des nœuds 14 et 22 à 27 correspondent à $L_1$ et $L_2$.
 
 # Préparer l'oral
 

@@ -23,8 +23,8 @@ BLEU = "#1f5fa8"
 # Sections (PID -> libellé, couleur, épaisseur de trait)
 SECTIONS = {
     10: ("Bogie", "#222222", 4.5),
-    11: ("2 MC 460 × ?? (sans NSM)", "#1f77b4", 3.2),
-    12: ("2 MC 460 × ?? (avec NSM, béton)", "#6baed6", 3.2),
+    11: ("2 MC 460 × 77,2 (sans NSM)", "#1f77b4", 3.2),
+    12: ("2 MC 460 × 77,2 (avec NSM, béton)", "#6baed6", 3.2),
     13: ("W 460 × 128", "#2ca02c", 2.6),
     14: ("S 460 × 81", "#9467bd", 1.8),
     15: ("S 460 × 81 sur le plan de symétrie", "#9467bd", 1.8),
@@ -566,47 +566,3 @@ def extrait_contraintes_barres(n_max=4, chemin=F06_DEMO):
                   ["ID", "SB1", "SB2", "SB-Max", "SB-Min"]], rows, 2 * n_max)
     return t + "\n      ⋯"
 
-
-# ---------------------------------------------------------------------------
-# Recherche des valeurs d'une équipe (HTML autonome, sans bibliothèque externe)
-# ---------------------------------------------------------------------------
-def widget_equipe(chemin_equipes="donnees/equipes.csv", chemin_hss="donnees/hss.csv"):
-    import csv, json, uuid
-    eq = {int(r["equipe"]): r for r in csv.DictReader(open(chemin_equipes))}
-    hss = {r["type"]: r["dimensions_mm"] for r in csv.DictReader(open(chemin_hss))}
-    data = {n: [r["E_GPa"], r["L1_mm"], r["L2_mm"], r["MC460"], r["HSS"],
-                hss.get(r["HSS"], "")] for n, r in eq.items()}
-    uid = "eq" + uuid.uuid4().hex[:6]
-    html = f"""
-<div id="{uid}" class="equipe-widget" style="border:1px solid #dee2e6;border-radius:6px;padding:0.8em 1em;margin:0.5em 0 1em 0;">
-  <label for="{uid}-n"><strong>Numéro d'équipe :</strong></label>
-  <input id="{uid}-n" type="number" min="1" max="{max(eq)}" value="1" style="width:5em;margin-left:0.5em;">
-  <table class="table table-sm" style="margin-top:0.6em;margin-bottom:0;width:auto;">
-    <tbody>
-      <tr><td>Module d'Young E</td><td><strong><span data-k="0"></span> GPa</strong></td></tr>
-      <tr><td>Longueur L1</td><td><strong><span data-k="1"></span> mm</strong></td></tr>
-      <tr><td>Longueur L2</td><td><strong><span data-k="2"></span> mm</strong></td></tr>
-      <tr><td>Profilés des poutres 2 MC 460</td><td><strong>MC 460 × <span data-k="3"></span></strong></td></tr>
-      <tr><td>Poutres HSS (exercice E)</td><td><strong>type <span data-k="4"></span> : <span data-k="5"></span> mm</strong></td></tr>
-    </tbody>
-  </table>
-</div>
-<script>
-(function() {{
-  const D = {json.dumps(data)};
-  const root = document.getElementById("{uid}");
-  const inp = document.getElementById("{uid}-n");
-  function maj() {{
-    const v = D[String(parseInt(inp.value))];
-    root.querySelectorAll("[data-k]").forEach(el => {{
-      el.textContent = v ? v[+el.dataset.k] : "–";
-    }});
-    try {{ localStorage.setItem("mec8470-equipe", inp.value); }} catch (e) {{}}
-  }}
-  try {{ const s = localStorage.getItem("mec8470-equipe"); if (s) inp.value = s; }} catch (e) {{}}
-  inp.addEventListener("input", maj);
-  maj();
-}})();
-</script>
-"""
-    print("\n```{=html}\n" + html + "\n```\n")

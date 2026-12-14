@@ -8,3 +8,4 @@
 *.BUG
 # sauf les démonstrations enregistrées des TP
 !*/demo-mystran/*.F06
+__pycache__/
