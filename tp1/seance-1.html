@@ -282,7 +282,7 @@ window.Quarto = {
   <li><a href="#démarche" id="toc-démarche" class="nav-link" data-scroll-target="#démarche"><span class="header-section-number">4</span> Démarche</a>
   <ul class="collapse">
   <li><a href="#étape-1-découvrir-le-fichier-de-départ" id="toc-étape-1-découvrir-le-fichier-de-départ" class="nav-link" data-scroll-target="#étape-1-découvrir-le-fichier-de-départ"><span class="header-section-number">4.1</span> Étape 1 – Découvrir le fichier de départ</a></li>
-  <li><a href="#étape-2-exercice-a-modèle-de-votre-variante" id="toc-étape-2-exercice-a-modèle-de-votre-variante" class="nav-link" data-scroll-target="#étape-2-exercice-a-modèle-de-votre-variante"><span class="header-section-number">4.2</span> Étape 2 – Exercice A : modèle de votre variante</a></li>
+  <li><a href="#étape-2-exercice-a-modèle-du-design-étudié" id="toc-étape-2-exercice-a-modèle-du-design-étudié" class="nav-link" data-scroll-target="#étape-2-exercice-a-modèle-du-design-étudié"><span class="header-section-number">4.2</span> Étape 2 – Exercice A : modèle du design étudié</a></li>
   <li><a href="#étape-3-lire-les-résultats" id="toc-étape-3-lire-les-résultats" class="nav-link" data-scroll-target="#étape-3-lire-les-résultats"><span class="header-section-number">4.3</span> Étape 3 – Lire les résultats</a></li>
   <li><a href="#étape-4-exercices-b-à-d-structure-défaillante" id="toc-étape-4-exercices-b-à-d-structure-défaillante" class="nav-link" data-scroll-target="#étape-4-exercices-b-à-d-structure-défaillante"><span class="header-section-number">4.4</span> Étape 4 – Exercices B à D : structure défaillante</a></li>
   </ul></li>
@@ -359,7 +359,7 @@ window.Quarto = {
 </section>
 <section id="mise-en-situation" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Mise en situation</h1>
-<p>On étudie le bouclier anti-radiation présenté dans la <a href="../tp1/index.html">page du TP1</a> : géométrie, sections, conditions aux limites et chargement. Cette séance commence par le modèle de <strong>votre</strong> variante du design (exercice A), appelé ensuite « configuration initiale ».</p>
+<p>On étudie le bouclier anti-radiation présenté dans la <a href="../tp1/index.html">page du TP1</a> : géométrie, sections, conditions aux limites et chargement. Cette séance commence par le modèle du design étudié (exercice A), appelé ensuite « configuration initiale ».</p>
 <p>On étudie ensuite trois défaillances de la jonction entre les poutres 15 et 2, au nœud 13 (exercices B à D). Ces situations pourraient survenir si les deux poutres étaient boulonnées et que le joint perdait de son efficacité (<a href="#fig-joint" class="quarto-xref">Figure&nbsp;1</a>). Ce sont parmi les pires scénarios : cette zone est la plus sollicitée de la structure, à la fois en flexion et en torsion.</p>
 <div id="fig-joint" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -387,54 +387,37 @@ Figure&nbsp;1: Joint boulonné défaillant entre les poutres 2 et 15 : la poutre
 </section>
 <section id="données-de-référence" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="données-de-référence"><span class="header-section-number">3.3</span> Données de référence</h2>
-<p>Valeurs de votre équipe :</p>
-<div id="eq83b4f8" class="equipe-widget" style="border:1px solid #dee2e6;border-radius:6px;padding:0.8em 1em;margin:0.5em 0 1em 0;">
-  <label for="eq83b4f8-n"><strong>Numéro d'équipe :</strong></label>
-  <input id="eq83b4f8-n" type="number" min="1" max="128" value="1" style="width:5em;margin-left:0.5em;">
-  
-<table class="table table-sm caption-top">
+<p>Valeurs du design étudié :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Donnée</th>
+<th>Valeur</th>
+</tr>
+</thead>
 <tbody>
 <tr class="odd">
-<td>Module d'Young E</td>
-<td><strong><span data-k="0"></span> GPa</strong></td>
+<td>Module d’Young <span class="math inline">\(E\)</span></td>
+<td>200 GPa</td>
 </tr>
 <tr class="even">
-<td>Longueur L1</td>
-<td><strong><span data-k="1"></span> mm</strong></td>
+<td>Longueur <span class="math inline">\(L_1\)</span></td>
+<td>2600 mm</td>
 </tr>
 <tr class="odd">
-<td>Longueur L2</td>
-<td><strong><span data-k="2"></span> mm</strong></td>
+<td>Longueur <span class="math inline">\(L_2\)</span></td>
+<td>2300 mm</td>
 </tr>
 <tr class="even">
-<td>Profilés des poutres 2 MC 460</td>
-<td><strong>MC 460 × <span data-k="3"></span></strong></td>
+<td>Profilés des membrures 2 MC 460</td>
+<td>MC 460 × 77,2</td>
 </tr>
 <tr class="odd">
 <td>Poutres HSS (exercice E)</td>
-<td><strong>type <span data-k="4"></span> : <span data-k="5"></span> mm</strong></td>
+<td>HSS 76 × 51 × 8,0</td>
 </tr>
 </tbody>
 </table>
-
-</div>
-<script>
-(function() {
-  const D = {"1": ["200", "2600", "2300", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "2": ["200", "2600", "2400", "77.2", "b", "76 \u00d7 51 \u00d7 6.4"], "3": ["200", "2600", "2500", "77.2", "c", "102 \u00d7 51 \u00d7 8"], "4": ["200", "2600", "2600", "77.2", "d", "102 \u00d7 51 \u00d7 6.4"], "5": ["200", "2800", "2300", "77.2", "e", "102 \u00d7 51 \u00d7 4.8"], "6": ["200", "2800", "2400", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "7": ["200", "2800", "2500", "77.2", "b", "76 \u00d7 51 \u00d7 6.4"], "8": ["200", "2800", "2600", "77.2", "c", "102 \u00d7 51 \u00d7 8"], "9": ["200", "3000", "2300", "77.2", "d", "102 \u00d7 51 \u00d7 6.4"], "10": ["200", "3000", "2400", "77.2", "e", "102 \u00d7 51 \u00d7 4.8"], "11": ["200", "3000", "2500", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "12": ["200", "3000", "2600", "77.2", "b", "76 \u00d7 51 \u00d7 6.4"], "13": ["200", "3200", "2300", "77.2", "c", "102 \u00d7 51 \u00d7 8"], "14": ["200", "3200", "2400", "77.2", "d", "102 \u00d7 51 \u00d7 6.4"], "15": ["200", "3200", "2500", "77.2", "e", "102 \u00d7 51 \u00d7 4.8"], "16": ["200", "3200", "2600", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "17": ["200", "2600", "2300", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "18": ["200", "2600", "2400", "68.2", "c", "102 \u00d7 51 \u00d7 8"], "19": ["200", "2600", "2500", "68.2", "d", "102 \u00d7 51 \u00d7 6.4"], "20": ["200", "2600", "2600", "68.2", "e", "102 \u00d7 51 \u00d7 4.8"], "21": ["200", "2800", "2300", "68.2", "a", "76 \u00d7 51 \u00d7 8"], "22": ["200", "2800", "2400", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "23": ["200", "2800", "2500", "68.2", "c", "102 \u00d7 51 \u00d7 8"], "24": ["200", "2800", "2600", "68.2", "d", "102 \u00d7 51 \u00d7 6.4"], "25": ["200", "3000", "2300", "68.2", "e", "102 \u00d7 51 \u00d7 4.8"], "26": ["200", "3000", "2400", "68.2", "a", "76 \u00d7 51 \u00d7 8"], "27": ["200", "3000", "2500", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "28": ["200", "3000", "2600", "68.2", "c", "102 \u00d7 51 \u00d7 8"], "29": ["200", "3200", "2300", "68.2", "d", "102 \u00d7 51 \u00d7 6.4"], "30": ["200", "3200", "2400", "68.2", "e", "102 \u00d7 51 \u00d7 4.8"], "31": ["200", "3200", "2500", "68.2", "a", "76 \u00d7 51 \u00d7 8"], "32": ["200", "3200", "2600", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "33": ["200", "2600", "2300", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "34": ["200", "2600", "2400", "63.5", "d", "102 \u00d7 51 \u00d7 6.4"], "35": ["200", "2600", "2500", "63.5", "e", "102 \u00d7 51 \u00d7 4.8"], "36": ["200", "2600", "2600", "63.5", "a", "76 \u00d7 51 \u00d7 8"], "37": ["200", "2800", "2300", "63.5", "b", "76 \u00d7 51 \u00d7 6.4"], "38": ["200", "2800", "2400", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "39": ["200", "2800", "2500", "63.5", "d", "102 \u00d7 51 \u00d7 6.4"], "40": ["200", "2800", "2600", "63.5", "e", "102 \u00d7 51 \u00d7 4.8"], "41": ["200", "3000", "2300", "63.5", "a", "76 \u00d7 51 \u00d7 8"], "42": ["200", "3000", "2400", "63.5", "b", "76 \u00d7 51 \u00d7 6.4"], "43": ["200", "3000", "2500", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "44": ["200", "3000", "2600", "63.5", "d", "102 \u00d7 51 \u00d7 6.4"], "45": ["200", "3200", "2300", "63.5", "e", "102 \u00d7 51 \u00d7 4.8"], "46": ["200", "3200", "2400", "63.5", "a", "76 \u00d7 51 \u00d7 8"], "47": ["200", "3200", "2500", "63.5", "b", "76 \u00d7 51 \u00d7 6.4"], "48": ["200", "3200", "2600", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "49": ["200", "2600", "2300", "86", "d", "102 \u00d7 51 \u00d7 6.4"], "50": ["200", "2600", "2400", "86", "e", "102 \u00d7 51 \u00d7 4.8"], "51": ["200", "2600", "2500", "86", "a", "76 \u00d7 51 \u00d7 8"], "52": ["200", "2600", "2600", "86", "b", "76 \u00d7 51 \u00d7 6.4"], "53": ["200", "2800", "2300", "86", "c", "102 \u00d7 51 \u00d7 8"], "54": ["200", "2800", "2400", "86", "d", "102 \u00d7 51 \u00d7 6.4"], "55": ["200", "2800", "2500", "86", "e", "102 \u00d7 51 \u00d7 4.8"], "56": ["200", "2800", "2600", "86", "a", "76 \u00d7 51 \u00d7 8"], "57": ["200", "3000", "2300", "86", "b", "76 \u00d7 51 \u00d7 6.4"], "58": ["200", "3000", "2400", "86", "c", "102 \u00d7 51 \u00d7 8"], "59": ["200", "3000", "2500", "86", "d", "102 \u00d7 51 \u00d7 6.4"], "60": ["200", "3000", "2600", "86", "e", "102 \u00d7 51 \u00d7 4.8"], "61": ["200", "3200", "2300", "86", "a", "76 \u00d7 51 \u00d7 8"], "62": ["200", "3200", "2400", "86", "b", "76 \u00d7 51 \u00d7 6.4"], "63": ["200", "3200", "2500", "86", "c", "102 \u00d7 51 \u00d7 8"], "64": ["200", "3200", "2600", "86", "d", "102 \u00d7 51 \u00d7 6.4"], "65": ["190", "2600", "2300", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "66": ["190", "2600", "2400", "77.2", "b", "76 \u00d7 51 \u00d7 6.4"], "67": ["190", "2600", "2500", "77.2", "c", "102 \u00d7 51 \u00d7 8"], "68": ["190", "2600", "2600", "77.2", "d", "102 \u00d7 51 \u00d7 6.4"], "69": ["190", "2800", "2300", "77.2", "e", "102 \u00d7 51 \u00d7 4.8"], "70": ["190", "2800", "2400", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "71": ["190", "2800", "2500", "77.2", "b", "76 \u00d7 51 \u00d7 6.4"], "72": ["190", "2800", "2600", "77.2", "c", "102 \u00d7 51 \u00d7 8"], "73": ["190", "3000", "2300", "77.2", "d", "102 \u00d7 51 \u00d7 6.4"], "74": ["190", "3000", "2400", "77.2", "e", "102 \u00d7 51 \u00d7 4.8"], "75": ["190", "3000", "2500", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "76": ["190", "3000", "2600", "77.2", "b", "76 \u00d7 51 \u00d7 6.4"], "77": ["190", "3200", "2300", "77.2", "c", "102 \u00d7 51 \u00d7 8"], "78": ["190", "3200", "2400", "77.2", "d", "102 \u00d7 51 \u00d7 6.4"], "79": ["190", "3200", "2500", "77.2", "e", "102 \u00d7 51 \u00d7 4.8"], "80": ["190", "3200", "2600", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "81": ["190", "2600", "2300", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "82": ["190", "2600", "2400", "68.2", "c", "102 \u00d7 51 \u00d7 8"], "83": ["190", "2600", "2500", "68.2", "d", "102 \u00d7 51 \u00d7 6.4"], "84": ["190", "2600", "2600", "68.2", "e", "102 \u00d7 51 \u00d7 4.8"], "85": ["190", "2800", "2300", "68.2", "a", "76 \u00d7 51 \u00d7 8"], "86": ["190", "2800", "2400", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "87": ["190", "2800", "2500", "68.2", "c", "102 \u00d7 51 \u00d7 8"], "88": ["190", "2800", "2600", "68.2", "d", "102 \u00d7 51 \u00d7 6.4"], "89": ["190", "3000", "2300", "68.2", "e", "102 \u00d7 51 \u00d7 4.8"], "90": ["190", "3000", "2400", "68.2", "a", "76 \u00d7 51 \u00d7 8"], "91": ["190", "3000", "2500", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "92": ["190", "3000", "2600", "68.2", "c", "102 \u00d7 51 \u00d7 8"], "93": ["190", "3200", "2300", "68.2", "d", "102 \u00d7 51 \u00d7 6.4"], "94": ["190", "3200", "2400", "68.2", "e", "102 \u00d7 51 \u00d7 4.8"], "95": ["190", "3200", "2500", "68.2", "a", "76 \u00d7 51 \u00d7 8"], "96": ["190", "3200", "2600", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "97": ["190", "2600", "2300", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "98": ["190", "2600", "2400", "63.5", "d", "102 \u00d7 51 \u00d7 6.4"], "99": ["190", "2600", "2500", "63.5", "e", "102 \u00d7 51 \u00d7 4.8"], "100": ["190", "2600", "2600", "63.5", "a", "76 \u00d7 51 \u00d7 8"], "101": ["190", "2800", "2300", "63.5", "b", "76 \u00d7 51 \u00d7 6.4"], "102": ["190", "2800", "2400", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "103": ["190", "2800", "2500", "63.5", "d", "102 \u00d7 51 \u00d7 6.4"], "104": ["190", "2800", "2600", "63.5", "e", "102 \u00d7 51 \u00d7 4.8"], "105": ["190", "3000", "2300", "63.5", "a", "76 \u00d7 51 \u00d7 8"], "106": ["190", "3000", "2400", "63.5", "b", "76 \u00d7 51 \u00d7 6.4"], "107": ["190", "3000", "2500", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "108": ["190", "3000", "2600", "63.5", "d", "102 \u00d7 51 \u00d7 6.4"], "109": ["190", "3200", "2300", "63.5", "e", "102 \u00d7 51 \u00d7 4.8"], "110": ["190", "3200", "2400", "63.5", "a", "76 \u00d7 51 \u00d7 8"], "111": ["190", "3200", "2500", "63.5", "b", "76 \u00d7 51 \u00d7 6.4"], "112": ["190", "3200", "2600", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "113": ["190", "2600", "2300", "86", "d", "102 \u00d7 51 \u00d7 6.4"], "114": ["190", "2600", "2400", "86", "e", "102 \u00d7 51 \u00d7 4.8"], "115": ["190", "2600", "2500", "86", "a", "76 \u00d7 51 \u00d7 8"], "116": ["190", "2600", "2600", "86", "b", "76 \u00d7 51 \u00d7 6.4"], "117": ["190", "2800", "2300", "86", "c", "102 \u00d7 51 \u00d7 8"], "118": ["190", "2800", "2400", "86", "d", "102 \u00d7 51 \u00d7 6.4"], "119": ["190", "2800", "2500", "86", "e", "102 \u00d7 51 \u00d7 4.8"], "120": ["190", "2800", "2600", "86", "a", "76 \u00d7 51 \u00d7 8"], "121": ["190", "3000", "2300", "86", "b", "76 \u00d7 51 \u00d7 6.4"], "122": ["190", "3000", "2400", "86", "c", "102 \u00d7 51 \u00d7 8"], "123": ["190", "3000", "2500", "86", "d", "102 \u00d7 51 \u00d7 6.4"], "124": ["190", "3000", "2600", "86", "e", "102 \u00d7 51 \u00d7 4.8"], "125": ["190", "3200", "2300", "86", "a", "76 \u00d7 51 \u00d7 8"], "126": ["190", "3200", "2400", "86", "b", "76 \u00d7 51 \u00d7 6.4"], "127": ["190", "3200", "2500", "86", "c", "102 \u00d7 51 \u00d7 8"], "128": ["190", "3200", "2600", "86", "d", "102 \u00d7 51 \u00d7 6.4"]};
-  const root = document.getElementById("eq83b4f8");
-  const inp = document.getElementById("eq83b4f8-n");
-  function maj() {
-    const v = D[String(parseInt(inp.value))];
-    root.querySelectorAll("[data-k]").forEach(el => {
-      el.textContent = v ? v[+el.dataset.k] : "–";
-    });
-    try { localStorage.setItem("mec8470-equipe", inp.value); } catch (e) {}
-  }
-  try { const s = localStorage.getItem("mec8470-equipe"); if (s) inp.value = s; } catch (e) {}
-  inp.addEventListener("input", maj);
-  maj();
-})();
-</script>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -447,11 +430,11 @@ Figure&nbsp;1: Joint boulonné défaillant entre les poutres 2 et 15 : la poutre
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="215892e6" class="cell" data-execution_count="3">
+<div id="ea5bfa27" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="seance-1_files/figure-html/cell-4-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="seance-1_files/figure-html/cell-3-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -471,11 +454,11 @@ Figure&nbsp;1: Joint boulonné défaillant entre les poutres 2 et 15 : la poutre
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <p><code>SOL 101</code> demande une analyse statique linéaire. <code>ID</code> et <code>TIME</code> sont des cartes héritées de Nastran ; elles n’ont pas d’effet ici.</p>
-<div id="988f8769" class="cell" data-execution_count="4">
+<div id="95c385f7" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="seance-1_files/figure-html/cell-5-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="seance-1_files/figure-html/cell-4-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -524,11 +507,11 @@ Figure&nbsp;1: Joint boulonné défaillant entre les poutres 2 et 15 : la poutre
 </tr>
 </tbody>
 </table>
-<div id="e2edb6d4" class="cell" data-execution_count="5">
+<div id="ffc01a8b" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="seance-1_files/figure-html/cell-6-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="seance-1_files/figure-html/cell-5-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -536,11 +519,11 @@ Figure&nbsp;1: Joint boulonné défaillant entre les poutres 2 et 15 : la poutre
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <p>Les 20 nœuds du maillage imposé. Le champ <code>PS = 126</code> bloque <span class="math inline">\(T_x\)</span>, <span class="math inline">\(T_y\)</span> et <span class="math inline">\(R_z\)</span> à tous les nœuds : la structure ne travaille qu’en flexion hors plan et en torsion.</p>
-<div id="6b20e021" class="cell" data-execution_count="6">
+<div id="b96ce963" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="seance-1_files/figure-html/cell-7-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="seance-1_files/figure-html/cell-6-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -601,11 +584,11 @@ Figure&nbsp;1: Joint boulonné défaillant entre les poutres 2 et 15 : la poutre
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
 <p>Une seule carte <code>MAT1</code>, sur deux lignes. Notez l’écriture abrégée des puissances de 10 : <code>200.0+3</code> signifie <span class="math inline">\(200{,}0 \times 10^3\)</span> et <code>7.85-9</code> signifie <span class="math inline">\(7{,}85 \times 10^{-9}\)</span>.</p>
-<div id="738ed671" class="cell" data-execution_count="8">
+<div id="61c5cfc9" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="seance-1_files/figure-html/cell-9-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="seance-1_files/figure-html/cell-8-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -679,11 +662,11 @@ Figure&nbsp;1: Joint boulonné défaillant entre les poutres 2 et 15 : la poutre
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
 <p>Six cartes <code>PBAR</code>, une par type de section (voir les couleurs du croquis). Chaque carte s’étend sur trois lignes : propriétés, points de calcul des contraintes, facteur de cisaillement. Le champ <code>I2</code> est laissé vide : avec <span class="math inline">\(R_z\)</span> bloqué, la flexion dans le plan 2 n’intervient pas.</p>
-<div id="7a5fc9ea" class="cell" data-execution_count="10">
+<div id="767350dc" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="seance-1_files/figure-html/cell-11-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="seance-1_files/figure-html/cell-10-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -772,11 +755,11 @@ Figure&nbsp;1: Joint boulonné défaillant entre les poutres 2 et 15 : la poutre
 </div>
 <div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
 <p>Une carte <code>CBAR</code> par élément. Les trois derniers champs forment le vecteur d’orientation <span class="math inline">\(\vec{v} = (0, 0, 1)\)</span> : la verticale globale. Il fixe le plan de flexion 1 de chaque poutre (voir l’étape 4).</p>
-<div id="412ae12e" class="cell" data-execution_count="12">
+<div id="1a1389ce" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="seance-1_files/figure-html/cell-13-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="seance-1_files/figure-html/cell-12-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -860,11 +843,11 @@ Figure&nbsp;1: Joint boulonné défaillant entre les poutres 2 et 15 : la poutre
 <li><code>SID = 203</code> : la gravité (<code>GRAV</code>), appliquée à la masse des poutres et au béton (<code>NSM</code>) ;</li>
 <li><code>LOAD, 200, …</code> : l’ensemble 200 active les trois à la fois. C’est lui qu’appelle <code>LOAD = 200</code>.</li>
 </ul>
-<div id="c150737e" class="cell" data-execution_count="14">
+<div id="938bd839" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="seance-1_files/figure-html/cell-15-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="seance-1_files/figure-html/cell-14-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -1052,11 +1035,11 @@ Figure&nbsp;1: Joint boulonné défaillant entre les poutres 2 et 15 : la poutre
 </div>
 <div id="tabset-1-8" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-8-tab">
 <p><code>SPC1, 100, 156, …</code> impose la symétrie aux nœuds 27, 33 et 43 ; <code>SPC1, 100, 3, …</code> bloque la translation verticale des appuis 11 et 14. <code>PARAM, AUTOSPC, YES</code> demande au logiciel de bloquer automatiquement les degrés de liberté sans rigidité.</p>
-<div id="18841d38" class="cell" data-execution_count="16">
+<div id="fc403b0a" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="seance-1_files/figure-html/cell-17-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="seance-1_files/figure-html/cell-16-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -1106,14 +1089,14 @@ Figure&nbsp;1: Joint boulonné défaillant entre les poutres 2 et 15 : la poutre
 </div>
 </div>
 </section>
-<section id="étape-2-exercice-a-modèle-de-votre-variante" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="étape-2-exercice-a-modèle-de-votre-variante"><span class="header-section-number">4.2</span> Étape 2 – Exercice A : modèle de votre variante</h2>
+<section id="étape-2-exercice-a-modèle-du-design-étudié" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="étape-2-exercice-a-modèle-du-design-étudié"><span class="header-section-number">4.2</span> Étape 2 – Exercice A : modèle du design étudié</h2>
 <p>Apportez au fichier de départ les modifications suivantes :</p>
 <ol type="1">
 <li>Corrigez, au besoin, le module de Young dans la carte <code>MAT1</code>.</li>
 <li>Corrigez la position du nœud 14 pour tenir compte de la longueur <span class="math inline">\(L_1\)</span>.</li>
 <li>Corrigez les positions des nœuds 22 à 27 pour tenir compte de la longueur <span class="math inline">\(L_2\)</span>. Placez le nœud 22 à mi-chemin des nœuds 21 et 23.</li>
-<li>Modifiez les cartes <code>PBAR 11</code> et <code>PBAR 12</code> pour que les propriétés de section correspondent à votre assemblage 2 MC 460 × ?? (profilés et formules ci-dessous). Dans <code>PBAR 12</code>, ne modifiez pas le champ <code>NSM</code>.</li>
+<li>Modifiez les cartes <code>PBAR 11</code> et <code>PBAR 12</code> pour que les propriétés de section correspondent à l’assemblage 2 MC 460 × 77,2 (profilés et formules ci-dessous). Dans <code>PBAR 12</code>, ne modifiez pas le champ <code>NSM</code>.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1198,7 +1181,7 @@ Figure&nbsp;1: Joint boulonné défaillant entre les poutres 2 et 15 : la poutre
 </tr>
 </tbody>
 </table>
-<p><strong>Membrures 2 MC 460 × ??</strong> (éléments 15, 16, 21 à 26 et 31 à 34 ; PBAR 11 et 12). Section fermée formée de deux profilés en C :</p>
+<p><strong>Membrures 2 MC 460 × 77,2</strong> (éléments 15, 16, 21 à 26 et 31 à 34 ; PBAR 11 et 12). Section fermée formée de deux profilés en C :</p>
 <p><span class="math display">\[J = \frac{4 A_m^2}{\oint \frac{ds}{t}}
 = \frac{4\,\big[(d - t)(2b - w)\big]^2}{2\left[\dfrac{d - t}{w} + \dfrac{2b - w}{t}\right]},
 \qquad
@@ -1301,7 +1284,7 @@ K_y = \frac{A_\text{âme}}{A_\text{totale}} = \frac{2\,d\,w}{2\,\big[d\,w + 2\,(
 <li><span class="math inline">\(\bar{z} = \bar{x} \times \bar{y}\)</span> complète le repère direct.</li>
 </ul>
 <p>Les composantes locales sont numérotées <span class="math inline">\(1 = T_{\bar{x}}\)</span>, <span class="math inline">\(2 = T_{\bar{y}}\)</span>, <span class="math inline">\(3 = T_{\bar{z}}\)</span>, <span class="math inline">\(4 = R_{\bar{x}}\)</span>, <span class="math inline">\(5 = R_{\bar{y}}\)</span>, <span class="math inline">\(6 = R_{\bar{z}}\)</span>.</p>
-<div id="cell-fig-repere" class="cell" data-execution_count="21">
+<div id="cell-fig-repere" class="cell" data-execution_count="20">
 <div class="cell-output cell-output-display">
 <div id="fig-repere" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1333,7 +1316,7 @@ Figure&nbsp;2: Repère local de l’élément 2 (de 12 vers 13, <span class="mat
 <li><strong>Équilibre</strong> : la somme des réactions <code>T3</code> aux nœuds 11 et 14 doit égaler la somme des charges verticales du tableau <code>APPLIED FORCES</code>.</li>
 <li><strong>Relâchement effectif</strong> : dans le tableau des efforts, l’effort qui correspond au degré de liberté relâché doit être nul (à l’arrondi près) à l’extrémité concernée de l’élément 15. Si ce n’est pas le cas, le relâchement est mal orienté.</li>
 <li><strong>Hiérarchie</strong> : les flèches des exercices B, C et D doivent être plus grandes que celle de l’exercice A. Comparez-les entre elles.</li>
-<li><strong>Modifications de l’exercice A</strong> : vérifiez dans l’écho du fichier, au début du <code>.F06</code>, que les coordonnées des nœuds 14 et 22 à 27 correspondent à vos <span class="math inline">\(L_1\)</span> et <span class="math inline">\(L_2\)</span>.</li>
+<li><strong>Modifications de l’exercice A</strong> : vérifiez dans l’écho du fichier, au début du <code>.F06</code>, que les coordonnées des nœuds 14 et 22 à 27 correspondent à <span class="math inline">\(L_1\)</span> et <span class="math inline">\(L_2\)</span>.</li>
 </ul>
 </section>
 <section id="préparer-loral" class="level1" data-number="6">
