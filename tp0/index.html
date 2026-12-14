@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Voir CREDITS.md">
+
+<title>TP0 – Introduction : treillis plan – MEC8470 – Travaux pratiques</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../tp1/index.html" rel="next">
+<link href="../index.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d45c8adf824e5ae66df802ef107fc776.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Aller au contenu principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">MEC8470 – Travaux pratiques</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Accueil</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../CREDITS.html"> 
+<span class="menu-text">Crédits</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barre d'outils">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Fil d'Ariane"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tp0/index.html">TP0 – Introduction</a></li><li class="breadcrumb-item"><a href="../tp0/index.html">Treillis plan</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Accueil</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">TP0 – Introduction</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tp0/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Treillis plan</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">TP1 – Bouclier anti-radiation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tp1/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Présentation et annexes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tp1/seance-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 1 : exercices A à D</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tp1/seance-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 2 : exercices E et F</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tp1/seance-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 3 : exercice G et contraintes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tp1/seance-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 4 : exercices H à J</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#objectifs" id="toc-objectifs" class="nav-link active" data-scroll-target="#objectifs"><span class="header-section-number">1</span> Objectifs</a></li>
+  <li><a href="#mise-en-situation" id="toc-mise-en-situation" class="nav-link" data-scroll-target="#mise-en-situation"><span class="header-section-number">2</span> Mise en situation</a></li>
+  <li><a href="#préparation" id="toc-préparation" class="nav-link" data-scroll-target="#préparation"><span class="header-section-number">3</span> Préparation</a>
+  <ul class="collapse">
+  <li><a href="#notions-à-revoir" id="toc-notions-à-revoir" class="nav-link" data-scroll-target="#notions-à-revoir"><span class="header-section-number">3.1</span> Notions à revoir</a></li>
+  <li><a href="#fichiers-à-télécharger" id="toc-fichiers-à-télécharger" class="nav-link" data-scroll-target="#fichiers-à-télécharger"><span class="header-section-number">3.2</span> Fichiers à télécharger</a></li>
+  <li><a href="#installer-mystran" id="toc-installer-mystran" class="nav-link" data-scroll-target="#installer-mystran"><span class="header-section-number">3.3</span> Installer MYSTRAN</a></li>
+  </ul></li>
+  <li><a href="#démarche" id="toc-démarche" class="nav-link" data-scroll-target="#démarche"><span class="header-section-number">4</span> Démarche</a>
+  <ul class="collapse">
+  <li><a href="#étape-1-démonstration-sur-le-problème-modèle" id="toc-étape-1-démonstration-sur-le-problème-modèle" class="nav-link" data-scroll-target="#étape-1-démonstration-sur-le-problème-modèle"><span class="header-section-number">4.1</span> Étape 1 – Démonstration sur le problème modèle</a>
+  <ul class="collapse">
+  <li><a href="#architecture-dun-code-de-calcul" id="toc-architecture-dun-code-de-calcul" class="nav-link" data-scroll-target="#architecture-dun-code-de-calcul"><span class="header-section-number">4.1.1</span> Architecture d’un code de calcul</a></li>
+  <li><a href="#structure-du-fichier-dinstructions" id="toc-structure-du-fichier-dinstructions" class="nav-link" data-scroll-target="#structure-du-fichier-dinstructions"><span class="header-section-number">4.1.2</span> Structure du fichier d’instructions</a></li>
+  <li><a href="#le-problème-modèle" id="toc-le-problème-modèle" class="nav-link" data-scroll-target="#le-problème-modèle"><span class="header-section-number">4.1.3</span> Le problème modèle</a></li>
+  <li><a href="#construire-le-fichier-pas-à-pas" id="toc-construire-le-fichier-pas-à-pas" class="nav-link" data-scroll-target="#construire-le-fichier-pas-à-pas"><span class="header-section-number">4.1.4</span> Construire le fichier pas à pas</a></li>
+  <li><a href="#comment-les-cartes-sont-reliées" id="toc-comment-les-cartes-sont-reliées" class="nav-link" data-scroll-target="#comment-les-cartes-sont-reliées"><span class="header-section-number">4.1.5</span> Comment les cartes sont reliées</a></li>
+  <li><a href="#le-fichier-complet" id="toc-le-fichier-complet" class="nav-link" data-scroll-target="#le-fichier-complet"><span class="header-section-number">4.1.6</span> Le fichier complet</a></li>
+  <li><a href="#exécuter-avec-mystran" id="toc-exécuter-avec-mystran" class="nav-link" data-scroll-target="#exécuter-avec-mystran"><span class="header-section-number">4.1.7</span> Exécuter avec MYSTRAN</a></li>
+  <li><a href="#lire-le-fichier-.f06" id="toc-lire-le-fichier-.f06" class="nav-link" data-scroll-target="#lire-le-fichier-.f06"><span class="header-section-number">4.1.8</span> Lire le fichier .F06</a></li>
+  </ul></li>
+  <li><a href="#étape-2-écrire-le-fichier-dinstructions-de-lexercice" id="toc-étape-2-écrire-le-fichier-dinstructions-de-lexercice" class="nav-link" data-scroll-target="#étape-2-écrire-le-fichier-dinstructions-de-lexercice"><span class="header-section-number">4.2</span> Étape 2 – Écrire le fichier d’instructions de l’exercice</a></li>
+  <li><a href="#étape-3-calculer-et-relever-les-résultats" id="toc-étape-3-calculer-et-relever-les-résultats" class="nav-link" data-scroll-target="#étape-3-calculer-et-relever-les-résultats"><span class="header-section-number">4.3</span> Étape 3 – Calculer et relever les résultats</a></li>
+  <li><a href="#étape-4-tracer-la-déformée-bonus" id="toc-étape-4-tracer-la-déformée-bonus" class="nav-link" data-scroll-target="#étape-4-tracer-la-déformée-bonus"><span class="header-section-number">4.4</span> Étape 4 – Tracer la déformée (bonus)</a></li>
+  <li><a href="#étape-5-renforcer-la-structure-bonus" id="toc-étape-5-renforcer-la-structure-bonus" class="nav-link" data-scroll-target="#étape-5-renforcer-la-structure-bonus"><span class="header-section-number">4.5</span> Étape 5 – Renforcer la structure (bonus)</a></li>
+  </ul></li>
+  <li><a href="#vérifier-vos-résultats" id="toc-vérifier-vos-résultats" class="nav-link" data-scroll-target="#vérifier-vos-résultats"><span class="header-section-number">5</span> Vérifier vos résultats</a></li>
+  <li><a href="#préparer-loral" id="toc-préparer-loral" class="nav-link" data-scroll-target="#préparer-loral"><span class="header-section-number">6</span> Préparer l’oral</a></li>
+  <li><a href="#crédits" id="toc-crédits" class="nav-link" data-scroll-target="#crédits"><span class="header-section-number">7</span> Crédits</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Autres formats</h2><ul><li><a href="index.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Fil d'Ariane"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tp0/index.html">TP0 – Introduction</a></li><li class="breadcrumb-item"><a href="../tp0/index.html">Treillis plan</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">TP0 – Introduction : treillis plan</h1>
+<p class="subtitle lead">MEC8470 – Éléments finis en mécanique du solide</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Auteur·rice</div>
+    <div class="quarto-title-meta-contents">
+             <p>Voir CREDITS.md </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Date de publication</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2026/12/14</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>En bref
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Durée</strong> : 1 séance</li>
+<li><strong>Travail</strong> : en équipe</li>
+<li><strong>Logiciel</strong> : MYSTRAN</li>
+<li><strong>Évaluation</strong> : non évalué</li>
+</ul>
+</div>
+</div>
+<section id="objectifs" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Objectifs</h1>
+<p>À la fin de ce TP, vous serez capable de :</p>
+<ul>
+<li>écrire un fichier d’instructions complet (<em>executive control</em>, <em>case control</em>, <em>bulk data</em>) ;</li>
+<li>modéliser un treillis plan avec des éléments de barreau (<code>GRID</code>, <code>CROD</code>, <code>PROD</code>, <code>MAT1</code>) ;</li>
+<li>définir un chargement et des conditions limites (<code>FORCE</code>, <code>SPC1</code>) ;</li>
+<li>exécuter un calcul avec MYSTRAN et lire le fichier de résultats <code>.F06</code> ;</li>
+<li>vérifier un résultat éléments finis par l’équilibre et par un calcul à la main.</li>
+</ul>
+</section>
+<section id="mise-en-situation" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Mise en situation</h1>
+<p>On étudie le treillis plan de la <a href="#fig-exercice" class="quarto-xref">Figure&nbsp;1</a>, articulé au mur aux nœuds 1 et 2 et chargé verticalement au nœud 5.</p>
+<div id="cell-fig-exercice" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div id="fig-exercice" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-exercice-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-exercice-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-exercice-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Treillis étudié (nœuds 1 et 2 articulés au mur)
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Donnée</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Module d’Young (tous les barreaux)</td>
+<td><span class="math inline">\(E = 200\ \text{GPa}\)</span></td>
+</tr>
+<tr class="even">
+<td>Aire des barreaux inclinés (5 et 6)</td>
+<td><span class="math inline">\(A = 10\sqrt{2}\ \text{cm}^2\)</span></td>
+</tr>
+<tr class="odd">
+<td>Aire des autres barreaux</td>
+<td><span class="math inline">\(A = 5\ \text{cm}^2\)</span></td>
+</tr>
+<tr class="even">
+<td>Force appliquée au nœud 5</td>
+<td><span class="math inline">\(\lVert \vec F \rVert = 10^4\ \text{N}\)</span>, vers le bas</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Convention à respecter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Fixez l’origine <span class="math inline">\((0.0,\ 0.0)\)</span> au <strong>nœud 2</strong> et travaillez dans le système d’unités <strong>{N, mm, s}</strong>.</p>
+</div>
+</div>
+</section>
+<section id="préparation" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Préparation</h1>
+<section id="notions-à-revoir" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="notions-à-revoir"><span class="header-section-number">3.1</span> Notions à revoir</h2>
+<ul>
+<li>L’élément de barreau : rigidité axiale <span class="math inline">\(EA/L\)</span> et matrice de rigidité en repère global.</li>
+<li>Les treillis : hypothèses (articulations parfaites, efforts uniquement axiaux) et méthode des nœuds.</li>
+<li>Les systèmes d’unités cohérents : avec des longueurs en mm et des forces en N, les contraintes et les modules sont en MPa.</li>
+</ul>
+</section>
+<section id="fichiers-à-télécharger" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="fichiers-à-télécharger"><span class="header-section-number">3.2</span> Fichiers à télécharger</h2>
+<p><a href="fichiers-etudiants/TP0_fichier_depart.dat" class="btn btn-primary" download="TP0_fichier_depart.dat">Télécharger TP0_fichier_depart.dat</a></p>
+<p>Ce fichier contient le problème modèle de l’étape 1. Il vous servira de point de départ pour l’exercice.</p>
+</section>
+<section id="installer-mystran" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="installer-mystran"><span class="header-section-number">3.3</span> Installer MYSTRAN</h2>
+<ol type="1">
+<li><p>Téléchargez MYSTRAN depuis la <a href="https://github.com/MystranSolver/MYSTRANSolver/releases">page des versions du projet</a> et décompressez-le dans un dossier de votre choix.</p></li>
+<li><p>Placez <code>TP0_fichier_depart.dat</code> dans un dossier de travail.</p></li>
+<li><p>Dans un terminal ouvert dans ce dossier, lancez :</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mystran</span> TP0_fichier_depart.dat</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Sous Windows, indiquez le chemin complet de <code>mystran.exe</code> s’il n’est pas dans votre <code>PATH</code>.</p></li>
+<li><p>Le message <code>MYSTRAN terminated normally</code> indique que le calcul s’est bien déroulé. La démonstration de l’étape 1 détaille la suite.</p></li>
+</ol>
+</section>
+</section>
+<section id="démarche" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Démarche</h1>
+<section id="étape-1-démonstration-sur-le-problème-modèle" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="étape-1-démonstration-sur-le-problème-modèle"><span class="header-section-number">4.1</span> Étape 1 – Démonstration sur le problème modèle</h2>
+<p>Cette étape montre tout le fonctionnement sur un exemple simple : construire le fichier d’instructions, l’exécuter avec MYSTRAN, puis lire les résultats. Les sorties affichées ici proviennent d’une vraie exécution de MYSTRAN.</p>
+<section id="architecture-dun-code-de-calcul" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="architecture-dun-code-de-calcul"><span class="header-section-number">4.1.1</span> Architecture d’un code de calcul</h3>
+<p>Un code d’éléments finis classique s’enchaîne en trois étapes :</p>
+<ol type="1">
+<li><strong>Préprocesseur</strong> : on décrit le modèle dans un <em>fichier d’instructions</em> (fichier texte <code>.dat</code>).</li>
+<li><strong>Solveur</strong> : MYSTRAN lit ce fichier, assemble et résout le système, puis écrit les fichiers de résultats (<code>.F06</code>, <code>.OP2</code>, <code>.ERR</code>).</li>
+<li><strong>Post-processeur</strong> : on lit et on interprète les résultats.</li>
+</ol>
+<p>Dans ce TP, vous jouez vous-mêmes le rôle du préprocesseur et du post-processeur : vous écrivez le fichier d’instructions à la main et vous lisez le <code>.F06</code> directement.</p>
+</section>
+<section id="structure-du-fichier-dinstructions" class="level3" data-number="4.1.2">
+<h3 data-number="4.1.2" class="anchored" data-anchor-id="structure-du-fichier-dinstructions"><span class="header-section-number">4.1.2</span> Structure du fichier d’instructions</h3>
+<p>Un fichier d’instructions comporte toujours trois sections, dans cet ordre :</p>
+<div id="cell-fig-structure" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div id="fig-structure" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-structure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-structure-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-structure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Les trois sections du fichier d’instructions
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Les lignes qui commencent par <code>$</code> sont des commentaires. Chaque carte est une ligne de champs séparés par des virgules ; un champ laissé vide prend la valeur par défaut.</p>
+</section>
+<section id="le-problème-modèle" class="level3" data-number="4.1.3">
+<h3 data-number="4.1.3" class="anchored" data-anchor-id="le-problème-modèle"><span class="header-section-number">4.1.3</span> Le problème modèle</h3>
+<p>On considère le treillis de trois barreaux de la <a href="#fig-modele" class="quarto-xref">Figure&nbsp;3</a>, chargé au nœud 3 par une force <span class="math inline">\(\vec F = (2,\ 1)\)</span>. Le nœud 1 est bloqué en <span class="math inline">\(x\)</span> et en <span class="math inline">\(y\)</span>, et le nœud 2 est bloqué en <span class="math inline">\(y\)</span>.</p>
+<div id="cell-fig-modele" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div id="fig-modele" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-modele-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-modele-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-modele-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Problème modèle : treillis de trois barreaux
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Barreau</th>
+<th style="text-align: center;">Nœuds</th>
+<th style="text-align: center;">Longueur <span class="math inline">\(L\)</span></th>
+<th style="text-align: center;">Module <span class="math inline">\(E\)</span></th>
+<th style="text-align: center;">Aire <span class="math inline">\(A\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1–2</td>
+<td style="text-align: center;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(100\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2–3</td>
+<td style="text-align: center;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(50\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1–3</td>
+<td style="text-align: center;"><span class="math inline">\(10\sqrt{2}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(200\sqrt{2}\)</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="construire-le-fichier-pas-à-pas" class="level3" data-number="4.1.4">
+<h3 data-number="4.1.4" class="anchored" data-anchor-id="construire-le-fichier-pas-à-pas"><span class="header-section-number">4.1.4</span> Construire le fichier pas à pas</h3>
+<p>Chaque onglet montre le fichier d’instructions complet tel qu’il est à cette étape. Les lignes ajoutées sont surlignées en orange, et la partie du modèle qu’elles décrivent est en orange sur le croquis.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">1. Type d’analyse</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">2. Nœuds</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">3. Éléments</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">4. Propriétés</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">5. Matériau</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">6. Chargement</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-7-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-7" role="tab" aria-controls="tabset-1-7" aria-selected="false" href="">7. Conditions limites</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-8-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-8" role="tab" aria-controls="tabset-1-8" aria-selected="false" href="">8. Cas de chargement</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-9-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-9" role="tab" aria-controls="tabset-1-9" aria-selected="false" href="">9. Résultats demandés</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p>Le fichier commence par la section <em>executive control</em>. On y indique le type de calcul : <code>SOL 101</code> pour une analyse statique linéaire. La section se termine par <code>CEND</code>.</p>
+<div id="655d4beb" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-6-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<p>Chaque nœud est défini par une carte <code>GRID</code>. Le champ <code>PS = 3456</code> bloque, pour tous les nœuds, les degrés de liberté hors du plan <span class="math inline">\(xy\)</span> : le problème est plan.</p>
+<div id="e55174bd" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-7-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Format de la carte <code>GRID</code> :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+<th style="text-align: center;">8</th>
+<th style="text-align: center;">9</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><code>GRID</code></td>
+<td style="text-align: center;"><code>ID</code></td>
+<td style="text-align: center;"><code>CP</code></td>
+<td style="text-align: center;"><code>X1</code></td>
+<td style="text-align: center;"><code>X2</code></td>
+<td style="text-align: center;"><code>X3</code></td>
+<td style="text-align: center;"><code>CD</code></td>
+<td style="text-align: center;"><code>PS</code></td>
+<td style="text-align: center;"><code>SEID</code></td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Champ</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ID</code></td>
+<td>Numéro du nœud (entier &gt; 0)</td>
+</tr>
+<tr class="even">
+<td><code>CP</code></td>
+<td>Repère des coordonnées (vide = repère global)</td>
+</tr>
+<tr class="odd">
+<td><code>X1, X2, X3</code></td>
+<td>Coordonnées du nœud (réels)</td>
+</tr>
+<tr class="even">
+<td><code>CD</code></td>
+<td>Repère des déplacements (vide = repère global)</td>
+</tr>
+<tr class="odd">
+<td><code>PS</code></td>
+<td>Degrés de liberté bloqués en permanence : 3456 bloque uz et les trois rotations</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<p>Chaque barreau est un élément <code>CROD</code> qui relie deux nœuds et renvoie à une propriété. Ici, chaque barreau a sa propre propriété, car les aires sont différentes.</p>
+<div id="0a90bca2" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-9-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Format de la carte <code>CROD</code> :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><code>CROD</code></td>
+<td style="text-align: center;"><code>EID</code></td>
+<td style="text-align: center;"><code>PID</code></td>
+<td style="text-align: center;"><code>G1</code></td>
+<td style="text-align: center;"><code>G2</code></td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Champ</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>EID</code></td>
+<td>Numéro de l’élément</td>
+</tr>
+<tr class="even">
+<td><code>PID</code></td>
+<td>Numéro de la propriété PROD</td>
+</tr>
+<tr class="odd">
+<td><code>G1, G2</code></td>
+<td>Nœuds reliés par le barreau</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<p>La carte <code>PROD</code> donne l’aire de la section et renvoie au matériau. L’aire du barreau 3 vaut <span class="math inline">\(200\sqrt{2} \approx 282{,}843\)</span>.</p>
+<div id="9d4b73a7" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-11-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Format de la carte <code>PROD</code> :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><code>PROD</code></td>
+<td style="text-align: center;"><code>PID</code></td>
+<td style="text-align: center;"><code>MID</code></td>
+<td style="text-align: center;"><code>A</code></td>
+<td style="text-align: center;"><code>J</code></td>
+<td style="text-align: center;"><code>C</code></td>
+<td style="text-align: center;"><code>NSM</code></td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Champ</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>PID</code></td>
+<td>Numéro de la propriété</td>
+</tr>
+<tr class="even">
+<td><code>MID</code></td>
+<td>Numéro du matériau MAT1</td>
+</tr>
+<tr class="odd">
+<td><code>A</code></td>
+<td>Aire de la section (réel)</td>
+</tr>
+<tr class="even">
+<td><code>J, C, NSM</code></td>
+<td>Torsion et masse non structurale : inutiles ici, laissés vides</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<p>Un seul matériau, de module <span class="math inline">\(E = 1\)</span>, est utilisé par les trois propriétés.</p>
+<div id="2f9792a6" class="cell" data-execution_count="12">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-13-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Format de la carte <code>MAT1</code> :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+<th style="text-align: center;">8</th>
+<th style="text-align: center;">9</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><code>MAT1</code></td>
+<td style="text-align: center;"><code>MID</code></td>
+<td style="text-align: center;"><code>E</code></td>
+<td style="text-align: center;"><code>G</code></td>
+<td style="text-align: center;"><code>NU</code></td>
+<td style="text-align: center;"><code>RHO</code></td>
+<td style="text-align: center;"><code>A</code></td>
+<td style="text-align: center;"><code>TREF</code></td>
+<td style="text-align: center;"><code>GE</code></td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Champ</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>MID</code></td>
+<td>Numéro du matériau</td>
+</tr>
+<tr class="even">
+<td><code>E</code></td>
+<td>Module d’Young (réel)</td>
+</tr>
+<tr class="odd">
+<td><code>G, NU, …</code></td>
+<td>Inutiles pour un barreau en traction-compression : laissés vides</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
+<p>La force <span class="math inline">\(\vec F = (2,\ 1)\)</span> au nœud 3 s’écrit avec un facteur <span class="math inline">\(F = 1{,}0\)</span> et un vecteur <span class="math inline">\((2{,}0 ;\ 1{,}0 ;\ 0{,}0)\)</span>. Elle appartient au cas de chargement numéro 100.</p>
+<div id="f34d04c1" class="cell" data-execution_count="14">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-15-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Format de la carte <code>FORCE</code> :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+<th style="text-align: center;">8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><code>FORCE</code></td>
+<td style="text-align: center;"><code>SID</code></td>
+<td style="text-align: center;"><code>G</code></td>
+<td style="text-align: center;"><code>CID</code></td>
+<td style="text-align: center;"><code>F</code></td>
+<td style="text-align: center;"><code>N1</code></td>
+<td style="text-align: center;"><code>N2</code></td>
+<td style="text-align: center;"><code>N3</code></td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Champ</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SID</code></td>
+<td>Numéro du cas de chargement (appelé par LOAD = SID)</td>
+</tr>
+<tr class="even">
+<td><code>G</code></td>
+<td>Nœud chargé</td>
+</tr>
+<tr class="odd">
+<td><code>CID</code></td>
+<td>Repère (vide = repère global)</td>
+</tr>
+<tr class="even">
+<td><code>F</code></td>
+<td>Facteur d’échelle</td>
+</tr>
+<tr class="odd">
+<td><code>N1, N2, N3</code></td>
+<td>Composantes du vecteur : la force vaut F × (N1, N2, N3)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="tabset-1-7" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-7-tab">
+<p>Le nœud 1 est bloqué en <span class="math inline">\(x\)</span> et en <span class="math inline">\(y\)</span> (<code>12</code>), le nœud 2 en <span class="math inline">\(y\)</span> seulement (<code>2</code>). Les deux cartes forment l’ensemble de conditions limites numéro 101.</p>
+<div id="40aa4702" class="cell" data-execution_count="16">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-17-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Format de la carte <code>SPC1</code> :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><code>SPC1</code></td>
+<td style="text-align: center;"><code>SID</code></td>
+<td style="text-align: center;"><code>C</code></td>
+<td style="text-align: center;"><code>G1</code></td>
+<td style="text-align: center;"><code>G2</code></td>
+<td style="text-align: center;"><code>…</code></td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Champ</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SID</code></td>
+<td>Numéro de l’ensemble de conditions limites (appelé par SPC = SID)</td>
+</tr>
+<tr class="even">
+<td><code>C</code></td>
+<td>Degrés de liberté bloqués : 1 = ux, 2 = uy, 12 = les deux</td>
+</tr>
+<tr class="odd">
+<td><code>G1, G2, …</code></td>
+<td>Nœuds concernés</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="tabset-1-8" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-8-tab">
+<p>Définir un chargement ou des conditions limites ne suffit pas : il faut les <strong>activer</strong> dans la section <em>case control</em>, entre <code>CEND</code> et <code>BEGIN BULK</code>. <code>LOAD = 100</code> active la force et <code>SPC = 101</code> active les conditions limites.</p>
+<div id="afdc9e13" class="cell" data-execution_count="18">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-19-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-1-9" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-9-tab">
+<p>Enfin, on indique les résultats à écrire dans le <code>.F06</code> : les déplacements (<code>DISP</code>), les efforts dans les éléments (<code>FORCE</code>) et les réactions aux appuis (<code>SPCFORCES</code>).</p>
+<div id="d2763ac8" class="cell" data-execution_count="19">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-20-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="comment-les-cartes-sont-reliées" class="level3" data-number="4.1.5">
+<h3 data-number="4.1.5" class="anchored" data-anchor-id="comment-les-cartes-sont-reliées"><span class="header-section-number">4.1.5</span> Comment les cartes sont reliées</h3>
+<p>Les cartes se renvoient les unes aux autres par leurs numéros. Une erreur de numéro est la cause la plus fréquente d’un fichier refusé.</p>
+<div id="cell-fig-liens" class="cell" data-execution_count="20">
+<div class="cell-output cell-output-display">
+<div id="fig-liens" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-liens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-liens-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-liens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Fichier complet : les numéros qui se renvoient sont de la même couleur
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Dans la carte…</th>
+<th>le champ…</th>
+<th>renvoie à…</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CROD</code></td>
+<td><code>PID</code></td>
+<td>une carte <code>PROD</code> de même <code>PID</code></td>
+</tr>
+<tr class="even">
+<td><code>CROD</code></td>
+<td><code>G1</code>, <code>G2</code></td>
+<td>des cartes <code>GRID</code></td>
+</tr>
+<tr class="odd">
+<td><code>PROD</code></td>
+<td><code>MID</code></td>
+<td>une carte <code>MAT1</code> de même <code>MID</code></td>
+</tr>
+<tr class="even">
+<td><code>LOAD = 100</code></td>
+<td><code>100</code></td>
+<td>les cartes <code>FORCE</code> de <code>SID = 100</code></td>
+</tr>
+<tr class="odd">
+<td><code>SPC = 101</code></td>
+<td><code>101</code></td>
+<td>les cartes <code>SPC1</code> de <code>SID = 101</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="le-fichier-complet" class="level3" data-number="4.1.6">
+<h3 data-number="4.1.6" class="anchored" data-anchor-id="le-fichier-complet"><span class="header-section-number">4.1.6</span> Le fichier complet</h3>
+<p>C’est le contenu de <code>TP0_fichier_depart.dat</code> :</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>TP0_fichier_depart.dat</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="TP0_fichier_depart.dat"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>SOL 101</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>CEND</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>LOAD = 100</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>SPC = 101</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>$</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>DISP = ALL</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>FORCE = ALL</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>SPCFORCES = ALL</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>BEGIN BULK</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>$</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>GRID, 1, , 0.0, 0.0, 0.0, , 3456</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>GRID, 2, , 10.0, 0.0, 0.0, , 3456</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>GRID, 3, , 10.0, 10.0, 0.0, , 3456</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>$</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>CROD, 1, 1, 1, 2</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>CROD, 2, 2, 2, 3</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>CROD, 3, 3, 1, 3</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>$</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>PROD, 1, 1, 100.0</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>PROD, 2, 1, 50.0</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>PROD, 3, 1, 282.843</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>$</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>MAT1, 1, 1.0</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>$</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>FORCE, 100, 3, , 1.0, 2.0, 1.0, 0.0</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>$</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>SPC1, 101, 12, 1</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>SPC1, 101, 2, 2</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>$</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>ENDDATA</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="exécuter-avec-mystran" class="level3" data-number="4.1.7">
+<h3 data-number="4.1.7" class="anchored" data-anchor-id="exécuter-avec-mystran"><span class="header-section-number">4.1.7</span> Exécuter avec MYSTRAN</h3>
+<p>Dans un terminal ouvert dans le dossier du fichier, lancez :</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mystran</span> TP0_fichier_depart.dat</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>MYSTRAN affiche ses étapes de calcul et se termine par :</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a> MYSTRAN Version 19.0.0   JUN 28 2026 MYSTRAN developed by Dr Bill Case</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>...</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a> &gt;&gt; MYSTRAN END    : 12/ 9/2026 at  5: 5:47.235. The output file is:</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    TP0_fichier_depart.F06</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a> MYSTRAN terminated normally. Total CPU time =  1.22E-02 seconds</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Trois fichiers apparaissent à côté du <code>.dat</code> :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fichier</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>.F06</code></td>
+<td>Résultats lisibles : déplacements, réactions, efforts, et messages d’erreur éventuels</td>
+</tr>
+<tr class="even">
+<td><code>.ERR</code></td>
+<td>Messages d’erreur et avertissements</td>
+</tr>
+<tr class="odd">
+<td><code>.OP2</code></td>
+<td>Résultats au format binaire, pour un post-processeur</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>MYSTRAN et Nastran
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>MYSTRAN lit le même format de fichier d’instructions que Nastran : <code>TP0_fichier_depart.dat</code> s’exécute sans aucune modification dans les deux logiciels. Les différences sont ailleurs : MYSTRAN se lance en ligne de commande, il produit moins de fichiers de sortie, et la présentation du <code>.F06</code> n’est pas identique. Par exemple, les efforts dans les barreaux apparaissent sous l’en-tête <code>ELEMENT ENGINEERING FORCES</code> plutôt que <code>FORCES IN ROD ELEMENTS</code>.</p>
+</div>
+</div>
+</section>
+<section id="lire-le-fichier-.f06" class="level3" data-number="4.1.8">
+<h3 data-number="4.1.8" class="anchored" data-anchor-id="lire-le-fichier-.f06"><span class="header-section-number">4.1.8</span> Lire le fichier .F06</h3>
+<p>Ouvrez <code>TP0_fichier_depart.F06</code> avec un éditeur de texte et cherchez les trois en-têtes correspondant aux résultats demandés. Dans les extraits ci-dessous, les colonnes toujours nulles pour un problème plan (rotations <code>R1</code> à <code>R3</code>, moment de torsion) sont omises.</p>
+<p><strong><code>DISP = ALL</code> : les déplacements.</strong> <code>T1</code> et <code>T2</code> sont les déplacements <span class="math inline">\(u_x\)</span> et <span class="math inline">\(u_y\)</span> de chaque nœud.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>D I S P L A C E M E N T S</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>(in global coordinate system at each grid)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>GRID     COORD      T1            T2            T3</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>          SYS</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>   1        0  0.0           0.0           0.0</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>   2        0  0.0           0.0           0.0</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>   3        0  3.999998E-01 -2.000000E-01  0.0</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>              ------------- ------------- ------------</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>     MAX* :    3.999998E-01  0.0           0.0</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>     MIN* :    0.0          -2.000000E-01  0.0</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>     ABS* :    3.999998E-01  2.000000E-01  0.0</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>     *for output set</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong><code>SPCFORCES = ALL</code> : les réactions aux appuis.</strong> Elles sont non nulles seulement aux degrés de liberté bloqués.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>S P C   F O R C E S</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>(in global coordinate system at each grid)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>      GRID     COORD      T1            T2            T3</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>                SYS</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>         1        0 -2.000000E+00 -2.000000E+00  0.0</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>         2        0  0.0           1.000000E+00  0.0</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>                    ------------- ------------- ------------</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>SPC FORCE TOTALS:   -2.000000E+00 -1.000000E+00  0.0</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>(for output set)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong><code>FORCE = ALL</code> : les efforts axiaux dans les barreaux.</strong> Un effort positif est une traction, un effort négatif une compression.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>E L E M E N T   E N G I N E E R I N G   F O R C E S</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>F O R   E L E M E N T   T Y P E   R O D</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a> Element     Axial       Element     Axial       Element     Axial</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    ID       Force          ID       Force          ID       Force</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>       1  0.000000E+00        2 -1.000000E+00        3  2.828427E+00</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>         -------------</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>MAX* :    2.828427E+00</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>MIN* :   -1.000000E+00</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>ABS* :    2.828427E+00</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>*for output set</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-fig-resultats" class="cell" data-execution_count="26">
+<div class="cell-output cell-output-display">
+<div id="fig-resultats" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-resultats-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-resultats-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-resultats-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Résultats du problème modèle lus dans le .F06 : déplacements (bleu), réactions (orange) et efforts axiaux (rouge)
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>On vérifie ensuite les résultats :</p>
+<ul>
+<li><strong>Équilibre global</strong> : en <span class="math inline">\(x\)</span>, la somme des réactions et de la force appliquée vaut 0.0 ; en <span class="math inline">\(y\)</span>, elle vaut 0.0.</li>
+<li><strong>Calcul à la main</strong> : on trouve <span class="math inline">\(u_{2x} = 0\)</span>, <span class="math inline">\(u_{3x} = 0{,}4\)</span> et <span class="math inline">\(u_{3y} = -0{,}2\)</span>. MYSTRAN donne <span class="math inline">\(u_{3x} =\)</span> 0.3999998, l’écart venant de l’arrondi de l’aire <span class="math inline">\(200\sqrt{2}\)</span> à <span class="math inline">\(282{,}843\)</span>.</li>
+</ul>
+</section>
+</section>
+<section id="étape-2-écrire-le-fichier-dinstructions-de-lexercice" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="étape-2-écrire-le-fichier-dinstructions-de-lexercice"><span class="header-section-number">4.2</span> Étape 2 – Écrire le fichier d’instructions de l’exercice</h2>
+<p>En partant de <code>TP0_fichier_depart.dat</code>, écrivez le fichier d’instructions du treillis de la <a href="#fig-exercice" class="quarto-xref">Figure&nbsp;1</a>. Convertissez toutes les données dans le système {N, mm, s} avant de les saisir.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Rappel : données de l’exercice
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="17d24e9f" class="cell" data-execution_count="28">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-29-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Donnée</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Module d’Young (tous les barreaux)</td>
+<td><span class="math inline">\(E = 200\ \text{GPa}\)</span></td>
+</tr>
+<tr class="even">
+<td>Aire des barreaux inclinés (5 et 6)</td>
+<td><span class="math inline">\(A = 10\sqrt{2}\ \text{cm}^2\)</span></td>
+</tr>
+<tr class="odd">
+<td>Aire des autres barreaux</td>
+<td><span class="math inline">\(A = 5\ \text{cm}^2\)</span></td>
+</tr>
+<tr class="even">
+<td>Force appliquée au nœud 5</td>
+<td><span class="math inline">\(\lVert \vec F \rVert = 10^4\ \text{N}\)</span>, vers le bas</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Convention à respecter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Fixez l’origine <span class="math inline">\((0.0,\ 0.0)\)</span> au <strong>nœud 2</strong> et travaillez dans le système d’unités <strong>{N, mm, s}</strong>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>Respectez les règles de syntaxe suivantes :</p>
+<ul>
+<li>Respectez scrupuleusement la syntaxe de la documentation (virgules, passages à la ligne, etc.).</li>
+<li>Si un champ n’est pas nécessaire, laissez l’espace entre les virgules vide : MYSTRAN prend alors la valeur par défaut.</li>
+<li>Chaque champ attend un entier, un réel ou une chaîne de caractères. <strong>Les réels doivent contenir un point décimal</strong> : écrivez <code>10.0</code> et non <code>10</code>.</li>
+<li>Pas d’espace au milieu d’un champ, pas de tabulation.</li>
+<li>Chaque nœud (élément, propriété…) doit avoir un identifiant unique.</li>
+<li>Si MYSTRAN refuse votre fichier, lisez les messages d’erreur dans le <code>.F06</code> et le <code>.ERR</code> : ils indiquent la carte en cause.</li>
+</ul>
+</section>
+<section id="étape-3-calculer-et-relever-les-résultats" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="étape-3-calculer-et-relever-les-résultats"><span class="header-section-number">4.3</span> Étape 3 – Calculer et relever les résultats</h2>
+<p>Exécutez votre fichier avec MYSTRAN, puis relevez :</p>
+<ol type="a">
+<li>les déplacements de tous les nœuds ;</li>
+<li>les réactions aux appuis ;</li>
+<li>l’allongement de chaque barreau ;</li>
+<li>l’effort axial dans chaque barreau.</li>
+</ol>
+</section>
+<section id="étape-4-tracer-la-déformée-bonus" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="étape-4-tracer-la-déformée-bonus"><span class="header-section-number">4.4</span> Étape 4 – Tracer la déformée (bonus)</h2>
+<p>Tracez l’allure des configurations initiale et déformée (à la main, dans Excel, Matlab, Python…). Pour mieux visualiser la déformée, amplifiez les déplacements avec un facteur d’échelle.</p>
+</section>
+<section id="étape-5-renforcer-la-structure-bonus" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="étape-5-renforcer-la-structure-bonus"><span class="header-section-number">4.5</span> Étape 5 – Renforcer la structure (bonus)</h2>
+<p>On souhaite réduire le déplacement en <span class="math inline">\(y\)</span> du nœud 5. Pour cela, on envisage de renforcer la structure en ajoutant un barreau supplémentaire, soit entre les nœuds 1 et 3, soit entre les nœuds 2 et 3. Les nouveaux barreaux ont les mêmes caractéristiques que les barreaux existants.</p>
+<p>Quelle est la solution la plus efficace ? La solution la plus économique ? Commentez vos résultats.</p>
+</section>
+</section>
+<section id="vérifier-vos-résultats" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Vérifier vos résultats</h1>
+<p>Un résultat éléments finis n’est pas correct parce que le calcul s’est terminé sans erreur. Faites au moins les vérifications suivantes :</p>
+<ul>
+<li><strong>Équilibre global.</strong> La somme des réactions et de la force appliquée doit être nulle en <span class="math inline">\(x\)</span> et en <span class="math inline">\(y\)</span>. Vérifiez aussi l’équilibre des moments, par exemple autour du nœud 2.</li>
+<li><strong>Calcul à la main.</strong> Le treillis initial est isostatique : les efforts dans les barreaux se calculent par la méthode des nœuds. Commencez par un nœud qui ne relie que deux barreaux, et comparez au moins deux efforts avec le <code>.F06</code>.</li>
+<li><strong>Cohérence entre efforts et déplacements.</strong> Pour chaque barreau, l’allongement calculé à partir de l’effort, <span class="math inline">\(\Delta L = NL/(EA)\)</span>, doit être égal à celui obtenu à partir des déplacements des deux nœuds projetés sur l’axe du barreau.</li>
+<li><strong>Ordre de grandeur.</strong> Calculez la contrainte <span class="math inline">\(\sigma = N/A\)</span> dans le barreau le plus chargé et comparez-la à la limite élastique d’un acier courant. Les déplacements obtenus vous semblent-ils plausibles pour une structure de 2 m ?</li>
+<li><strong>Signes.</strong> Les barreaux que vous attendiez en traction le sont-ils ? Ceux en compression ?</li>
+</ul>
+</section>
+<section id="préparer-loral" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Préparer l’oral</h1>
+<p>À l’oral, on vous demandera d’expliquer vos choix de modélisation et vos résultats. Soyez prêts à discuter des points suivants :</p>
+<ul>
+<li>le rôle de chaque champ des cartes utilisées, en particulier ceux laissés vides ou bloqués en permanence ;</li>
+<li>le lien entre la structure (nombre de barreaux et d’appuis) et ce qui détermine les efforts dans les barreaux ;</li>
+<li>les hypothèses de l’élément de barreau et leurs conséquences sur la précision de la solution ;</li>
+<li>la cohérence des unités dans le système {N, mm, s} ;</li>
+<li>l’hypothèse des petits déplacements et la façon de représenter la déformée.</li>
+</ul>
+</section>
+<section id="crédits" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Crédits</h1>
+<p>Voir <a href="../CREDITS.html">CREDITS.md</a>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/ErikVasii\.github\.io\/FSE_Test\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Code défilable","output":"Sortie défilable"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../index.html" class="pagination-link" aria-label="Accueil">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Accueil</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../tp1/index.html" class="pagination-link" aria-label="Présentation et annexes">
+        <span class="nav-page-text">Présentation et annexes</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>MEC8470 · Éléments finis en mécanique du solide</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

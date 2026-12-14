@@ -1,0 +1,2391 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Voir CREDITS.md">
+
+<title>TP1 – Bouclier anti-radiation – MEC8470 – Travaux pratiques</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../tp1/seance-1.html" rel="next">
+<link href="../tp0/index.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d45c8adf824e5ae66df802ef107fc776.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Aller au contenu principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">MEC8470 – Travaux pratiques</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Accueil</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../CREDITS.html"> 
+<span class="menu-text">Crédits</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barre d'outils">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Fil d'Ariane"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tp1/index.html">TP1 – Bouclier anti-radiation</a></li><li class="breadcrumb-item"><a href="../tp1/index.html">Présentation et annexes</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Accueil</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">TP0 – Introduction</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tp0/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Treillis plan</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">TP1 – Bouclier anti-radiation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tp1/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Présentation et annexes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tp1/seance-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 1 : exercices A à D</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tp1/seance-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 2 : exercices E et F</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tp1/seance-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 3 : exercice G et contraintes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tp1/seance-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 4 : exercices H à J</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#objectifs" id="toc-objectifs" class="nav-link active" data-scroll-target="#objectifs"><span class="header-section-number">1</span> Objectifs</a></li>
+  <li><a href="#mise-en-situation" id="toc-mise-en-situation" class="nav-link" data-scroll-target="#mise-en-situation"><span class="header-section-number">2</span> Mise en situation</a>
+  <ul class="collapse">
+  <li><a href="#sections-de-poutres" id="toc-sections-de-poutres" class="nav-link" data-scroll-target="#sections-de-poutres"><span class="header-section-number">2.1</span> Sections de poutres</a></li>
+  <li><a href="#maillage" id="toc-maillage" class="nav-link" data-scroll-target="#maillage"><span class="header-section-number">2.2</span> Maillage</a></li>
+  <li><a href="#conditions-aux-limites" id="toc-conditions-aux-limites" class="nav-link" data-scroll-target="#conditions-aux-limites"><span class="header-section-number">2.3</span> Conditions aux limites</a></li>
+  <li><a href="#chargement" id="toc-chargement" class="nav-link" data-scroll-target="#chargement"><span class="header-section-number">2.4</span> Chargement</a></li>
+  <li><a href="#votre-variante-du-design" id="toc-votre-variante-du-design" class="nav-link" data-scroll-target="#votre-variante-du-design"><span class="header-section-number">2.5</span> Votre variante du design</a></li>
+  </ul></li>
+  <li><a href="#préparation" id="toc-préparation" class="nav-link" data-scroll-target="#préparation"><span class="header-section-number">3</span> Préparation</a>
+  <ul class="collapse">
+  <li><a href="#fichiers-à-télécharger" id="toc-fichiers-à-télécharger" class="nav-link" data-scroll-target="#fichiers-à-télécharger"><span class="header-section-number">3.1</span> Fichiers à télécharger</a></li>
+  <li><a href="#notions-à-revoir" id="toc-notions-à-revoir" class="nav-link" data-scroll-target="#notions-à-revoir"><span class="header-section-number">3.2</span> Notions à revoir</a></li>
+  </ul></li>
+  <li><a href="#démarche" id="toc-démarche" class="nav-link" data-scroll-target="#démarche"><span class="header-section-number">4</span> Démarche</a></li>
+  <li><a href="#vérifier-vos-résultats" id="toc-vérifier-vos-résultats" class="nav-link" data-scroll-target="#vérifier-vos-résultats"><span class="header-section-number">5</span> Vérifier vos résultats</a></li>
+  <li><a href="#préparer-loral" id="toc-préparer-loral" class="nav-link" data-scroll-target="#préparer-loral"><span class="header-section-number">6</span> Préparer l’oral</a></li>
+  <li><a href="#annexes" id="toc-annexes" class="nav-link" data-scroll-target="#annexes"><span class="header-section-number">7</span> Annexes</a>
+  <ul class="collapse">
+  <li><a href="#sec-annexe-equipes" id="toc-sec-annexe-equipes" class="nav-link" data-scroll-target="#sec-annexe-equipes"><span class="header-section-number">7.1</span> Valeurs dépendant du numéro d’équipe</a></li>
+  <li><a href="#profilés-courants" id="toc-profilés-courants" class="nav-link" data-scroll-target="#profilés-courants"><span class="header-section-number">7.2</span> Profilés courants</a></li>
+  <li><a href="#rappels-sur-les-propriétés-de-section" id="toc-rappels-sur-les-propriétés-de-section" class="nav-link" data-scroll-target="#rappels-sur-les-propriétés-de-section"><span class="header-section-number">7.3</span> Rappels sur les propriétés de section</a></li>
+  </ul></li>
+  <li><a href="#crédits" id="toc-crédits" class="nav-link" data-scroll-target="#crédits"><span class="header-section-number">8</span> Crédits</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Autres formats</h2><ul><li><a href="index.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Fil d'Ariane"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tp1/index.html">TP1 – Bouclier anti-radiation</a></li><li class="breadcrumb-item"><a href="../tp1/index.html">Présentation et annexes</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">TP1 – Bouclier anti-radiation</h1>
+<p class="subtitle lead">MEC8470 – Éléments finis en mécanique du solide</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Auteur·rice</div>
+    <div class="quarto-title-meta-contents">
+             <p>Voir CREDITS.md </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Date de publication</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2026/12/14</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>En bref
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Durée</strong> : 4 séances</li>
+<li><strong>Travail</strong> : en équipe (chaque équipe étudie une variante du design, selon son numéro)</li>
+<li><strong>Logiciel</strong> : MYSTRAN (fichier d’instructions écrit à la main)</li>
+<li><strong>Évaluation</strong> : oraux</li>
+</ul>
+</div>
+</div>
+<section id="objectifs" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Objectifs</h1>
+<p>À la fin de ce TP, vous serez capable de réaliser, en autonomie, l’analyse statique linéaire d’un assemblage simple de poutres et de plaques. En particulier, vous saurez :</p>
+<ul>
+<li>utiliser des éléments de poutre : propriétés de section, orientation dans l’espace, excentricités ;</li>
+<li>utiliser des éléments de plaque et comparer différentes formulations ;</li>
+<li>utiliser des éléments rigides ;</li>
+<li>relâcher des degrés de liberté ;</li>
+<li>écrire des relations entre degrés de liberté (<em>Multi Point Constraints</em>, MPC) ;</li>
+<li>exploiter un plan de symétrie et combiner des cas de chargement ;</li>
+<li>post-traiter les contraintes dans des éléments de poutre.</li>
+</ul>
+</section>
+<section id="mise-en-situation" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Mise en situation</h1>
+<p>La structure étudiée est un bouclier anti-radiation mobile de la centrale nucléaire Pickering B, en Ontario. Il protège la machine de remplacement des grappes d’uranium des radiations du réacteur. C’est un assemblage de poutres qui supporte 4 dalles de béton et repose sur 4 appuis (<a href="#fig-iso" class="quarto-xref">Figure&nbsp;1</a>).</p>
+<div id="fig-iso" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-iso-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-iso" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-iso-a" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-iso-a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/iso_sans_dalles.png" class="img-fluid figure-img" data-ref-parent="fig-iso">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-iso-a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Structure sans les dalles de béton
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-iso" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-iso-b" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-iso-b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/iso_avec_dalles.png" class="img-fluid figure-img" data-ref-parent="fig-iso">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-iso-b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) Structure avec les 4 dalles de béton
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-iso-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Vues isométriques du bouclier anti-radiation
+</figcaption>
+</figure>
+</div>
+<p>L’objectif du TP est d’étudier la réponse statique de cette structure pour différents scénarios. On analyse d’abord la structure saine (exercice A). On étudie ensuite une structure défaillante (exercices B à D), puis une structure renforcée (exercices E, F, H, I et J), et un cas de chargement plus sévère (exercice G). Les contraintes ne doivent pas dépasser la <strong>contrainte en service maximale autorisée de 180 MPa</strong>.</p>
+<section id="sections-de-poutres" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="sections-de-poutres"><span class="header-section-number">2.1</span> Sections de poutres</h2>
+<p>La structure utilise quatre types de sections (<a href="#fig-sections" class="quarto-xref">Figure&nbsp;2</a>). Les deux premières sont obtenues en assemblant des profilés en C et des plaques ; les deux autres sont des sections standard.</p>
+<div id="fig-sections" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sections-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/sections.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sections-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: (A) Bogie : deux MC 460 × 86 et deux plaques de recouvrement. (B) 2 MC 460 × ??, deux MC 460 × ?? assemblés (?? dépend de votre équipe). (C) HSS, exercice E seulement. (D) Section en I : W 460 × 128 et S 460 × 81.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="maillage" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="maillage"><span class="header-section-number">2.2</span> Maillage</h2>
+<p>Grâce au plan de symétrie, on ne modélise que la moitié de la structure. Le maillage est <strong>imposé</strong> (<a href="#fig-maillage" class="quarto-xref">Figure&nbsp;3</a>) : il facilite le déroulement du TP et la correction. Les longueurs <span class="math inline">\(L_1\)</span> et <span class="math inline">\(L_2\)</span> dépendent de votre numéro d’équipe.</p>
+<div id="cell-fig-maillage" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div id="fig-maillage" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-maillage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-maillage-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-maillage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Maillage imposé d’une moitié de la structure (dimensions en mm). Les numéros d’éléments sont encerclés ; la couleur indique la section (carte PBAR).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="conditions-aux-limites" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="conditions-aux-limites"><span class="header-section-number">2.3</span> Conditions aux limites</h2>
+<p>Les nœuds 11 et 14 sont les appuis de la structure. Les nœuds 27, 33 et 43 sont sur le plan de symétrie (<a href="#fig-cl" class="quarto-xref">Figure&nbsp;4</a>).</p>
+<div id="cell-fig-cl" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div id="fig-cl" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-cl-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Conditions aux limites
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="chargement" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="chargement"><span class="header-section-number">2.4</span> Chargement</h2>
+<p><strong>Dalles de béton.</strong></p>
+<ul>
+<li>Chaque dalle de béton lourd pèse 52 kN. Ce poids est réparti sur quatre points situés au milieu des côtés de la dalle, soit 13 kN par point.</li>
+<li>Il n’y a pas de nœud entre les nœuds 25 et 31, ni entre les nœuds 27 et 33. La charge de 13 kN y est donc répartie à parts égales sur les deux nœuds les plus proches (6,5 kN par nœud).</li>
+<li>Chaque charge ponctuelle a une excentricité de 157 mm par rapport au centre de la poutre 2 MC 460. On applique donc aussi au nœud un moment équivalent, par exemple <span class="math inline">\(13\ \text{kN} \times 157\ \text{mm} = 2041\ \text{kN·mm}\)</span>.</li>
+</ul>
+<p><strong>Masse structurale.</strong> Le poids propre de la structure est calculé par le logiciel à partir de la géométrie des éléments, de la masse volumique du matériau et de l’accélération définie par la carte <code>GRAV</code>.</p>
+<p><strong>Masse non structurale.</strong> Les poutres 2 MC 460 de la <a href="#fig-chargement" class="quarto-xref">Figure&nbsp;5</a> sont remplies de béton. En première approximation, ce béton ne participe pas à la rigidité : c’est une charge morte de 2,83 N/mm, transmise par le champ <code>NSM</code> de la carte <code>PBAR</code>.</p>
+<div id="cell-fig-chargement" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div id="fig-chargement" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-chargement-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-chargement-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-chargement-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Charges dues aux dalles de béton (kN) et poutres remplies de béton
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Valeurs simplifiées imposées
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En toute rigueur, la masse non structurale et le moment équivalent dépendent des dimensions du profilé MC 460 de votre équipe. Ne refaites pas ces calculs : utilisez les valeurs déjà inscrites dans le fichier de départ. Ces simplifications limitent les risques d’erreur et facilitent la correction.</p>
+</div>
+</div>
+</section>
+<section id="votre-variante-du-design" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="votre-variante-du-design"><span class="header-section-number">2.5</span> Votre variante du design</h2>
+<p>Chaque équipe étudie une variante légèrement différente du design original. Le numéro d’équipe vous est attribué à la première séance.</p>
+<div id="eq2f624f" class="equipe-widget" style="border:1px solid #dee2e6;border-radius:6px;padding:0.8em 1em;margin:0.5em 0 1em 0;">
+  <label for="eq2f624f-n"><strong>Numéro d'équipe :</strong></label>
+  <input id="eq2f624f-n" type="number" min="1" max="128" value="1" style="width:5em;margin-left:0.5em;">
+  
+<table class="table table-sm caption-top">
+<tbody>
+<tr class="odd">
+<td>Module d'Young E</td>
+<td><strong><span data-k="0"></span> GPa</strong></td>
+</tr>
+<tr class="even">
+<td>Longueur L1</td>
+<td><strong><span data-k="1"></span> mm</strong></td>
+</tr>
+<tr class="odd">
+<td>Longueur L2</td>
+<td><strong><span data-k="2"></span> mm</strong></td>
+</tr>
+<tr class="even">
+<td>Profilés des poutres 2 MC 460</td>
+<td><strong>MC 460 × <span data-k="3"></span></strong></td>
+</tr>
+<tr class="odd">
+<td>Poutres HSS (exercice E)</td>
+<td><strong>type <span data-k="4"></span> : <span data-k="5"></span> mm</strong></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+<script>
+(function() {
+  const D = {"1": ["200", "2600", "2300", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "2": ["200", "2600", "2400", "77.2", "b", "76 \u00d7 51 \u00d7 6.4"], "3": ["200", "2600", "2500", "77.2", "c", "102 \u00d7 51 \u00d7 8"], "4": ["200", "2600", "2600", "77.2", "d", "102 \u00d7 51 \u00d7 6.4"], "5": ["200", "2800", "2300", "77.2", "e", "102 \u00d7 51 \u00d7 4.8"], "6": ["200", "2800", "2400", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "7": ["200", "2800", "2500", "77.2", "b", "76 \u00d7 51 \u00d7 6.4"], "8": ["200", "2800", "2600", "77.2", "c", "102 \u00d7 51 \u00d7 8"], "9": ["200", "3000", "2300", "77.2", "d", "102 \u00d7 51 \u00d7 6.4"], "10": ["200", "3000", "2400", "77.2", "e", "102 \u00d7 51 \u00d7 4.8"], "11": ["200", "3000", "2500", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "12": ["200", "3000", "2600", "77.2", "b", "76 \u00d7 51 \u00d7 6.4"], "13": ["200", "3200", "2300", "77.2", "c", "102 \u00d7 51 \u00d7 8"], "14": ["200", "3200", "2400", "77.2", "d", "102 \u00d7 51 \u00d7 6.4"], "15": ["200", "3200", "2500", "77.2", "e", "102 \u00d7 51 \u00d7 4.8"], "16": ["200", "3200", "2600", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "17": ["200", "2600", "2300", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "18": ["200", "2600", "2400", "68.2", "c", "102 \u00d7 51 \u00d7 8"], "19": ["200", "2600", "2500", "68.2", "d", "102 \u00d7 51 \u00d7 6.4"], "20": ["200", "2600", "2600", "68.2", "e", "102 \u00d7 51 \u00d7 4.8"], "21": ["200", "2800", "2300", "68.2", "a", "76 \u00d7 51 \u00d7 8"], "22": ["200", "2800", "2400", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "23": ["200", "2800", "2500", "68.2", "c", "102 \u00d7 51 \u00d7 8"], "24": ["200", "2800", "2600", "68.2", "d", "102 \u00d7 51 \u00d7 6.4"], "25": ["200", "3000", "2300", "68.2", "e", "102 \u00d7 51 \u00d7 4.8"], "26": ["200", "3000", "2400", "68.2", "a", "76 \u00d7 51 \u00d7 8"], "27": ["200", "3000", "2500", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "28": ["200", "3000", "2600", "68.2", "c", "102 \u00d7 51 \u00d7 8"], "29": ["200", "3200", "2300", "68.2", "d", "102 \u00d7 51 \u00d7 6.4"], "30": ["200", "3200", "2400", "68.2", "e", "102 \u00d7 51 \u00d7 4.8"], "31": ["200", "3200", "2500", "68.2", "a", "76 \u00d7 51 \u00d7 8"], "32": ["200", "3200", "2600", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "33": ["200", "2600", "2300", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "34": ["200", "2600", "2400", "63.5", "d", "102 \u00d7 51 \u00d7 6.4"], "35": ["200", "2600", "2500", "63.5", "e", "102 \u00d7 51 \u00d7 4.8"], "36": ["200", "2600", "2600", "63.5", "a", "76 \u00d7 51 \u00d7 8"], "37": ["200", "2800", "2300", "63.5", "b", "76 \u00d7 51 \u00d7 6.4"], "38": ["200", "2800", "2400", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "39": ["200", "2800", "2500", "63.5", "d", "102 \u00d7 51 \u00d7 6.4"], "40": ["200", "2800", "2600", "63.5", "e", "102 \u00d7 51 \u00d7 4.8"], "41": ["200", "3000", "2300", "63.5", "a", "76 \u00d7 51 \u00d7 8"], "42": ["200", "3000", "2400", "63.5", "b", "76 \u00d7 51 \u00d7 6.4"], "43": ["200", "3000", "2500", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "44": ["200", "3000", "2600", "63.5", "d", "102 \u00d7 51 \u00d7 6.4"], "45": ["200", "3200", "2300", "63.5", "e", "102 \u00d7 51 \u00d7 4.8"], "46": ["200", "3200", "2400", "63.5", "a", "76 \u00d7 51 \u00d7 8"], "47": ["200", "3200", "2500", "63.5", "b", "76 \u00d7 51 \u00d7 6.4"], "48": ["200", "3200", "2600", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "49": ["200", "2600", "2300", "86", "d", "102 \u00d7 51 \u00d7 6.4"], "50": ["200", "2600", "2400", "86", "e", "102 \u00d7 51 \u00d7 4.8"], "51": ["200", "2600", "2500", "86", "a", "76 \u00d7 51 \u00d7 8"], "52": ["200", "2600", "2600", "86", "b", "76 \u00d7 51 \u00d7 6.4"], "53": ["200", "2800", "2300", "86", "c", "102 \u00d7 51 \u00d7 8"], "54": ["200", "2800", "2400", "86", "d", "102 \u00d7 51 \u00d7 6.4"], "55": ["200", "2800", "2500", "86", "e", "102 \u00d7 51 \u00d7 4.8"], "56": ["200", "2800", "2600", "86", "a", "76 \u00d7 51 \u00d7 8"], "57": ["200", "3000", "2300", "86", "b", "76 \u00d7 51 \u00d7 6.4"], "58": ["200", "3000", "2400", "86", "c", "102 \u00d7 51 \u00d7 8"], "59": ["200", "3000", "2500", "86", "d", "102 \u00d7 51 \u00d7 6.4"], "60": ["200", "3000", "2600", "86", "e", "102 \u00d7 51 \u00d7 4.8"], "61": ["200", "3200", "2300", "86", "a", "76 \u00d7 51 \u00d7 8"], "62": ["200", "3200", "2400", "86", "b", "76 \u00d7 51 \u00d7 6.4"], "63": ["200", "3200", "2500", "86", "c", "102 \u00d7 51 \u00d7 8"], "64": ["200", "3200", "2600", "86", "d", "102 \u00d7 51 \u00d7 6.4"], "65": ["190", "2600", "2300", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "66": ["190", "2600", "2400", "77.2", "b", "76 \u00d7 51 \u00d7 6.4"], "67": ["190", "2600", "2500", "77.2", "c", "102 \u00d7 51 \u00d7 8"], "68": ["190", "2600", "2600", "77.2", "d", "102 \u00d7 51 \u00d7 6.4"], "69": ["190", "2800", "2300", "77.2", "e", "102 \u00d7 51 \u00d7 4.8"], "70": ["190", "2800", "2400", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "71": ["190", "2800", "2500", "77.2", "b", "76 \u00d7 51 \u00d7 6.4"], "72": ["190", "2800", "2600", "77.2", "c", "102 \u00d7 51 \u00d7 8"], "73": ["190", "3000", "2300", "77.2", "d", "102 \u00d7 51 \u00d7 6.4"], "74": ["190", "3000", "2400", "77.2", "e", "102 \u00d7 51 \u00d7 4.8"], "75": ["190", "3000", "2500", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "76": ["190", "3000", "2600", "77.2", "b", "76 \u00d7 51 \u00d7 6.4"], "77": ["190", "3200", "2300", "77.2", "c", "102 \u00d7 51 \u00d7 8"], "78": ["190", "3200", "2400", "77.2", "d", "102 \u00d7 51 \u00d7 6.4"], "79": ["190", "3200", "2500", "77.2", "e", "102 \u00d7 51 \u00d7 4.8"], "80": ["190", "3200", "2600", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "81": ["190", "2600", "2300", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "82": ["190", "2600", "2400", "68.2", "c", "102 \u00d7 51 \u00d7 8"], "83": ["190", "2600", "2500", "68.2", "d", "102 \u00d7 51 \u00d7 6.4"], "84": ["190", "2600", "2600", "68.2", "e", "102 \u00d7 51 \u00d7 4.8"], "85": ["190", "2800", "2300", "68.2", "a", "76 \u00d7 51 \u00d7 8"], "86": ["190", "2800", "2400", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "87": ["190", "2800", "2500", "68.2", "c", "102 \u00d7 51 \u00d7 8"], "88": ["190", "2800", "2600", "68.2", "d", "102 \u00d7 51 \u00d7 6.4"], "89": ["190", "3000", "2300", "68.2", "e", "102 \u00d7 51 \u00d7 4.8"], "90": ["190", "3000", "2400", "68.2", "a", "76 \u00d7 51 \u00d7 8"], "91": ["190", "3000", "2500", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "92": ["190", "3000", "2600", "68.2", "c", "102 \u00d7 51 \u00d7 8"], "93": ["190", "3200", "2300", "68.2", "d", "102 \u00d7 51 \u00d7 6.4"], "94": ["190", "3200", "2400", "68.2", "e", "102 \u00d7 51 \u00d7 4.8"], "95": ["190", "3200", "2500", "68.2", "a", "76 \u00d7 51 \u00d7 8"], "96": ["190", "3200", "2600", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "97": ["190", "2600", "2300", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "98": ["190", "2600", "2400", "63.5", "d", "102 \u00d7 51 \u00d7 6.4"], "99": ["190", "2600", "2500", "63.5", "e", "102 \u00d7 51 \u00d7 4.8"], "100": ["190", "2600", "2600", "63.5", "a", "76 \u00d7 51 \u00d7 8"], "101": ["190", "2800", "2300", "63.5", "b", "76 \u00d7 51 \u00d7 6.4"], "102": ["190", "2800", "2400", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "103": ["190", "2800", "2500", "63.5", "d", "102 \u00d7 51 \u00d7 6.4"], "104": ["190", "2800", "2600", "63.5", "e", "102 \u00d7 51 \u00d7 4.8"], "105": ["190", "3000", "2300", "63.5", "a", "76 \u00d7 51 \u00d7 8"], "106": ["190", "3000", "2400", "63.5", "b", "76 \u00d7 51 \u00d7 6.4"], "107": ["190", "3000", "2500", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "108": ["190", "3000", "2600", "63.5", "d", "102 \u00d7 51 \u00d7 6.4"], "109": ["190", "3200", "2300", "63.5", "e", "102 \u00d7 51 \u00d7 4.8"], "110": ["190", "3200", "2400", "63.5", "a", "76 \u00d7 51 \u00d7 8"], "111": ["190", "3200", "2500", "63.5", "b", "76 \u00d7 51 \u00d7 6.4"], "112": ["190", "3200", "2600", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "113": ["190", "2600", "2300", "86", "d", "102 \u00d7 51 \u00d7 6.4"], "114": ["190", "2600", "2400", "86", "e", "102 \u00d7 51 \u00d7 4.8"], "115": ["190", "2600", "2500", "86", "a", "76 \u00d7 51 \u00d7 8"], "116": ["190", "2600", "2600", "86", "b", "76 \u00d7 51 \u00d7 6.4"], "117": ["190", "2800", "2300", "86", "c", "102 \u00d7 51 \u00d7 8"], "118": ["190", "2800", "2400", "86", "d", "102 \u00d7 51 \u00d7 6.4"], "119": ["190", "2800", "2500", "86", "e", "102 \u00d7 51 \u00d7 4.8"], "120": ["190", "2800", "2600", "86", "a", "76 \u00d7 51 \u00d7 8"], "121": ["190", "3000", "2300", "86", "b", "76 \u00d7 51 \u00d7 6.4"], "122": ["190", "3000", "2400", "86", "c", "102 \u00d7 51 \u00d7 8"], "123": ["190", "3000", "2500", "86", "d", "102 \u00d7 51 \u00d7 6.4"], "124": ["190", "3000", "2600", "86", "e", "102 \u00d7 51 \u00d7 4.8"], "125": ["190", "3200", "2300", "86", "a", "76 \u00d7 51 \u00d7 8"], "126": ["190", "3200", "2400", "86", "b", "76 \u00d7 51 \u00d7 6.4"], "127": ["190", "3200", "2500", "86", "c", "102 \u00d7 51 \u00d7 8"], "128": ["190", "3200", "2600", "86", "d", "102 \u00d7 51 \u00d7 6.4"]};
+  const root = document.getElementById("eq2f624f");
+  const inp = document.getElementById("eq2f624f-n");
+  function maj() {
+    const v = D[String(parseInt(inp.value))];
+    root.querySelectorAll("[data-k]").forEach(el => {
+      el.textContent = v ? v[+el.dataset.k] : "–";
+    });
+    try { localStorage.setItem("mec8470-equipe", inp.value); } catch (e) {}
+  }
+  try { const s = localStorage.getItem("mec8470-equipe"); if (s) inp.value = s; } catch (e) {}
+  inp.addEventListener("input", maj);
+  maj();
+})();
+</script>
+<p>Le tableau complet des 128 variantes est en annexe (<a href="#sec-annexe-equipes" class="quarto-xref">Section&nbsp;7.1</a>).</p>
+</section>
+</section>
+<section id="préparation" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Préparation</h1>
+<section id="fichiers-à-télécharger" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="fichiers-à-télécharger"><span class="header-section-number">3.1</span> Fichiers à télécharger</h2>
+<p><a href="fichiers-etudiants/TP1_fichier_depart.dat" class="btn btn-primary" download="TP1_fichier_depart.dat">Télécharger TP1_fichier_depart.dat</a></p>
+<p>C’est le fichier d’instructions du <strong>design original</strong>. Vous le modifierez pour obtenir le modèle de votre variante à l’exercice A. Les autres fichiers sont donnés dans la page de chaque séance.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Conservez tous vos fichiers
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pour chaque exercice, conservez le fichier d’instructions et les fichiers de résultats. Vous en aurez besoin aux séances suivantes, en particulier pour le calcul des contraintes, et ils servent de support à l’oral.</p>
+</div>
+</div>
+</section>
+<section id="notions-à-revoir" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="notions-à-revoir"><span class="header-section-number">3.2</span> Notions à revoir</h2>
+<ul>
+<li>Le TP0 : structure d’un fichier d’instructions, exécution de MYSTRAN, lecture du <code>.F06</code>.</li>
+<li>Les éléments de poutre : repère local, flexion dans deux plans, torsion.</li>
+<li>Les propriétés de section : aire, moments quadratiques, constante de torsion des sections ouvertes et fermées (voir l’annexe).</li>
+</ul>
+</section>
+</section>
+<section id="démarche" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Démarche</h1>
+<p>Le TP se déroule sur 4 séances. Chaque séance a sa page :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Séance</th>
+<th>Exercices</th>
+<th>Notions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../tp1/seance-1.html">Séance 1</a></td>
+<td>A à D</td>
+<td>Fichier de départ, cartes <code>PBAR</code> et <code>CBAR</code>, relâchement de degrés de liberté</td>
+</tr>
+<tr class="even">
+<td><a href="../tp1/seance-2.html">Séance 2</a></td>
+<td>E et F</td>
+<td>Renforcement par des diagonales HSS, excentricités, flambement, relations MPC</td>
+</tr>
+<tr class="odd">
+<td><a href="../tp1/seance-3.html">Séance 3</a></td>
+<td>G</td>
+<td>Symétrie et antisymétrie, combinaison de cas de chargement, calcul des contraintes</td>
+</tr>
+<tr class="even">
+<td><a href="../tp1/seance-4.html">Séance 4</a></td>
+<td>H à J</td>
+<td>Renforcement par des plaques, éléments rigides <code>RBE2</code>, éléments <code>CSHEAR</code> et <code>CQUAD4</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="vérifier-vos-résultats" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Vérifier vos résultats</h1>
+<p>Pour tous les exercices, contrôlez au minimum :</p>
+<ul>
+<li><strong>L’équilibre global</strong> : la somme des réactions verticales (<code>SPC FORCES</code>) doit équilibrer le poids total appliqué à la demi-structure. Les charges appliquées sont listées dans le tableau <code>APPLIED FORCES</code> (demandé par <code>OLOAD = ALL</code>).</li>
+<li><strong>La déformée</strong> : le déplacement vertical maximal doit être au nœud 27, le plus éloigné des appuis. Son ordre de grandeur doit rester plausible pour une structure de 13 m.</li>
+<li><strong>La cohérence entre exercices</strong> : une structure défaillante doit se déformer davantage que la structure saine, une structure renforcée moins.</li>
+</ul>
+</section>
+<section id="préparer-loral" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Préparer l’oral</h1>
+<p>À l’oral, on vous demandera d’expliquer vos choix de modélisation et vos résultats. Soyez prêts à discuter des points suivants :</p>
+<ul>
+<li>les hypothèses de travail du modèle (degrés de liberté bloqués à tous les nœuds) et leurs conséquences sur les efforts repris par les poutres ;</li>
+<li>la modélisation d’une moitié de structure et ses conséquences pour les éléments situés sur le plan de symétrie ;</li>
+<li>le passage d’une charge excentrée à une charge appliquée au nœud ;</li>
+<li>la différence entre masse structurale, masse non structurale et rigidité.</li>
+</ul>
+<p>Chaque séance a aussi ses propres pistes.</p>
+</section>
+<section id="annexes" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Annexes</h1>
+<section id="sec-annexe-equipes" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="sec-annexe-equipes"><span class="header-section-number">7.1</span> Valeurs dépendant du numéro d’équipe</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 9%">
+<col style="width: 7%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 9%">
+<col style="width: 7%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Équipe</th>
+<th style="text-align: right;">E (GPa)</th>
+<th style="text-align: right;">L1 (mm)</th>
+<th style="text-align: right;">L2 (mm)</th>
+<th style="text-align: right;">MC 460 ×</th>
+<th style="text-align: left;">HSS</th>
+<th style="text-align: right;">Équipe</th>
+<th style="text-align: right;">E (GPa)</th>
+<th style="text-align: right;">L1 (mm)</th>
+<th style="text-align: right;">L2 (mm)</th>
+<th style="text-align: right;">MC 460 ×</th>
+<th style="text-align: left;">HSS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">a</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">a</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">b</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">b</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">c</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">c</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">d</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">d</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">e</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">e</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">a</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">a</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">b</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">b</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">c</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">c</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">d</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">d</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">e</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">e</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">a</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">a</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">b</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">b</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">c</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">c</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">d</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">d</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">e</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">e</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">a</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: left;">a</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">b</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">b</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">c</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">c</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">d</td>
+<td style="text-align: right;">83</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">d</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">e</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">e</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">a</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">a</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">b</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">b</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">c</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">c</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">d</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">d</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">e</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">e</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">a</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">a</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">b</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">b</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">c</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">c</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">d</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">d</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">e</td>
+<td style="text-align: right;">94</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">e</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">a</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">a</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">b</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: left;">b</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">c</td>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">c</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">d</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">d</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">e</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">e</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">a</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">a</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">b</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">b</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">c</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">c</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">d</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">d</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">e</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">e</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">a</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">a</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">b</td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">b</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">c</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">c</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">d</td>
+<td style="text-align: right;">108</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">d</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">e</td>
+<td style="text-align: right;">109</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">e</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">a</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">a</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">b</td>
+<td style="text-align: right;">111</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">b</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">c</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: left;">c</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">d</td>
+<td style="text-align: right;">113</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">d</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">e</td>
+<td style="text-align: right;">114</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">e</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">a</td>
+<td style="text-align: right;">115</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">a</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">b</td>
+<td style="text-align: right;">116</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">b</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">c</td>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">c</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">d</td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">d</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">e</td>
+<td style="text-align: right;">119</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">e</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">a</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">2800</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">a</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">b</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">b</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">c</td>
+<td style="text-align: right;">122</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">c</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">d</td>
+<td style="text-align: right;">123</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">d</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">e</td>
+<td style="text-align: right;">124</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">e</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">a</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2300</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">a</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">b</td>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">b</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">c</td>
+<td style="text-align: right;">127</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">c</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">d</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: left;">d</td>
+</tr>
+</tbody>
+</table>
+<p>Types de poutres HSS :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Dimensions (mm)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">a</td>
+<td style="text-align: left;">76 × 51 × 8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">b</td>
+<td style="text-align: left;">76 × 51 × 6.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">c</td>
+<td style="text-align: left;">102 × 51 × 8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">d</td>
+<td style="text-align: left;">102 × 51 × 6.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">e</td>
+<td style="text-align: left;">102 × 51 × 4.8</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="profilés-courants" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="profilés-courants"><span class="header-section-number">7.2</span> Profilés courants</h2>
+<p><strong>Profilés en C, MC 460</strong> (hauteur <span class="math inline">\(d\)</span>, largeur <span class="math inline">\(b\)</span>, épaisseur de semelle <span class="math inline">\(t\)</span>, épaisseur d’âme <span class="math inline">\(w\)</span>) :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Profilé</th>
+<th>Aire (mm²)</th>
+<th><span class="math inline">\(I_x\)</span> (10⁶ mm⁴)</th>
+<th><span class="math inline">\(I_y\)</span> (10⁶ mm⁴)</th>
+<th><span class="math inline">\(J\)</span> (10³ mm⁴)</th>
+<th><span class="math inline">\(d\)</span> (mm)</th>
+<th><span class="math inline">\(b\)</span> (mm)</th>
+<th><span class="math inline">\(t\)</span> (mm)</th>
+<th><span class="math inline">\(w\)</span> (mm)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MC 460 × 86</td>
+<td>11 100</td>
+<td>283</td>
+<td>7,45</td>
+<td>1 190</td>
+<td>457</td>
+<td>107</td>
+<td>15,9</td>
+<td>17,8</td>
+</tr>
+<tr class="even">
+<td>MC 460 × 77,2</td>
+<td>9 860</td>
+<td>262</td>
+<td>6,81</td>
+<td>854</td>
+<td>457</td>
+<td>104</td>
+<td>15,9</td>
+<td>15,2</td>
+</tr>
+<tr class="odd">
+<td>MC 460 × 68,2</td>
+<td>8 740</td>
+<td>243</td>
+<td>8,35</td>
+<td>619</td>
+<td>457</td>
+<td>102</td>
+<td>15,9</td>
+<td>12,7</td>
+</tr>
+<tr class="even">
+<td>MC 460 × 63,5</td>
+<td>8 120</td>
+<td>232</td>
+<td>5,94</td>
+<td>522</td>
+<td>457</td>
+<td>100</td>
+<td>15,9</td>
+<td>11,4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Profilés en I, S 460 et W 460</strong> :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Profilé</th>
+<th>Aire (mm²)</th>
+<th><span class="math inline">\(I_x\)</span> (10⁶ mm⁴)</th>
+<th><span class="math inline">\(I_y\)</span> (10⁶ mm⁴)</th>
+<th><span class="math inline">\(J\)</span> (10³ mm⁴)</th>
+<th><span class="math inline">\(d\)</span> (mm)</th>
+<th><span class="math inline">\(b\)</span> (mm)</th>
+<th><span class="math inline">\(t\)</span> (mm)</th>
+<th><span class="math inline">\(w\)</span> (mm)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S 460 × 104</td>
+<td>13 300</td>
+<td>387</td>
+<td>10,3</td>
+<td>1 740</td>
+<td>457</td>
+<td>159</td>
+<td>17,6</td>
+<td>18,1</td>
+</tr>
+<tr class="even">
+<td>S 460 × 81,4</td>
+<td>10 400</td>
+<td>335</td>
+<td>8,77</td>
+<td>986</td>
+<td>457</td>
+<td>152</td>
+<td>17,6</td>
+<td>11,7</td>
+</tr>
+<tr class="odd">
+<td>W 460 × 144</td>
+<td>18 400</td>
+<td>726</td>
+<td>83,6</td>
+<td>2 440</td>
+<td>472</td>
+<td>283</td>
+<td>22,1</td>
+<td>13,6</td>
+</tr>
+<tr class="even">
+<td>W 460 × 128</td>
+<td>16 400</td>
+<td>637</td>
+<td>73,3</td>
+<td>1 720</td>
+<td>467</td>
+<td>282</td>
+<td>19,6</td>
+<td>12,2</td>
+</tr>
+<tr class="odd">
+<td>W 460 × 113</td>
+<td>14 400</td>
+<td>556</td>
+<td>63,3</td>
+<td>1 180</td>
+<td>463</td>
+<td>280</td>
+<td>17,3</td>
+<td>10,8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Profilés tubulaires rectangulaires (HSS)</strong> :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Profilé (mm)</th>
+<th>Épaisseur (mm)</th>
+<th>Masse (kg/m)</th>
+<th>Aire (mm²)</th>
+<th><span class="math inline">\(I_x\)</span> (10⁶ mm⁴)</th>
+<th><span class="math inline">\(I_y\)</span> (10⁶ mm⁴)</th>
+<th><span class="math inline">\(J\)</span> (10³ mm⁴)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>76 × 51 × 8,0</td>
+<td>7,95</td>
+<td>12,6</td>
+<td>1 600</td>
+<td>1,02</td>
+<td>0,527</td>
+<td>1 270</td>
+</tr>
+<tr class="even">
+<td>76 × 51 × 6,4</td>
+<td>6,35</td>
+<td>10,6</td>
+<td>1 350</td>
+<td>0,919</td>
+<td>0,479</td>
+<td>1 110</td>
+</tr>
+<tr class="odd">
+<td>76 × 51 × 4,8</td>
+<td>4,78</td>
+<td>8,35</td>
+<td>1 060</td>
+<td>0,775</td>
+<td>0,408</td>
+<td>911</td>
+</tr>
+<tr class="even">
+<td>76 × 51 × 3,8</td>
+<td>3,81</td>
+<td>6,35</td>
+<td>872</td>
+<td>0,660</td>
+<td>0,350</td>
+<td>762</td>
+</tr>
+<tr class="odd">
+<td>102 × 51 × 8,0</td>
+<td>7,95</td>
+<td>15,8</td>
+<td>2 010</td>
+<td>2,21</td>
+<td>0,714</td>
+<td>1 950</td>
+</tr>
+<tr class="even">
+<td>102 × 51 × 6,4</td>
+<td>6,35</td>
+<td>13,1</td>
+<td>1 670</td>
+<td>1,95</td>
+<td>0,640</td>
+<td>1 690</td>
+</tr>
+<tr class="odd">
+<td>102 × 51 × 4,8</td>
+<td>4,78</td>
+<td>10,3</td>
+<td>1 310</td>
+<td>1,61</td>
+<td>0,537</td>
+<td>1 370</td>
+</tr>
+<tr class="even">
+<td>102 × 51 × 3,8</td>
+<td>3,81</td>
+<td>8,37</td>
+<td>1 070</td>
+<td>1,36</td>
+<td>0,457</td>
+<td>1 140</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="rappels-sur-les-propriétés-de-section" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="rappels-sur-les-propriétés-de-section"><span class="header-section-number">7.3</span> Rappels sur les propriétés de section</h2>
+<p>Les formules suivantes donnent les propriétés qui ne figurent pas directement dans les tableaux. Pour le détail des dérivations, voir <em>Résistance des matériaux</em>, 3<sup>e</sup> éd., Bazergui et al.</p>
+<p><strong>Bogie</strong> (éléments 1, 2 et 3 ; PBAR 10, déjà renseignée dans le fichier de départ). Deux MC 460 × 86 et deux plaques de recouvrement de <span class="math inline">\(240 \times 19\)</span> mm :</p>
+<p><span class="math display">\[A = 2\,(11\,100 + 240 \times 19) = 31\,320\ \text{mm}^2, \qquad
+I_z = 2\,(283 \times 10^6) + 2\left[\frac{b_1 t_1^3}{12} + b_1 t_1 \left(\frac{d + t_1}{2}\right)^2\right] = 1082{,}9 \times 10^6\ \text{mm}^4\]</span></p>
+<p><strong>Membrures 2 MC 460 × ??</strong> (éléments 15, 16, 21 à 26 et 31 à 34 ; PBAR 11 et 12). Section fermée formée de deux profilés en C :</p>
+<p><span class="math display">\[J = \frac{4 A_m^2}{\oint \frac{ds}{t}}
+= \frac{4\,\big[(d - t)(2b - w)\big]^2}{2\left[\dfrac{d - t}{w} + \dfrac{2b - w}{t}\right]},
+\qquad
+K_y = \frac{A_\text{âme}}{A_\text{totale}} = \frac{2\,d\,w}{2\,\big[d\,w + 2\,(b - w)\,t\big]}\]</span></p>
+<p>Format de la carte <code>PBAR</code> pour ces profilés :</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>PBAR, PID, MID, A, Izz, , J, NSM,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    , Cy, Cz, Dy, Dz,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    , Ky,</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Membrures HSS</strong> (éléments 80 à 83 ; PBAR 20, exercice E). Pour un tube de côtés <span class="math inline">\(L\)</span> (direction <span class="math inline">\(y\)</span>) et <span class="math inline">\(l\)</span> (direction <span class="math inline">\(z\)</span>), d’épaisseur <span class="math inline">\(e\)</span> :</p>
+<p><span class="math display">\[K_y = \frac{A_\text{âme}}{A_\text{totale}} = \frac{2\,L\,e}{2\,e\,(L + l - 2e)}, \qquad
+K_z = \frac{A_\text{semelle}}{A_\text{totale}} = \frac{2\,l\,e}{2\,e\,(L + l - 2e)}\]</span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>PBAR, PID, MID, A, Izz, Iyy, J,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    , Cy, Cz, Dy, Dz, Ey, Ez, Fy, Fz,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    , Ky, Kz,</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="crédits" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Crédits</h1>
+<p>Sujet original : M. Lévesque, Ph. D., ing., et L. Marchand, Ph. D., ing. (2009). Révisions : 2015 (T. Klotz), hiver 2017, hiver 2018, automne 2020 (W. Siguerdidjane). Voir <a href="../CREDITS.html">CREDITS.md</a>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/ErikVasii\.github\.io\/FSE_Test\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Code défilable","output":"Sortie défilable"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../tp0/index.html" class="pagination-link" aria-label="Treillis plan">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Treillis plan</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../tp1/seance-1.html" class="pagination-link" aria-label="Séance 1 : exercices A à D">
+        <span class="nav-page-text">Séance 1 : exercices A à D</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>MEC8470 · Éléments finis en mécanique du solide</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

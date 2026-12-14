@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Voir CREDITS.md">
+
+<title>TP1 – Séance 2 : renforcer la zone critique en torsion – MEC8470 – Travaux pratiques</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../tp1/seance-3.html" rel="next">
+<link href="../tp1/seance-1.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d45c8adf824e5ae66df802ef107fc776.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Aller au contenu principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">MEC8470 – Travaux pratiques</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Accueil</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../CREDITS.html"> 
+<span class="menu-text">Crédits</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barre d'outils">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Fil d'Ariane"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tp1/index.html">TP1 – Bouclier anti-radiation</a></li><li class="breadcrumb-item"><a href="../tp1/seance-2.html">Séance 2 : exercices E et F</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Accueil</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">TP0 – Introduction</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tp0/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Treillis plan</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">TP1 – Bouclier anti-radiation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tp1/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Présentation et annexes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tp1/seance-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 1 : exercices A à D</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tp1/seance-2.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Séance 2 : exercices E et F</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tp1/seance-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 3 : exercice G et contraintes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tp1/seance-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 4 : exercices H à J</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#objectifs" id="toc-objectifs" class="nav-link active" data-scroll-target="#objectifs"><span class="header-section-number">1</span> Objectifs</a></li>
+  <li><a href="#mise-en-situation" id="toc-mise-en-situation" class="nav-link" data-scroll-target="#mise-en-situation"><span class="header-section-number">2</span> Mise en situation</a></li>
+  <li><a href="#préparation" id="toc-préparation" class="nav-link" data-scroll-target="#préparation"><span class="header-section-number">3</span> Préparation</a>
+  <ul class="collapse">
+  <li><a href="#notions-à-revoir" id="toc-notions-à-revoir" class="nav-link" data-scroll-target="#notions-à-revoir"><span class="header-section-number">3.1</span> Notions à revoir</a></li>
+  <li><a href="#fichiers" id="toc-fichiers" class="nav-link" data-scroll-target="#fichiers"><span class="header-section-number">3.2</span> Fichiers</a></li>
+  <li><a href="#données-de-référence" id="toc-données-de-référence" class="nav-link" data-scroll-target="#données-de-référence"><span class="header-section-number">3.3</span> Données de référence</a></li>
+  </ul></li>
+  <li><a href="#démarche" id="toc-démarche" class="nav-link" data-scroll-target="#démarche"><span class="header-section-number">4</span> Démarche</a>
+  <ul class="collapse">
+  <li><a href="#étape-1-exercice-e-ajouter-des-diagonales-hss" id="toc-étape-1-exercice-e-ajouter-des-diagonales-hss" class="nav-link" data-scroll-target="#étape-1-exercice-e-ajouter-des-diagonales-hss"><span class="header-section-number">4.1</span> Étape 1 – Exercice E : ajouter des diagonales HSS</a>
+  <ul class="collapse">
+  <li><a href="#orienter-une-poutre" id="toc-orienter-une-poutre" class="nav-link" data-scroll-target="#orienter-une-poutre"><span class="header-section-number">4.1.1</span> Orienter une poutre</a></li>
+  <li><a href="#décaler-une-poutre-les-excentricités" id="toc-décaler-une-poutre-les-excentricités" class="nav-link" data-scroll-target="#décaler-une-poutre-les-excentricités"><span class="header-section-number">4.1.2</span> Décaler une poutre : les excentricités</a></li>
+  <li><a href="#vérifier-le-flambement" id="toc-vérifier-le-flambement" class="nav-link" data-scroll-target="#vérifier-le-flambement"><span class="header-section-number">4.1.3</span> Vérifier le flambement</a></li>
+  </ul></li>
+  <li><a href="#étape-2-exercice-f-zone-infiniment-rigide-en-torsion" id="toc-étape-2-exercice-f-zone-infiniment-rigide-en-torsion" class="nav-link" data-scroll-target="#étape-2-exercice-f-zone-infiniment-rigide-en-torsion"><span class="header-section-number">4.2</span> Étape 2 – Exercice F : zone infiniment rigide en torsion</a></li>
+  </ul></li>
+  <li><a href="#vérifier-vos-résultats" id="toc-vérifier-vos-résultats" class="nav-link" data-scroll-target="#vérifier-vos-résultats"><span class="header-section-number">5</span> Vérifier vos résultats</a></li>
+  <li><a href="#préparer-loral" id="toc-préparer-loral" class="nav-link" data-scroll-target="#préparer-loral"><span class="header-section-number">6</span> Préparer l’oral</a></li>
+  <li><a href="#crédits" id="toc-crédits" class="nav-link" data-scroll-target="#crédits"><span class="header-section-number">7</span> Crédits</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Autres formats</h2><ul><li><a href="seance-2.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Fil d'Ariane"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tp1/index.html">TP1 – Bouclier anti-radiation</a></li><li class="breadcrumb-item"><a href="../tp1/seance-2.html">Séance 2 : exercices E et F</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">TP1 – Séance 2 : renforcer la zone critique en torsion</h1>
+<p class="subtitle lead">MEC8470 – Éléments finis en mécanique du solide</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Auteur·rice</div>
+    <div class="quarto-title-meta-contents">
+             <p>Voir CREDITS.md </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Date de publication</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2026/12/14</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>En bref
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Durée</strong> : 1 séance (séance 2 du TP1)</li>
+<li><strong>Exercices</strong> : E et F</li>
+<li><strong>Travail</strong> : en équipe</li>
+<li><strong>Logiciel</strong> : MYSTRAN</li>
+<li><strong>Évaluation</strong> : oral</li>
+</ul>
+</div>
+</div>
+<section id="objectifs" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Objectifs</h1>
+<p>À la fin de cette séance, vous serez capable de :</p>
+<ul>
+<li>ajouter des nœuds et des éléments à un modèle existant ;</li>
+<li>définir une poutre qui fléchit dans deux plans (carte <code>PBAR</code> complète, 4 points de contraintes) ;</li>
+<li>choisir l’orientation d’une poutre et la décaler par rapport à ses nœuds (excentricités) ;</li>
+<li>vérifier le risque de flambement d’une membrure comprimée ;</li>
+<li>imposer une relation entre degrés de liberté avec une carte <code>MPC</code>.</li>
+</ul>
+</section>
+<section id="mise-en-situation" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Mise en situation</h1>
+<p>La séance 1 l’a montré : la zone délimitée par les nœuds 12, 13, 21 et 20 est critique. Les forces appliquées y créent un couple de torsion autour de l’axe <span class="math inline">\(x\)</span>, et la flèche au nœud 27 dépend fortement de la rigidité en torsion de cette zone.</p>
+<p>Or cette rigidité est faible. Les poutres 2, 15 et 16 sont des tubes fermés (<span class="math inline">\(J = 407 \times 10^6\ \text{mm}^4\)</span>), mais la poutre 40 est une poutre en I ouverte (<span class="math inline">\(J = 1{,}72 \times 10^6\ \text{mm}^4\)</span>). En torsion, tout se passe presque comme si la poutre 40 n’existait pas.</p>
+<p>Deux solutions permettent de rigidifier cette zone :</p>
+<ul>
+<li>ajouter des <strong>diagonales</strong>, qui bloquent la déformation en cisaillement du quadrilatère (exercice E, cette séance) ;</li>
+<li>souder des <strong>plaques</strong> dessus et dessous (exercices H à J, séance 4).</li>
+</ul>
+<p>L’exercice F calcule la meilleure performance possible : une zone <strong>infiniment rigide</strong> en torsion. Ce résultat sert de borne pour juger l’efficacité des deux solutions.</p>
+</section>
+<section id="préparation" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Préparation</h1>
+<section id="notions-à-revoir" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="notions-à-revoir"><span class="header-section-number">3.1</span> Notions à revoir</h2>
+<ul>
+<li>Rigidité en torsion des sections ouvertes et fermées.</li>
+<li>Flambement d’Euler : <span class="math inline">\(P_{cr} = \dfrac{\pi^2 E I_\text{min}}{(KL)^2}\)</span>.</li>
+<li>Le repère local de l’élément <code>CBAR</code> (<a href="../tp1/seance-1.html">séance 1</a>, étape 4).</li>
+</ul>
+</section>
+<section id="fichiers" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="fichiers"><span class="header-section-number">3.2</span> Fichiers</h2>
+<p>Partez de votre fichier de l’exercice A (configuration initiale).</p>
+</section>
+<section id="données-de-référence" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="données-de-référence"><span class="header-section-number">3.3</span> Données de référence</h2>
+<p>Valeurs de votre équipe :</p>
+<div id="eq770f72" class="equipe-widget" style="border:1px solid #dee2e6;border-radius:6px;padding:0.8em 1em;margin:0.5em 0 1em 0;">
+  <label for="eq770f72-n"><strong>Numéro d'équipe :</strong></label>
+  <input id="eq770f72-n" type="number" min="1" max="128" value="1" style="width:5em;margin-left:0.5em;">
+  
+<table class="table table-sm caption-top">
+<tbody>
+<tr class="odd">
+<td>Module d'Young E</td>
+<td><strong><span data-k="0"></span> GPa</strong></td>
+</tr>
+<tr class="even">
+<td>Longueur L1</td>
+<td><strong><span data-k="1"></span> mm</strong></td>
+</tr>
+<tr class="odd">
+<td>Longueur L2</td>
+<td><strong><span data-k="2"></span> mm</strong></td>
+</tr>
+<tr class="even">
+<td>Profilés des poutres 2 MC 460</td>
+<td><strong>MC 460 × <span data-k="3"></span></strong></td>
+</tr>
+<tr class="odd">
+<td>Poutres HSS (exercice E)</td>
+<td><strong>type <span data-k="4"></span> : <span data-k="5"></span> mm</strong></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+<script>
+(function() {
+  const D = {"1": ["200", "2600", "2300", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "2": ["200", "2600", "2400", "77.2", "b", "76 \u00d7 51 \u00d7 6.4"], "3": ["200", "2600", "2500", "77.2", "c", "102 \u00d7 51 \u00d7 8"], "4": ["200", "2600", "2600", "77.2", "d", "102 \u00d7 51 \u00d7 6.4"], "5": ["200", "2800", "2300", "77.2", "e", "102 \u00d7 51 \u00d7 4.8"], "6": ["200", "2800", "2400", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "7": ["200", "2800", "2500", "77.2", "b", "76 \u00d7 51 \u00d7 6.4"], "8": ["200", "2800", "2600", "77.2", "c", "102 \u00d7 51 \u00d7 8"], "9": ["200", "3000", "2300", "77.2", "d", "102 \u00d7 51 \u00d7 6.4"], "10": ["200", "3000", "2400", "77.2", "e", "102 \u00d7 51 \u00d7 4.8"], "11": ["200", "3000", "2500", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "12": ["200", "3000", "2600", "77.2", "b", "76 \u00d7 51 \u00d7 6.4"], "13": ["200", "3200", "2300", "77.2", "c", "102 \u00d7 51 \u00d7 8"], "14": ["200", "3200", "2400", "77.2", "d", "102 \u00d7 51 \u00d7 6.4"], "15": ["200", "3200", "2500", "77.2", "e", "102 \u00d7 51 \u00d7 4.8"], "16": ["200", "3200", "2600", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "17": ["200", "2600", "2300", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "18": ["200", "2600", "2400", "68.2", "c", "102 \u00d7 51 \u00d7 8"], "19": ["200", "2600", "2500", "68.2", "d", "102 \u00d7 51 \u00d7 6.4"], "20": ["200", "2600", "2600", "68.2", "e", "102 \u00d7 51 \u00d7 4.8"], "21": ["200", "2800", "2300", "68.2", "a", "76 \u00d7 51 \u00d7 8"], "22": ["200", "2800", "2400", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "23": ["200", "2800", "2500", "68.2", "c", "102 \u00d7 51 \u00d7 8"], "24": ["200", "2800", "2600", "68.2", "d", "102 \u00d7 51 \u00d7 6.4"], "25": ["200", "3000", "2300", "68.2", "e", "102 \u00d7 51 \u00d7 4.8"], "26": ["200", "3000", "2400", "68.2", "a", "76 \u00d7 51 \u00d7 8"], "27": ["200", "3000", "2500", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "28": ["200", "3000", "2600", "68.2", "c", "102 \u00d7 51 \u00d7 8"], "29": ["200", "3200", "2300", "68.2", "d", "102 \u00d7 51 \u00d7 6.4"], "30": ["200", "3200", "2400", "68.2", "e", "102 \u00d7 51 \u00d7 4.8"], "31": ["200", "3200", "2500", "68.2", "a", "76 \u00d7 51 \u00d7 8"], "32": ["200", "3200", "2600", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "33": ["200", "2600", "2300", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "34": ["200", "2600", "2400", "63.5", "d", "102 \u00d7 51 \u00d7 6.4"], "35": ["200", "2600", "2500", "63.5", "e", "102 \u00d7 51 \u00d7 4.8"], "36": ["200", "2600", "2600", "63.5", "a", "76 \u00d7 51 \u00d7 8"], "37": ["200", "2800", "2300", "63.5", "b", "76 \u00d7 51 \u00d7 6.4"], "38": ["200", "2800", "2400", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "39": ["200", "2800", "2500", "63.5", "d", "102 \u00d7 51 \u00d7 6.4"], "40": ["200", "2800", "2600", "63.5", "e", "102 \u00d7 51 \u00d7 4.8"], "41": ["200", "3000", "2300", "63.5", "a", "76 \u00d7 51 \u00d7 8"], "42": ["200", "3000", "2400", "63.5", "b", "76 \u00d7 51 \u00d7 6.4"], "43": ["200", "3000", "2500", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "44": ["200", "3000", "2600", "63.5", "d", "102 \u00d7 51 \u00d7 6.4"], "45": ["200", "3200", "2300", "63.5", "e", "102 \u00d7 51 \u00d7 4.8"], "46": ["200", "3200", "2400", "63.5", "a", "76 \u00d7 51 \u00d7 8"], "47": ["200", "3200", "2500", "63.5", "b", "76 \u00d7 51 \u00d7 6.4"], "48": ["200", "3200", "2600", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "49": ["200", "2600", "2300", "86", "d", "102 \u00d7 51 \u00d7 6.4"], "50": ["200", "2600", "2400", "86", "e", "102 \u00d7 51 \u00d7 4.8"], "51": ["200", "2600", "2500", "86", "a", "76 \u00d7 51 \u00d7 8"], "52": ["200", "2600", "2600", "86", "b", "76 \u00d7 51 \u00d7 6.4"], "53": ["200", "2800", "2300", "86", "c", "102 \u00d7 51 \u00d7 8"], "54": ["200", "2800", "2400", "86", "d", "102 \u00d7 51 \u00d7 6.4"], "55": ["200", "2800", "2500", "86", "e", "102 \u00d7 51 \u00d7 4.8"], "56": ["200", "2800", "2600", "86", "a", "76 \u00d7 51 \u00d7 8"], "57": ["200", "3000", "2300", "86", "b", "76 \u00d7 51 \u00d7 6.4"], "58": ["200", "3000", "2400", "86", "c", "102 \u00d7 51 \u00d7 8"], "59": ["200", "3000", "2500", "86", "d", "102 \u00d7 51 \u00d7 6.4"], "60": ["200", "3000", "2600", "86", "e", "102 \u00d7 51 \u00d7 4.8"], "61": ["200", "3200", "2300", "86", "a", "76 \u00d7 51 \u00d7 8"], "62": ["200", "3200", "2400", "86", "b", "76 \u00d7 51 \u00d7 6.4"], "63": ["200", "3200", "2500", "86", "c", "102 \u00d7 51 \u00d7 8"], "64": ["200", "3200", "2600", "86", "d", "102 \u00d7 51 \u00d7 6.4"], "65": ["190", "2600", "2300", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "66": ["190", "2600", "2400", "77.2", "b", "76 \u00d7 51 \u00d7 6.4"], "67": ["190", "2600", "2500", "77.2", "c", "102 \u00d7 51 \u00d7 8"], "68": ["190", "2600", "2600", "77.2", "d", "102 \u00d7 51 \u00d7 6.4"], "69": ["190", "2800", "2300", "77.2", "e", "102 \u00d7 51 \u00d7 4.8"], "70": ["190", "2800", "2400", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "71": ["190", "2800", "2500", "77.2", "b", "76 \u00d7 51 \u00d7 6.4"], "72": ["190", "2800", "2600", "77.2", "c", "102 \u00d7 51 \u00d7 8"], "73": ["190", "3000", "2300", "77.2", "d", "102 \u00d7 51 \u00d7 6.4"], "74": ["190", "3000", "2400", "77.2", "e", "102 \u00d7 51 \u00d7 4.8"], "75": ["190", "3000", "2500", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "76": ["190", "3000", "2600", "77.2", "b", "76 \u00d7 51 \u00d7 6.4"], "77": ["190", "3200", "2300", "77.2", "c", "102 \u00d7 51 \u00d7 8"], "78": ["190", "3200", "2400", "77.2", "d", "102 \u00d7 51 \u00d7 6.4"], "79": ["190", "3200", "2500", "77.2", "e", "102 \u00d7 51 \u00d7 4.8"], "80": ["190", "3200", "2600", "77.2", "a", "76 \u00d7 51 \u00d7 8"], "81": ["190", "2600", "2300", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "82": ["190", "2600", "2400", "68.2", "c", "102 \u00d7 51 \u00d7 8"], "83": ["190", "2600", "2500", "68.2", "d", "102 \u00d7 51 \u00d7 6.4"], "84": ["190", "2600", "2600", "68.2", "e", "102 \u00d7 51 \u00d7 4.8"], "85": ["190", "2800", "2300", "68.2", "a", "76 \u00d7 51 \u00d7 8"], "86": ["190", "2800", "2400", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "87": ["190", "2800", "2500", "68.2", "c", "102 \u00d7 51 \u00d7 8"], "88": ["190", "2800", "2600", "68.2", "d", "102 \u00d7 51 \u00d7 6.4"], "89": ["190", "3000", "2300", "68.2", "e", "102 \u00d7 51 \u00d7 4.8"], "90": ["190", "3000", "2400", "68.2", "a", "76 \u00d7 51 \u00d7 8"], "91": ["190", "3000", "2500", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "92": ["190", "3000", "2600", "68.2", "c", "102 \u00d7 51 \u00d7 8"], "93": ["190", "3200", "2300", "68.2", "d", "102 \u00d7 51 \u00d7 6.4"], "94": ["190", "3200", "2400", "68.2", "e", "102 \u00d7 51 \u00d7 4.8"], "95": ["190", "3200", "2500", "68.2", "a", "76 \u00d7 51 \u00d7 8"], "96": ["190", "3200", "2600", "68.2", "b", "76 \u00d7 51 \u00d7 6.4"], "97": ["190", "2600", "2300", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "98": ["190", "2600", "2400", "63.5", "d", "102 \u00d7 51 \u00d7 6.4"], "99": ["190", "2600", "2500", "63.5", "e", "102 \u00d7 51 \u00d7 4.8"], "100": ["190", "2600", "2600", "63.5", "a", "76 \u00d7 51 \u00d7 8"], "101": ["190", "2800", "2300", "63.5", "b", "76 \u00d7 51 \u00d7 6.4"], "102": ["190", "2800", "2400", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "103": ["190", "2800", "2500", "63.5", "d", "102 \u00d7 51 \u00d7 6.4"], "104": ["190", "2800", "2600", "63.5", "e", "102 \u00d7 51 \u00d7 4.8"], "105": ["190", "3000", "2300", "63.5", "a", "76 \u00d7 51 \u00d7 8"], "106": ["190", "3000", "2400", "63.5", "b", "76 \u00d7 51 \u00d7 6.4"], "107": ["190", "3000", "2500", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "108": ["190", "3000", "2600", "63.5", "d", "102 \u00d7 51 \u00d7 6.4"], "109": ["190", "3200", "2300", "63.5", "e", "102 \u00d7 51 \u00d7 4.8"], "110": ["190", "3200", "2400", "63.5", "a", "76 \u00d7 51 \u00d7 8"], "111": ["190", "3200", "2500", "63.5", "b", "76 \u00d7 51 \u00d7 6.4"], "112": ["190", "3200", "2600", "63.5", "c", "102 \u00d7 51 \u00d7 8"], "113": ["190", "2600", "2300", "86", "d", "102 \u00d7 51 \u00d7 6.4"], "114": ["190", "2600", "2400", "86", "e", "102 \u00d7 51 \u00d7 4.8"], "115": ["190", "2600", "2500", "86", "a", "76 \u00d7 51 \u00d7 8"], "116": ["190", "2600", "2600", "86", "b", "76 \u00d7 51 \u00d7 6.4"], "117": ["190", "2800", "2300", "86", "c", "102 \u00d7 51 \u00d7 8"], "118": ["190", "2800", "2400", "86", "d", "102 \u00d7 51 \u00d7 6.4"], "119": ["190", "2800", "2500", "86", "e", "102 \u00d7 51 \u00d7 4.8"], "120": ["190", "2800", "2600", "86", "a", "76 \u00d7 51 \u00d7 8"], "121": ["190", "3000", "2300", "86", "b", "76 \u00d7 51 \u00d7 6.4"], "122": ["190", "3000", "2400", "86", "c", "102 \u00d7 51 \u00d7 8"], "123": ["190", "3000", "2500", "86", "d", "102 \u00d7 51 \u00d7 6.4"], "124": ["190", "3000", "2600", "86", "e", "102 \u00d7 51 \u00d7 4.8"], "125": ["190", "3200", "2300", "86", "a", "76 \u00d7 51 \u00d7 8"], "126": ["190", "3200", "2400", "86", "b", "76 \u00d7 51 \u00d7 6.4"], "127": ["190", "3200", "2500", "86", "c", "102 \u00d7 51 \u00d7 8"], "128": ["190", "3200", "2600", "86", "d", "102 \u00d7 51 \u00d7 6.4"]};
+  const root = document.getElementById("eq770f72");
+  const inp = document.getElementById("eq770f72-n");
+  function maj() {
+    const v = D[String(parseInt(inp.value))];
+    root.querySelectorAll("[data-k]").forEach(el => {
+      el.textContent = v ? v[+el.dataset.k] : "–";
+    });
+    try { localStorage.setItem("mec8470-equipe", inp.value); } catch (e) {}
+  }
+  try { const s = localStorage.getItem("mec8470-equipe"); if (s) inp.value = s; } catch (e) {}
+  inp.addEventListener("input", maj);
+  maj();
+})();
+</script>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Référence : maillage et numérotation (cliquer pour afficher)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="f19eb020" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="seance-2_files/figure-html/cell-4-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="démarche" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Démarche</h1>
+<section id="étape-1-exercice-e-ajouter-des-diagonales-hss" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="étape-1-exercice-e-ajouter-des-diagonales-hss"><span class="header-section-number">4.1</span> Étape 1 – Exercice E : ajouter des diagonales HSS</h2>
+<p>L’idée est de créer l’équivalent d’une section « fermée », qui devrait offrir une grande rigidité en torsion (<a href="#fig-diagonales" class="quarto-xref">Figure&nbsp;1</a>).</p>
+<div id="fig-diagonales" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-diagonales-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/diagonales_hss.png" class="img-fluid figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diagonales-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Ajout de membrures diagonales pour augmenter la rigidité en torsion de la zone délimitée par les nœuds 12, 13, 20 et 21.
+</figcaption>
+</figure>
+</div>
+<p>Repartez de la configuration initiale et apportez les modifications suivantes :</p>
+<ol type="1">
+<li>Créez un nœud (ID : 60) à mi-distance entre les nœuds 13 et 21.</li>
+<li>Remplacez l’élément 15 par deux éléments de poutre : de 13 à 60 (ID : 70) et de 60 à 21 (ID : 71).</li>
+<li>Créez une propriété de section (ID : 20) pour les poutres HSS de votre équipe.</li>
+<li>Créez 4 éléments pour modéliser les poutres HSS :
+<ol type="a">
+<li>entre les nœuds 60 et 20 : un élément au-dessus (ID : 80) et un élément au-dessous (ID : 81) ;</li>
+<li>entre les nœuds 60 et 12 : un élément au-dessus (ID : 82) et un élément au-dessous (ID : 83).</li>
+</ol></li>
+<li><strong>Choisissez l’orientation des poutres</strong> de sorte que la rigidité de l’assemblage soit la plus grande possible.</li>
+<li>Une fois l’orientation choisie, jouez sur l’excentricité dans la direction <span class="math inline">\(z\)</span> pour amener les diagonales au contact de la plus haute poutre sur laquelle elles reposent. Utilisez la même excentricité aux deux extrémités, pour que les diagonales soient parfaitement horizontales. Ne vous préoccupez pas des jeux qui pourraient apparaître à l’autre extrémité. En cas de doute, demandez à vos chargés de TP.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Données pour la carte PBAR 20 (poutres HSS)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Profilés tubulaires rectangulaires (HSS)</strong> :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Profilé (mm)</th>
+<th>Épaisseur (mm)</th>
+<th>Masse (kg/m)</th>
+<th>Aire (mm²)</th>
+<th><span class="math inline">\(I_x\)</span> (10⁶ mm⁴)</th>
+<th><span class="math inline">\(I_y\)</span> (10⁶ mm⁴)</th>
+<th><span class="math inline">\(J\)</span> (10³ mm⁴)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>76 × 51 × 8,0</td>
+<td>7,95</td>
+<td>12,6</td>
+<td>1 600</td>
+<td>1,02</td>
+<td>0,527</td>
+<td>1 270</td>
+</tr>
+<tr class="even">
+<td>76 × 51 × 6,4</td>
+<td>6,35</td>
+<td>10,6</td>
+<td>1 350</td>
+<td>0,919</td>
+<td>0,479</td>
+<td>1 110</td>
+</tr>
+<tr class="odd">
+<td>76 × 51 × 4,8</td>
+<td>4,78</td>
+<td>8,35</td>
+<td>1 060</td>
+<td>0,775</td>
+<td>0,408</td>
+<td>911</td>
+</tr>
+<tr class="even">
+<td>76 × 51 × 3,8</td>
+<td>3,81</td>
+<td>6,35</td>
+<td>872</td>
+<td>0,660</td>
+<td>0,350</td>
+<td>762</td>
+</tr>
+<tr class="odd">
+<td>102 × 51 × 8,0</td>
+<td>7,95</td>
+<td>15,8</td>
+<td>2 010</td>
+<td>2,21</td>
+<td>0,714</td>
+<td>1 950</td>
+</tr>
+<tr class="even">
+<td>102 × 51 × 6,4</td>
+<td>6,35</td>
+<td>13,1</td>
+<td>1 670</td>
+<td>1,95</td>
+<td>0,640</td>
+<td>1 690</td>
+</tr>
+<tr class="odd">
+<td>102 × 51 × 4,8</td>
+<td>4,78</td>
+<td>10,3</td>
+<td>1 310</td>
+<td>1,61</td>
+<td>0,537</td>
+<td>1 370</td>
+</tr>
+<tr class="even">
+<td>102 × 51 × 3,8</td>
+<td>3,81</td>
+<td>8,37</td>
+<td>1 070</td>
+<td>1,36</td>
+<td>0,457</td>
+<td>1 140</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Membrures HSS</strong> (éléments 80 à 83 ; PBAR 20, exercice E). Pour un tube de côtés <span class="math inline">\(L\)</span> (direction <span class="math inline">\(y\)</span>) et <span class="math inline">\(l\)</span> (direction <span class="math inline">\(z\)</span>), d’épaisseur <span class="math inline">\(e\)</span> :</p>
+<p><span class="math display">\[K_y = \frac{A_\text{âme}}{A_\text{totale}} = \frac{2\,L\,e}{2\,e\,(L + l - 2e)}, \qquad
+K_z = \frac{A_\text{semelle}}{A_\text{totale}} = \frac{2\,l\,e}{2\,e\,(L + l - 2e)}\]</span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>PBAR, PID, MID, A, Izz, Iyy, J,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    , Cy, Cz, Dy, Dz, Ey, Ez, Fy, Fz,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    , Ky, Kz,</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<section id="orienter-une-poutre" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="orienter-une-poutre"><span class="header-section-number">4.1.1</span> Orienter une poutre</h3>
+<p>Le vecteur <span class="math inline">\(\vec{v}\)</span> de la carte <code>CBAR</code> fixe le plan 1 de la poutre : le plan <span class="math inline">\((\bar{x}, \bar{y})\)</span>. Le moment quadratique <code>I1</code> de la carte <code>PBAR</code> est celui de la flexion dans ce plan, et <code>I2</code> celui de la flexion dans le plan 2, <span class="math inline">\((\bar{x}, \bar{z})\)</span>. Un tube HSS rectangulaire n’a pas la même rigidité dans ses deux directions : c’est l’association entre <span class="math inline">\(\vec{v}\)</span>, <code>I1</code> et <code>I2</code> qui détermine dans quel sens le tube est posé.</p>
+<p>Contrairement aux poutres de la séance 1, les diagonales fléchissent dans les deux plans. Leur carte <code>PBAR</code> doit donc renseigner <code>I1</code> et <code>I2</code>, ainsi que les 4 points de contrainte <code>C</code>, <code>D</code>, <code>E</code> et <code>F</code> aux coins de la section (format ci-dessus).</p>
+</section>
+<section id="décaler-une-poutre-les-excentricités" class="level3" data-number="4.1.2">
+<h3 data-number="4.1.2" class="anchored" data-anchor-id="décaler-une-poutre-les-excentricités"><span class="header-section-number">4.1.2</span> Décaler une poutre : les excentricités</h3>
+<p>Par défaut, l’axe neutre d’une poutre passe par ses nœuds. Les champs <code>W1A</code> à <code>W3B</code>, sur la seconde ligne de la carte <code>CBAR</code>, décalent les extrémités A et B de la poutre. Ce sont les composantes, <strong>dans le repère global</strong>, du vecteur qui va du nœud à l’axe neutre :</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>CBAR, EID, PID, GA, GB, X1, X2, X3,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    , PA, PB, W1A, W2A, W3A, W1B, W2B, W3B</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Par exemple, pour une poutre dont l’axe neutre est 40 mm au-dessus de ses deux nœuds : <code>W3A = W3B = 40.0</code>, les autres composantes étant nulles. Pour trouver votre décalage, comparez les hauteurs des poutres sur lesquelles reposent les diagonales, puis ajoutez la demi-hauteur du tube dans l’orientation choisie.</p>
+</section>
+<section id="vérifier-le-flambement" class="level3" data-number="4.1.3">
+<h3 data-number="4.1.3" class="anchored" data-anchor-id="vérifier-le-flambement"><span class="header-section-number">4.1.3</span> Vérifier le flambement</h3>
+<p>Parmi les diagonales, certaines travaillent en compression. Il faut s’assurer qu’elle ne flambe pas. En première approximation, utilisez la formule d’Euler avec des conditions rotule-rotule (<span class="math inline">\(K = 1\)</span>), très conservatrice :</p>
+<p><span class="math display">\[P_{cr} = \frac{\pi^2 E I_\text{min}}{(K L)^2}\]</span></p>
+<p>Comparez <span class="math inline">\(P_{cr}\)</span> à l’effort axial de compression lu dans le tableau des efforts. Vérifiez aussi que la limite d’écoulement n’est pas atteinte dans les diagonales.</p>
+</section>
+</section>
+<section id="étape-2-exercice-f-zone-infiniment-rigide-en-torsion" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="étape-2-exercice-f-zone-infiniment-rigide-en-torsion"><span class="header-section-number">4.2</span> Étape 2 – Exercice F : zone infiniment rigide en torsion</h2>
+<p>On veut simuler une zone 12-13-21-20 infiniment rigide en torsion.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Pas de nombres astronomiques
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>On pourrait être tenté d’entrer une constante de torsion énorme dans la carte <code>PBAR</code>. <strong>Il ne faut jamais faire ça</strong> : des rigidités très différentes dans un même modèle dégradent le conditionnement du système, et donc la précision de la solution. On impose plutôt une <strong>relation cinématique</strong> entre les degrés de liberté.</p>
+</div>
+</div>
+<p>Une zone infiniment rigide en torsion reste plane : les nœuds 12, 13, 20 et 21 restent coplanaires. On l’impose en écrivant que les segments 12–13 et 20–21 tournent du même angle autour de <span class="math inline">\(x\)</span> :</p>
+<p><span class="math display">\[\theta_x = \frac{T_{13,z} - T_{12,z}}{L_{12\text{–}13}} = \frac{T_{21,z} - T_{20,z}}{L_{20\text{–}21}}\]</span></p>
+<p>Repartez de la configuration initiale et traduisez cette relation par <strong>une seule</strong> carte <code>MPC</code> faisant intervenir les translations <span class="math inline">\(T_z\)</span> des nœuds 12, 13, 20 et 21.</p>
+<p>Format de la carte <code>MPC</code> :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+<th style="text-align: center;">8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><code>MPC</code></td>
+<td style="text-align: center;"><code>SID</code></td>
+<td style="text-align: center;"><code>G1</code></td>
+<td style="text-align: center;"><code>C1</code></td>
+<td style="text-align: center;"><code>A1</code></td>
+<td style="text-align: center;"><code>G2</code></td>
+<td style="text-align: center;"><code>C2</code></td>
+<td style="text-align: center;"><code>A2</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><code>G3</code></td>
+<td style="text-align: center;"><code>C3</code></td>
+<td style="text-align: center;"><code>A3</code></td>
+<td style="text-align: center;"><code>G4</code></td>
+<td style="text-align: center;"><code>C4</code></td>
+<td style="text-align: center;"><code>A4</code></td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Champ</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Gi, Ci, Ai</code></td>
+<td>Relation linéaire <span class="math inline">\(\sum_i A_i\, u_{G_i, C_i} = 0\)</span></td>
+</tr>
+<tr class="even">
+<td><code>Ligne de suite</code></td>
+<td>Commence par <strong>un champ vide</strong> : <code>, , G3, C3, A3, …</code></td>
+</tr>
+</tbody>
+</table>
+<p>Une carte <code>MPC</code> doit être activée dans la section <em>case control</em>, comme les conditions aux limites : ajoutez <code>MPC = SID</code> à côté de <code>SPC = 100</code>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Piège de syntaxe : la ligne de suite
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La ligne de suite d’une carte <code>MPC</code> commence par <strong>un champ vide</strong> avant le troisième nœud. Avec MYSTRAN, si ce champ manque, le fichier est refusé : les messages d’erreur signalent un réel trouvé là où un entier était attendu.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="vérifier-vos-résultats" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Vérifier vos résultats</h1>
+<ul>
+<li><strong>Effet du renforcement</strong> : la flèche au nœud 27 doit diminuer de l’exercice A à l’exercice E, puis de l’exercice E à l’exercice F. L’exercice F est une borne : aucun renforcement ne peut faire mieux.</li>
+<li><strong>Diagonales</strong> : les diagonales 80 à 83 doivent reprendre des efforts axiaux importants. La diagonale du dessus et celle du dessous qui relient les mêmes nœuds doivent avoir des efforts de signes opposés (l’une tendue, l’autre comprimée) : en torsion, le flux de cisaillement circule en sens inverse dans la face supérieure et la face inférieure.</li>
+<li><strong>Excentricités</strong> : dans l’écho du <code>.F06</code>, vérifiez que les excentricités sont identiques aux deux extrémités de chaque diagonale.</li>
+<li><strong>Relation MPC</strong> : à partir des déplacements <code>T3</code> des nœuds 12, 13, 20 et 21, calculez les deux rotations <span class="math inline">\(\theta_x\)</span> : elles doivent être égales.</li>
+</ul>
+</section>
+<section id="préparer-loral" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Préparer l’oral</h1>
+<p>À l’oral, on vous demandera d’expliquer vos choix de modélisation et vos résultats. Soyez prêts à discuter des points suivants :</p>
+<ul>
+<li>la rigidité en torsion des sections ouvertes et fermées ;</li>
+<li>vos choix d’orientation et d’excentricité pour les diagonales, et leur justification ;</li>
+<li>les hypothèses de votre vérification au flambement ;</li>
+<li>le sens physique de l’exercice F, et l’intérêt d’une relation cinématique (<code>MPC</code>) pour le modéliser.</li>
+</ul>
+</section>
+<section id="crédits" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Crédits</h1>
+<p>Sujet original : M. Lévesque et L. Marchand (2009), révisions 2015 à 2020. Diapositives sur la rigidité en torsion : M. Lévesque, éd. M. Moeini et O. Lampron (2020). Voir <a href="../CREDITS.html">CREDITS.md</a>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/ErikVasii\.github\.io\/FSE_Test\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Code défilable","output":"Sortie défilable"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../tp1/seance-1.html" class="pagination-link" aria-label="Séance 1 : exercices A à D">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Séance 1 : exercices A à D</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../tp1/seance-3.html" class="pagination-link" aria-label="Séance 3 : exercice G et contraintes">
+        <span class="nav-page-text">Séance 3 : exercice G et contraintes</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>MEC8470 · Éléments finis en mécanique du solide</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
