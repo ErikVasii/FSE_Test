@@ -1,0 +1,230 @@
+---
+title: "TP1 – Séance 3 : combinaison de cas de chargement et contraintes"
+subtitle: "MEC8470 – Éléments finis en mécanique du solide"
+lang: fr
+author: "Voir CREDITS.md"
+date: last-modified
+date-format: "YYYY/MM/DD"
+number-sections: true
+format:
+  pdf:
+    documentclass: article
+    papersize: letter
+    geometry: margin=2.5cm
+    toc: false
+  html:
+    toc: true
+---
+
+```{python}
+#| include: false
+from _tp1 import *
+```
+
+::: {.callout-note}
+## En bref
+- **Durée** : 1 séance (séance 3 du TP1)
+- **Exercices** : G, puis calcul des contraintes
+- **Travail** : en équipe
+- **Logiciel** : MYSTRAN, et un tableur pour les contraintes
+- **Évaluation** : oral
+:::
+
+# Objectifs
+
+À la fin de cette séance, vous serez capable de :
+
+- décomposer un chargement quelconque en une partie symétrique et une partie antisymétrique ;
+- imposer des conditions de symétrie et d'antisymétrie sur un plan ;
+- combiner les résultats de plusieurs cas de chargement par superposition ;
+- calculer les contraintes dans une poutre à partir des efforts du `.F06` ;
+- identifier le point le plus sollicité de la structure avec le critère de Tresca.
+
+# Mise en situation
+
+On veut calculer la réponse de la structure lorsque la **dalle n° 4 est placée au-dessus de la dalle n° 2** (@fig-dalles). C'est un cas de chargement plus sévère que celui utilisé jusqu'ici. On pourrait le rencontrer, par exemple, lors d'opérations de maintenance.
+
+Ce chargement n'est plus symétrique : une moitié de la structure porte trois dalles, l'autre une seule. Or nous n'avons maillé qu'une moitié de la structure, avec des conditions de symétrie. Il va donc falloir combiner plusieurs cas de chargement.
+
+![Disposition des quatre dalles sur la structure complète. Dans l'exercice G, la dalle n° 4 est posée sur la dalle n° 2.](figures/iso_avec_dalles.png){#fig-dalles width=70%}
+
+À partir de cette séance, on étudie aussi la répartition des contraintes dans la structure. Elles ne doivent pas dépasser la contrainte en service maximale autorisée, **180 MPa**.
+
+# Préparation
+
+## Notions à revoir
+
+- Le principe de superposition en élasticité linéaire.
+- Les conditions de symétrie et d'antisymétrie.
+- Les contraintes dans une poutre : flexion, torsion des sections ouvertes et fermées, effort tranchant ($\tau = VQ/(It)$), critère de Tresca.
+
+## Fichiers
+
+Partez de votre fichier de l'exercice A (configuration initiale).
+
+[Télécharger le gabarit de case control (Nastran)](fichiers-etudiants/TP1_G_case_control_Nastran.txt){.btn .btn-outline-primary download="TP1_G_case_control_Nastran.txt"}
+[Télécharger le chiffrier de calcul des contraintes](fichiers-etudiants/MEC8470_TP1_calcul_contraintes_demo.xlsx){.btn .btn-outline-primary download="MEC8470_TP1_calcul_contraintes_demo.xlsx"}
+
+## Données de référence
+
+{{< include _ref-maillage.qmd >}}
+
+{{< include _ref-cl-chargement.qmd >}}
+
+
+# Démarche
+
+## Étape 1 – Exercice G : combiner des cas de chargement
+
+### Le principe
+
+En élasticité linéaire, la réponse à une somme de charges est la somme des réponses à chaque charge. Une structure symétrique soumise à un chargement quelconque peut donc être calculée sur une moitié seulement, en deux temps :
+
+- la **partie symétrique** du chargement, appliquée avec des conditions de symétrie sur le plan ;
+- la **partie antisymétrique**, appliquée avec des conditions d'antisymétrie.
+
+La réponse de la moitié modélisée est la somme des deux. Celle de l'autre moitié, la différence (@fig-symetrie).
+
+```{python}
+#| label: fig-symetrie
+#| fig-cap: "Tout chargement d'une structure symétrique se décompose en une partie symétrique et une partie antisymétrique"
+figure_symetrie()
+```
+
+Pour un plan de symétrie perpendiculaire à l'axe $x$ :
+
+| Condition sur le plan | Degrés de liberté bloqués | Sens physique |
+|---|---|---|
+| Symétrie | $T_x$, $R_y$, $R_z$ | Le plan reste plan et ne se déplace pas selon sa normale |
+| Antisymétrie | $T_y$, $T_z$, $R_x$ | Les degrés de liberté complémentaires |
+
+Rappel : dans notre modèle, $T_x$, $T_y$ et $R_z$ sont déjà bloqués partout (champ `PS = 126`).
+
+### La démarche systématique
+
+1. Identifiez **toutes** les charges qui agissent sur **toute** la structure, dans le cas de l'exercice G : dalles, gravité, béton.
+2. Décomposez chaque charge en une partie symétrique et une partie antisymétrique, applicables sur votre demi-maillage. Les ensembles de charges du fichier (`201`, `202`, `203`) sont vos briques de base.
+3. Calculez la réponse de la demi-structure pour chaque cas.
+4. Additionnez les résultats, avec les pondérations appropriées, pour obtenir la réponse dans chaque moitié de la structure.
+
+### Avec MYSTRAN : deux calculs
+
+MYSTRAN n'accepte qu'**un seul ensemble de conditions aux limites par calcul**, et ne lit pas les cartes de combinaison `SUBCOM`. On fait donc deux calculs :
+
+1. **Calcul symétrique** : conditions de symétrie (`SPC = 100`), et une carte `LOAD` qui combine, avec vos pondérations, la partie symétrique de toutes les charges.
+2. **Calcul antisymétrique** : un nouvel ensemble de conditions aux limites qui impose l'antisymétrie sur le plan (et garde les appuis 11 et 14), et une carte `LOAD` qui combine la partie antisymétrique des charges.
+3. **Combinaison** : dans un tableur, additionnez les résultats des deux calculs (déplacements, efforts) pour la moitié à trois dalles, et soustrayez-les pour la moitié à une dalle.
+
+La carte `LOAD` permet de pondérer les ensembles de charges existants sans les réécrire :
+
+```{python}
+#| output: asis
+format_carte("LOAD")
+```
+
+::: {.callout-note collapse="true"}
+## Avec Nastran : SUBCASE et SUBCOM dans un seul calcul
+Nastran accepte plusieurs ensembles de conditions aux limites dans un même fichier. Chaque bloc `SUBCASE` définit un cas de chargement (un `LOAD` et un `SPC`) ; Nastran le calcule et garde le résultat en mémoire. Un bloc `SUBCOM` combine ensuite ces cas : `SUBSEQ` donne la pondération de chaque `SUBCASE`, dans l'ordre. Par exemple, avec trois cas, `SUBSEQ = 1.0, -1.0, 2.0` calcule $1{,}0 \times$ cas 1 $- 1{,}0 \times$ cas 2 $+ 2{,}0 \times$ cas 3. Le `.f06` contient un tableau de résultats par combinaison.
+
+Le gabarit de case control téléchargeable plus haut prévoit 5 `SUBCASE` (dont la gravité) et 2 `SUBCOM` (une par moitié de structure) : il reste à remplir les `SPC`, `LOAD` et `SUBSEQ`.
+:::
+
+## Étape 2 – Calculer les contraintes
+
+### Ce que donne le logiciel
+
+Le calcul éléments finis donne les déplacements aux nœuds. Pour remonter aux contraintes, le logiciel fait une étape de post-traitement (*stress recovery*). Pour chaque élément `CBAR`, il calcule les efforts aux extrémités, puis applique les formules de la résistance des matériaux :
+
+- **Contraintes normales** (effort axial et flexion) : calculées aux 4 points `C`, `D`, `E` et `F` de la carte `PBAR`, et rapportées dans le tableau des contraintes :
+  $$\sigma_{xx} = \frac{F_x}{A} - \frac{M_z\,y}{I_z} - \frac{M_y\,z}{I_y}$$
+- **Torsion et effort tranchant** : **pas calculés**. Ces contraintes dépendent de la forme exacte de la section, que le logiciel ne connaît pas : il ne dispose que de `A`, `I1`, `I2` et `J`. C'est à vous de les calculer à partir des efforts du `.F06`.
+
+### Où chercher le maximum
+
+Dans notre modèle, $T_x$, $T_y$ et $R_z$ sont bloqués partout. Les poutres ne subissent donc qu'un moment de flexion (deux pour les HSS de l'exercice E), un effort tranchant et un couple de torsion. Pour ce chargement, les contraintes sont maximales soit sur les **fibres extérieures** (semelles), soit sur la **fibre neutre** (âme). Il suffit d'évaluer ces deux familles de points.
+
+### Les formules utiles
+
+**Torsion.**
+
+| Section fermée (bogie, 2 MC 460, HSS) | Section ouverte (S 460, W 460) |
+|---|---|
+| $\tau_{x\theta} = \dfrac{T}{2\,A_m\,t}$, avec $A_m$ l'aire enfermée par la ligne moyenne | $\tau_{x\theta} = \dfrac{T\,t}{J}$ |
+
+où $t$ est l'épaisseur à l'endroit où l'on évalue la contrainte.
+
+**Effort tranchant**, dans la semelle ($\tau_{xz}$) et dans l'âme ($\tau_{xy}$) : $\tau = \dfrac{V\,Q}{I_z\,t}$, avec $Q$ le premier moment de section et $t$ l'épaisseur totale coupée.
+
+| Section | $Q_\text{semelle}$ | $t_\text{semelle}$ | $Q_\text{âme}$ | $t_\text{âme}$ |
+|---|---|---|---|---|
+| Bogie | $b_1 t_1 \dfrac{d + t_1}{2}$ | $2 t_1$ | $b_1 t_1 \dfrac{d + t_1}{2} + 2 b_2 t_2 \dfrac{d - t_2}{2} + w\left(\dfrac{d}{2} - t_2\right)^2$ | $2 w$ |
+| 2 MC 460 et HSS | $2 (b - w)\, t\, \dfrac{d - t}{2}$ | $2 t$ | $2 b t \dfrac{d - t}{2} + 2 w \dfrac{1}{2}\left(\dfrac{d - 2t}{2}\right)^2$ | $2 w$ |
+| S 460 et W 460 | $\dfrac{b - w}{2}\, t\, \dfrac{d - t}{2}$ | $t$ | $b t \dfrac{d - t}{2} + \dfrac{w}{2}\left(\dfrac{d}{2} - t\right)^2$ | $w$ |
+
+: {tbl-colwidths="[16,22,10,42,10]"}
+
+Pour le bogie, $b_1 \times t_1$ est la plaque de recouvrement ($240 \times 19$ mm), $b_2$ et $t_2$ la semelle du MC 460 × 86.
+
+::: {.callout-note collapse="true"}
+## Dimensions des sections (cliquer pour afficher)
+
+{{< include _profils-mc.qmd >}}
+
+{{< include _profils-i.qmd >}}
+
+{{< include _profils-hss.qmd >}}
+
+{{< include _formules-bogie.qmd >}}
+:::
+
+**Contrainte équivalente de Tresca.**
+
+- Dans la semelle (fibre extérieure) : $\sigma_\text{Tresca} = \sqrt{\sigma_{xx}^2 + 4\,(\tau_{x\theta} + \tau_{xz})^2}$
+- Dans l'âme (fibre neutre, où $\sigma_{xx} = 0$) : $\sigma_\text{Tresca} = 2\,(\tau_{x\theta} + \tau_{xy})$
+
+### La poutre sur le plan de symétrie
+
+La poutre 51 (PBAR 15) est une « demi-poutre » de calcul : ses propriétés valent la moitié de celles d'une S 460 × 81, et elle reprend la moitié des efforts. Pour obtenir les contraintes dans la **vraie** poutre, au milieu de la structure, faites l'une ou l'autre de ces deux choses :
+
+- multipliez par 2 les efforts donnés par le logiciel, puis utilisez les propriétés d'une S 460 × 81 complète ;
+- ou gardez les efforts, et utilisez les propriétés de section divisées par 2.
+
+### La procédure
+
+Pour chaque exercice :
+
+1. Pour chaque type de section, calculez les quantités géométriques des formules ci-dessus : $I_z$, $Q$, épaisseurs, $A_m$ ou $J$.
+2. Pour chaque élément :
+   a. relevez les efforts aux extrémités (tableau des efforts dans les poutres) ;
+   b. calculez les contraintes aux points les plus sollicités (fibres extérieures et fibre neutre) ;
+   c. calculez la contrainte équivalente de Tresca en ces points.
+3. Identifiez l'élément et le nœud où la contrainte de Tresca est maximale, et comparez-la à 180 MPa.
+
+Le chiffrier téléchargeable organise ce calcul. Collez-y le tableau des efforts dans les poutres de votre `.F06`, puis complétez les propriétés de section et les points de contraintes. Les valeurs qu'il contient sont un exemple : remplacez-les par les vôtres.
+
+::: {.callout-tip}
+## Coller un tableau du .F06 dans le tableur
+Le `.F06` est un fichier texte en colonnes de largeur fixe. Pour répartir un tableau collé dans les cellules : onglet *Données*, *Convertir*, *Largeur fixe*, puis *Terminer*.
+:::
+
+# Vérifier vos résultats
+
+- **Votre décomposition** : appliquez-la au chargement de l'exercice A, avec les mêmes deux calculs. La partie antisymétrique doit donner des déplacements nuls, et la partie symétrique doit redonner les résultats de l'exercice A.
+- **Équilibre** : pour chaque moitié, la somme des réactions doit égaler la somme des charges de cette moitié.
+- **Ordre de grandeur** : la moitié à trois dalles doit fléchir davantage que dans l'exercice A, et la moitié à une dalle moins.
+- **Contraintes normales** : refaites à la main le calcul de $\sigma_{xx}$ pour un élément : vous devez retrouver la valeur du tableau des contraintes du `.F06`.
+- **Effort tranchant** : pour des poutres longues, les contraintes dues à l'effort tranchant doivent rester faibles devant les autres.
+
+# Préparer l'oral
+
+À l'oral, on vous demandera d'expliquer vos choix de modélisation et vos résultats. Soyez prêts à discuter des points suivants :
+
+- le principe de superposition, et la décomposition de votre chargement, cas par cas ;
+- les conditions de symétrie et d'antisymétrie, et leur sens physique ;
+- le comportement du plan de symétrie dans chacun des cas ;
+- ce que le logiciel calcule, et ne calcule pas, comme contraintes dans un élément `CBAR` ;
+- le choix des points où vous évaluez les contraintes, et le critère de Tresca.
+
+# Crédits
+
+Sujet original : M. Lévesque et L. Marchand (2009), révisions 2015 à 2020. Aide au post-traitement des contraintes et FAQ sur les combinaisons de cas de chargement : équipe enseignante de MEC8470. Voir [CREDITS.md](../CREDITS.md).

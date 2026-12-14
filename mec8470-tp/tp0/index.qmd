@@ -1,0 +1,402 @@
+---
+title: "TP0 – Introduction : treillis plan"
+subtitle: "MEC8470 – Éléments finis en mécanique du solide"
+lang: fr
+author: "Voir CREDITS.md"
+date: last-modified
+date-format: "YYYY/MM/DD"
+number-sections: true
+format:
+  pdf:
+    documentclass: article
+    papersize: letter
+    geometry: margin=2.5cm
+    toc: false
+  html:
+    toc: true
+---
+
+```{python}
+#| include: false
+# Les fonctions de dessin et de démonstration sont dans _outils.py
+from _outils import *
+verifier_fichier_depart()   # le fichier distribué doit suivre les étapes de démonstration
+```
+
+::: {.callout-note}
+## En bref
+- **Durée** : 1 séance
+- **Travail** : en équipe
+- **Logiciel** : MYSTRAN
+- **Évaluation** : non évalué
+:::
+
+# Objectifs
+
+À la fin de ce TP, vous serez capable de :
+
+- écrire un fichier d'instructions complet (*executive control*, *case control*, *bulk data*) ;
+- modéliser un treillis plan avec des éléments de barreau (`GRID`, `CROD`, `PROD`, `MAT1`) ;
+- définir un chargement et des conditions limites (`FORCE`, `SPC1`) ;
+- exécuter un calcul avec MYSTRAN et lire le fichier de résultats `.F06` ;
+- vérifier un résultat éléments finis par l'équilibre et par un calcul à la main.
+
+# Mise en situation
+
+On étudie le treillis plan de la @fig-exercice, articulé au mur aux nœuds 1 et 2 et chargé verticalement au nœud 5.
+
+```{python}
+#| label: fig-exercice
+#| fig-cap: "Treillis étudié (nœuds 1 et 2 articulés au mur)"
+figure_exercice()
+```
+
+{{< include _exercice-donnees.qmd >}}
+
+# Préparation
+
+## Notions à revoir
+
+- L'élément de barreau : rigidité axiale $EA/L$ et matrice de rigidité en repère global.
+- Les treillis : hypothèses (articulations parfaites, efforts uniquement axiaux) et méthode des nœuds.
+- Les systèmes d'unités cohérents : avec des longueurs en mm et des forces en N, les contraintes et les modules sont en MPa.
+
+## Fichiers à télécharger
+
+[Télécharger TP0_fichier_depart.dat](fichiers-etudiants/TP0_fichier_depart.dat){.btn .btn-primary download="TP0_fichier_depart.dat"}
+
+Ce fichier contient le problème modèle de l'étape 1. Il vous servira de point de départ pour l'exercice.
+
+## Installer MYSTRAN
+
+1. Téléchargez MYSTRAN depuis la [page des versions du projet](https://github.com/MystranSolver/MYSTRANSolver/releases) et décompressez-le dans un dossier de votre choix.
+2. Placez `TP0_fichier_depart.dat` dans un dossier de travail.
+3. Dans un terminal ouvert dans ce dossier, lancez :
+
+   ```bash
+   mystran TP0_fichier_depart.dat
+   ```
+
+   Sous Windows, indiquez le chemin complet de `mystran.exe` s'il n'est pas dans votre `PATH`.
+4. Le message `MYSTRAN terminated normally` indique que le calcul s'est bien déroulé. La démonstration de l'étape 1 détaille la suite.
+
+# Démarche
+
+## Étape 1 – Démonstration sur le problème modèle
+
+Cette étape montre tout le fonctionnement sur un exemple simple : construire le fichier d'instructions, l'exécuter avec MYSTRAN, puis lire les résultats. Les sorties affichées ici proviennent d'une vraie exécution de MYSTRAN.
+
+### Architecture d'un code de calcul
+
+Un code d'éléments finis classique s'enchaîne en trois étapes :
+
+1. **Préprocesseur** : on décrit le modèle dans un *fichier d'instructions* (fichier texte `.dat`).
+2. **Solveur** : MYSTRAN lit ce fichier, assemble et résout le système, puis écrit les fichiers de résultats (`.F06`, `.OP2`, `.ERR`).
+3. **Post-processeur** : on lit et on interprète les résultats.
+
+Dans ce TP, vous jouez vous-mêmes le rôle du préprocesseur et du post-processeur : vous écrivez le fichier d'instructions à la main et vous lisez le `.F06` directement.
+
+### Structure du fichier d'instructions
+
+Un fichier d'instructions comporte toujours trois sections, dans cet ordre :
+
+```{python}
+#| label: fig-structure
+#| fig-cap: "Les trois sections du fichier d'instructions"
+figure_fichier(-1, structure=True, modele=False)
+```
+
+Les lignes qui commencent par `$` sont des commentaires. Chaque carte est une ligne de champs séparés par des virgules ; un champ laissé vide prend la valeur par défaut.
+
+### Le problème modèle
+
+On considère le treillis de trois barreaux de la @fig-modele, chargé au nœud 3 par une force $\vec F = (2,\ 1)$. Le nœud 1 est bloqué en $x$ et en $y$, et le nœud 2 est bloqué en $y$.
+
+```{python}
+#| label: fig-modele
+#| fig-cap: "Problème modèle : treillis de trois barreaux"
+fig, ax = dessiner_treillis(**MODELE, taille=(4.5, 4.5), echelle_force=0.3)
+plt.show()
+```
+
+| Barreau | Nœuds | Longueur $L$ | Module $E$ | Aire $A$ |
+|:-------:|:-----:|:------------:|:----------:|:--------:|
+| 1 | 1–2 | $10$ | $1$ | $100$ |
+| 2 | 2–3 | $10$ | $1$ | $50$ |
+| 3 | 1–3 | $10\sqrt{2}$ | $1$ | $200\sqrt{2}$ |
+
+### Construire le fichier pas à pas
+
+Chaque onglet montre le fichier d'instructions complet tel qu'il est à cette étape. Les lignes ajoutées sont surlignées en orange, et la partie du modèle qu'elles décrivent est en orange sur le croquis.
+
+::: {.panel-tabset}
+
+#### 1. Type d'analyse
+
+Le fichier commence par la section *executive control*. On y indique le type de calcul : `SOL 101` pour une analyse statique linéaire. La section se termine par `CEND`.
+
+```{python}
+figure_fichier(0)
+```
+
+#### 2. Nœuds
+
+Chaque nœud est défini par une carte `GRID`. Le champ `PS = 3456` bloque, pour tous les nœuds, les degrés de liberté hors du plan $xy$ : le problème est plan.
+
+```{python}
+figure_fichier(1)
+```
+
+```{python}
+#| output: asis
+format_carte("GRID")
+```
+
+#### 3. Éléments
+
+Chaque barreau est un élément `CROD` qui relie deux nœuds et renvoie à une propriété. Ici, chaque barreau a sa propre propriété, car les aires sont différentes.
+
+```{python}
+figure_fichier(2)
+```
+
+```{python}
+#| output: asis
+format_carte("CROD")
+```
+
+#### 4. Propriétés
+
+La carte `PROD` donne l'aire de la section et renvoie au matériau. L'aire du barreau 3 vaut $200\sqrt{2} \approx 282{,}843$.
+
+```{python}
+figure_fichier(3)
+```
+
+```{python}
+#| output: asis
+format_carte("PROD")
+```
+
+#### 5. Matériau
+
+Un seul matériau, de module $E = 1$, est utilisé par les trois propriétés.
+
+```{python}
+figure_fichier(4)
+```
+
+```{python}
+#| output: asis
+format_carte("MAT1")
+```
+
+#### 6. Chargement
+
+La force $\vec F = (2,\ 1)$ au nœud 3 s'écrit avec un facteur $F = 1{,}0$ et un vecteur $(2{,}0 ;\ 1{,}0 ;\ 0{,}0)$. Elle appartient au cas de chargement numéro 100.
+
+```{python}
+figure_fichier(5)
+```
+
+```{python}
+#| output: asis
+format_carte("FORCE")
+```
+
+#### 7. Conditions limites
+
+Le nœud 1 est bloqué en $x$ et en $y$ (`12`), le nœud 2 en $y$ seulement (`2`). Les deux cartes forment l'ensemble de conditions limites numéro 101.
+
+```{python}
+figure_fichier(6)
+```
+
+```{python}
+#| output: asis
+format_carte("SPC1")
+```
+
+#### 8. Cas de chargement
+
+Définir un chargement ou des conditions limites ne suffit pas : il faut les **activer** dans la section *case control*, entre `CEND` et `BEGIN BULK`. `LOAD = 100` active la force et `SPC = 101` active les conditions limites.
+
+```{python}
+figure_fichier(7)
+```
+
+#### 9. Résultats demandés
+
+Enfin, on indique les résultats à écrire dans le `.F06` : les déplacements (`DISP`), les efforts dans les éléments (`FORCE`) et les réactions aux appuis (`SPCFORCES`).
+
+```{python}
+figure_fichier(8)
+```
+
+:::
+
+### Comment les cartes sont reliées
+
+Les cartes se renvoient les unes aux autres par leurs numéros. Une erreur de numéro est la cause la plus fréquente d'un fichier refusé.
+
+```{python}
+#| label: fig-liens
+#| fig-cap: "Fichier complet : les numéros qui se renvoient sont de la même couleur"
+figure_fichier(len(ETAPES) - 1, liens=True, modele=False)
+```
+
+| Dans la carte… | le champ… | renvoie à… |
+|----------------|-----------|------------|
+| `CROD` | `PID` | une carte `PROD` de même `PID` |
+| `CROD` | `G1`, `G2` | des cartes `GRID` |
+| `PROD` | `MID` | une carte `MAT1` de même `MID` |
+| `LOAD = 100` | `100` | les cartes `FORCE` de `SID = 100` |
+| `SPC = 101` | `101` | les cartes `SPC1` de `SID = 101` |
+
+### Le fichier complet
+
+C'est le contenu de `TP0_fichier_depart.dat` :
+
+```{python}
+#| output: asis
+bloc(open(FICHIER_DEPART).read(), nom="TP0_fichier_depart.dat")
+```
+
+### Exécuter avec MYSTRAN
+
+Dans un terminal ouvert dans le dossier du fichier, lancez :
+
+```bash
+mystran TP0_fichier_depart.dat
+```
+
+MYSTRAN affiche ses étapes de calcul et se termine par :
+
+```{python}
+#| output: asis
+lignes = [l.rstrip() for l in open(CONSOLE_DEMO).read().splitlines() if l.strip()]
+bloc("\n".join(lignes[:1] + ["..."] + lignes[-4:-1]))
+```
+
+Trois fichiers apparaissent à côté du `.dat` :
+
+| Fichier | Contenu |
+|---------|---------|
+| `.F06` | Résultats lisibles : déplacements, réactions, efforts, et messages d'erreur éventuels |
+| `.ERR` | Messages d'erreur et avertissements |
+| `.OP2` | Résultats au format binaire, pour un post-processeur |
+
+::: {.callout-note}
+## MYSTRAN et Nastran
+MYSTRAN lit le même format de fichier d'instructions que Nastran : `TP0_fichier_depart.dat` s'exécute sans aucune modification dans les deux logiciels. Les différences sont ailleurs : MYSTRAN se lance en ligne de commande, il produit moins de fichiers de sortie, et la présentation du `.F06` n'est pas identique. Par exemple, les efforts dans les barreaux apparaissent sous l'en-tête `ELEMENT ENGINEERING FORCES` plutôt que `FORCES IN ROD ELEMENTS`.
+:::
+
+### Lire le fichier .F06
+
+Ouvrez `TP0_fichier_depart.F06` avec un éditeur de texte et cherchez les trois en-têtes correspondant aux résultats demandés. Dans les extraits ci-dessous, les colonnes toujours nulles pour un problème plan (rotations `R1` à `R3`, moment de torsion) sont omises.
+
+**`DISP = ALL` : les déplacements.** `T1` et `T2` sont les déplacements $u_x$ et $u_y$ de chaque nœud.
+
+```{python}
+#| output: asis
+bloc(extrait_f06("deplacements", compact=True))
+```
+
+**`SPCFORCES = ALL` : les réactions aux appuis.** Elles sont non nulles seulement aux degrés de liberté bloqués.
+
+```{python}
+#| output: asis
+bloc(extrait_f06("reactions", compact=True))
+```
+
+**`FORCE = ALL` : les efforts axiaux dans les barreaux.** Un effort positif est une traction, un effort négatif une compression.
+
+```{python}
+#| output: asis
+bloc(extrait_f06("efforts", compact=True))
+```
+
+```{python}
+#| label: fig-resultats
+#| fig-cap: "Résultats du problème modèle lus dans le .F06 : déplacements (bleu), réactions (orange) et efforts axiaux (rouge)"
+figure_resultats()
+```
+
+```{python}
+#| include: false
+dep, rea, eff = lire_f06()
+sx = sum(r[0] for r in rea.values()) + 2.0
+sy = sum(r[1] for r in rea.values()) + 1.0
+```
+
+On vérifie ensuite les résultats :
+
+- **Équilibre global** : en $x$, la somme des réactions et de la force appliquée vaut `{python} f"{sx:.1f}"` ; en $y$, elle vaut `{python} f"{sy:.1f}"`.
+- **Calcul à la main** : on trouve $u_{2x} = 0$, $u_{3x} = 0{,}4$ et $u_{3y} = -0{,}2$. MYSTRAN donne $u_{3x} =$ `{python} f"{dep[3][0]:.7f}"`, l'écart venant de l'arrondi de l'aire $200\sqrt{2}$ à $282{,}843$.
+
+
+## Étape 2 – Écrire le fichier d'instructions de l'exercice
+
+En partant de `TP0_fichier_depart.dat`, écrivez le fichier d'instructions du treillis de la @fig-exercice. Convertissez toutes les données dans le système {N, mm, s} avant de les saisir.
+
+::: {.callout-note collapse="false"}
+## Rappel : données de l'exercice
+
+```{python}
+figure_exercice(taille=(5.5, 3.3))
+```
+
+{{< include _exercice-donnees.qmd >}}
+:::
+
+Respectez les règles de syntaxe suivantes :
+
+- Respectez scrupuleusement la syntaxe de la documentation (virgules, passages à la ligne, etc.).
+- Si un champ n'est pas nécessaire, laissez l'espace entre les virgules vide : MYSTRAN prend alors la valeur par défaut.
+- Chaque champ attend un entier, un réel ou une chaîne de caractères. **Les réels doivent contenir un point décimal** : écrivez `10.0` et non `10`.
+- Pas d'espace au milieu d'un champ, pas de tabulation.
+- Chaque nœud (élément, propriété…) doit avoir un identifiant unique.
+- Si MYSTRAN refuse votre fichier, lisez les messages d'erreur dans le `.F06` et le `.ERR` : ils indiquent la carte en cause.
+
+## Étape 3 – Calculer et relever les résultats
+
+Exécutez votre fichier avec MYSTRAN, puis relevez :
+
+a. les déplacements de tous les nœuds ;
+b. les réactions aux appuis ;
+c. l'allongement de chaque barreau ;
+d. l'effort axial dans chaque barreau.
+
+## Étape 4 – Tracer la déformée (bonus)
+
+Tracez l'allure des configurations initiale et déformée (à la main, dans Excel, Matlab, Python…). Pour mieux visualiser la déformée, amplifiez les déplacements avec un facteur d'échelle.
+
+## Étape 5 – Renforcer la structure (bonus)
+
+On souhaite réduire le déplacement en $y$ du nœud 5. Pour cela, on envisage de renforcer la structure en ajoutant un barreau supplémentaire, soit entre les nœuds 1 et 3, soit entre les nœuds 2 et 3. Les nouveaux barreaux ont les mêmes caractéristiques que les barreaux existants.
+
+Quelle est la solution la plus efficace ? La solution la plus économique ? Commentez vos résultats.
+
+# Vérifier vos résultats
+
+Un résultat éléments finis n'est pas correct parce que le calcul s'est terminé sans erreur. Faites au moins les vérifications suivantes :
+
+- **Équilibre global.** La somme des réactions et de la force appliquée doit être nulle en $x$ et en $y$. Vérifiez aussi l'équilibre des moments, par exemple autour du nœud 2.
+- **Calcul à la main.** Le treillis initial est isostatique : les efforts dans les barreaux se calculent par la méthode des nœuds. Commencez par un nœud qui ne relie que deux barreaux, et comparez au moins deux efforts avec le `.F06`.
+- **Cohérence entre efforts et déplacements.** Pour chaque barreau, l'allongement calculé à partir de l'effort, $\Delta L = NL/(EA)$, doit être égal à celui obtenu à partir des déplacements des deux nœuds projetés sur l'axe du barreau.
+- **Ordre de grandeur.** Calculez la contrainte $\sigma = N/A$ dans le barreau le plus chargé et comparez-la à la limite élastique d'un acier courant. Les déplacements obtenus vous semblent-ils plausibles pour une structure de 2 m ?
+- **Signes.** Les barreaux que vous attendiez en traction le sont-ils ? Ceux en compression ?
+
+# Préparer l'oral
+
+À l'oral, on vous demandera d'expliquer vos choix de modélisation et vos résultats. Soyez prêts à discuter des points suivants :
+
+- le rôle de chaque champ des cartes utilisées, en particulier ceux laissés vides ou bloqués en permanence ;
+- le lien entre la structure (nombre de barreaux et d'appuis) et ce qui détermine les efforts dans les barreaux ;
+- les hypothèses de l'élément de barreau et leurs conséquences sur la précision de la solution ;
+- la cohérence des unités dans le système {N, mm, s} ;
+- l'hypothèse des petits déplacements et la façon de représenter la déformée.
+
+# Crédits
+
+Voir [CREDITS.md](../CREDITS.md).
