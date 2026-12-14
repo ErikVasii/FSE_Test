@@ -65,14 +65,12 @@ Le TP1 a une page de présentation (`tp1/index.qmd`) et une page par séance (`t
 
 ```
 tp1/_tp1.py                 figures du maillage, des CL et du chargement, lues dans le .dat ; anatomie du fichier
-tp1/donnees/equipes.csv     valeurs par équipe (E, L1, L2, MC 460, HSS) : tableau en annexe et recherche interactive
-tp1/donnees/hss.csv         dimensions des types de HSS
 tp1/figures/                illustrations 3D extraites du syllabus PDF (à remplacer au besoin)
 tp1/fichiers-etudiants/     fichier de départ, gabarit de case control (Nastran), chiffrier des contraintes
 tp1/demo-mystran/           exécution de MYSTRAN sur le fichier de départ (extraits affichés en séance 1)
 ```
 
-Les figures du maillage, des conditions limites et du chargement sont recalculées à partir de `TP1_fichier_depart.dat` : si le fichier change, les figures suivent. La recherche « Votre variante du design » ne fonctionne que dans la version HTML en ligne ; le PDF contient le tableau complet.
+Les figures du maillage, des conditions limites et du chargement sont recalculées à partir de `TP1_fichier_depart.dat` : si le fichier change, les figures suivent.
 
 ## Démonstration du TP0
 
@@ -94,14 +92,14 @@ Les informations utilisées à plusieurs endroits sont écrites **une seule fois
 | Fichier | Contenu | Utilisé dans |
 |---|---|---|
 | `tp0/_exercice-donnees.qmd` | Données et convention de l'exercice | TP0 : mise en situation et étape 2 |
-| `tp1/_ref-equipe.qmd` | Recherche des valeurs d'une équipe (mémorisée d'une page à l'autre) | TP1 : présentation, séances 1 et 2 |
+| `tp1/_ref-donnees.qmd` | Données du design étudié (E, L1, L2, MC 460, HSS), communes à tous | TP1 : présentation, séances 1 et 2 |
 | `tp1/_ref-maillage.qmd` | Maillage numéroté (repliable) | TP1 : séances 1 à 4 |
 | `tp1/_ref-cl-chargement.qmd` | Conditions aux limites et chargement (repliable) | TP1 : séance 3 |
 | `tp1/_profils-mc.qmd`, `_profils-i.qmd`, `_profils-hss.qmd` | Tableaux de profilés | TP1 : annexes, séances 1, 2 et 3 |
 | `tp1/_formules-bogie.qmd`, `_formules-2mc.qmd`, `_formules-hss.qmd` | Formules de propriétés de section | TP1 : annexes, séances 1, 2 et 3 |
 
 > [!WARNING]
-> Après une modification d'un fichier partagé (`_*.qmd`, `_outils.py`, `_tp1.py`, ou un `.csv`), supprimez le dossier `_freeze/` du TP concerné avant `quarto render`. Le cache ne détecte que les changements dans la page elle-même, pas dans les fichiers qu'elle insère.
+> Après une modification d'un fichier partagé (`_*.qmd`, `_outils.py`, `_tp1.py`, ), supprimez le dossier `_freeze/` du TP concerné avant `quarto render`. Le cache ne détecte que les changements dans la page elle-même, pas dans les fichiers qu'elle insère.
 
 ## Navigation
 

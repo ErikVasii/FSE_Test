@@ -19,16 +19,12 @@ format:
 ```{python}
 #| include: false
 from _tp1 import *
-import pandas as pd
-from IPython.display import Markdown
-EQUIPES = pd.read_csv("donnees/equipes.csv")
-HSS = pd.read_csv("donnees/hss.csv")
 ```
 
 ::: {.callout-note}
 ## En bref
 - **Durée** : 4 séances
-- **Travail** : en équipe (chaque équipe étudie une variante du design, selon son numéro)
+- **Travail** : en équipe
 - **Logiciel** : MYSTRAN (fichier d'instructions écrit à la main)
 - **Évaluation** : oraux
 :::
@@ -63,11 +59,11 @@ L'objectif du TP est d'étudier la réponse statique de cette structure pour dif
 
 La structure utilise quatre types de sections (@fig-sections). Les deux premières sont obtenues en assemblant des profilés en C et des plaques ; les deux autres sont des sections standard.
 
-![(A) Bogie : deux MC 460 × 86 et deux plaques de recouvrement. (B) 2 MC 460 × ??, deux MC 460 × ?? assemblés (?? dépend de votre équipe). (C) HSS, exercice E seulement. (D) Section en I : W 460 × 128 et S 460 × 81.](figures/sections.png){#fig-sections}
+![(A) Bogie : deux MC 460 × 86 et deux plaques de recouvrement. (B) 2 MC 460 × 77,2 : deux MC 460 × 77,2 assemblés. (C) HSS, exercice E seulement. (D) Section en I : W 460 × 128 et S 460 × 81.](figures/sections.png){#fig-sections}
 
 ## Maillage
 
-Grâce au plan de symétrie, on ne modélise que la moitié de la structure. Le maillage est **imposé** (@fig-maillage) : il facilite le déroulement du TP et la correction. Les longueurs $L_1$ et $L_2$ dépendent de votre numéro d'équipe.
+Grâce au plan de symétrie, on ne modélise que la moitié de la structure. Le maillage est **imposé** (@fig-maillage) : il facilite le déroulement du TP et la correction. Les longueurs $L_1$ et $L_2$ sont données plus bas (données du design étudié).
 
 ```{python}
 #| label: fig-maillage
@@ -105,16 +101,14 @@ figure_chargement()
 
 ::: {.callout-important}
 ## Valeurs simplifiées imposées
-En toute rigueur, la masse non structurale et le moment équivalent dépendent des dimensions du profilé MC 460 de votre équipe. Ne refaites pas ces calculs : utilisez les valeurs déjà inscrites dans le fichier de départ. Ces simplifications limitent les risques d'erreur et facilitent la correction.
+En toute rigueur, la masse non structurale et le moment équivalent dépendent des dimensions exactes du profilé MC 460. Ne refaites pas ces calculs : utilisez les valeurs déjà inscrites dans le fichier de départ. Ces simplifications limitent les risques d'erreur et facilitent la correction.
 :::
 
-## Votre variante du design
+## Données du design étudié
 
-Chaque équipe étudie une variante légèrement différente du design original. Le numéro d'équipe vous est attribué à la première séance.
+Le TP porte sur une version modifiée du design original. Tous les étudiants utilisent les mêmes valeurs :
 
-{{< include _ref-equipe.qmd >}}
-
-Le tableau complet des 128 variantes est en annexe (@sec-annexe-equipes).
+{{< include _ref-donnees.qmd >}}
 
 # Préparation
 
@@ -122,7 +116,7 @@ Le tableau complet des 128 variantes est en annexe (@sec-annexe-equipes).
 
 [Télécharger TP1_fichier_depart.dat](fichiers-etudiants/TP1_fichier_depart.dat){.btn .btn-primary download="TP1_fichier_depart.dat"}
 
-C'est le fichier d'instructions du **design original**. Vous le modifierez pour obtenir le modèle de votre variante à l'exercice A. Les autres fichiers sont donnés dans la page de chaque séance.
+C'est le fichier d'instructions du **design original**. Vous le modifierez à l'exercice A pour obtenir le modèle du design étudié. Les autres fichiers sont donnés dans la page de chaque séance.
 
 ::: {.callout-warning}
 ## Conservez tous vos fichiers
@@ -166,23 +160,6 @@ Pour tous les exercices, contrôlez au minimum :
 Chaque séance a aussi ses propres pistes.
 
 # Annexes
-
-## Valeurs dépendant du numéro d'équipe {#sec-annexe-equipes}
-
-```{python}
-#| output: asis
-t = EQUIPES.copy()
-t.columns = ["Équipe", "E (GPa)", "L1 (mm)", "L2 (mm)", "MC 460 ×", "HSS"]
-moitie = len(t) // 2
-gauche, droite = t.iloc[:moitie].reset_index(drop=True), t.iloc[moitie:].reset_index(drop=True)
-double = pd.concat([gauche, droite], axis=1)
-print(double.to_markdown(index=False))
-print()
-print(": {tbl-colwidths=\"[8,8,8,8,9,7,8,8,8,8,9,7]\"}")
-print()
-print("Types de poutres HSS :\n")
-print(HSS.rename(columns={"type": "Type", "dimensions_mm": "Dimensions (mm)"}).to_markdown(index=False))
-```
 
 ## Profilés courants
 

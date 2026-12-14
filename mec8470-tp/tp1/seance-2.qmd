@@ -67,9 +67,9 @@ Partez de votre fichier de l'exercice A (configuration initiale).
 
 ## Données de référence
 
-Valeurs de votre équipe :
+Valeurs du design étudié :
 
-{{< include _ref-equipe.qmd >}}
+{{< include _ref-donnees.qmd >}}
 
 {{< include _ref-maillage.qmd >}}
 
@@ -85,7 +85,7 @@ Repartez de la configuration initiale et apportez les modifications suivantes :
 
 1. Créez un nœud (ID : 60) à mi-distance entre les nœuds 13 et 21.
 2. Remplacez l'élément 15 par deux éléments de poutre : de 13 à 60 (ID : 70) et de 60 à 21 (ID : 71).
-3. Créez une propriété de section (ID : 20) pour les poutres HSS de votre équipe.
+3. Créez une propriété de section (ID : 20) pour les poutres HSS 76 × 51 × 8,0.
 4. Créez 4 éléments pour modéliser les poutres HSS :
    a. entre les nœuds 60 et 20 : un élément au-dessus (ID : 80) et un élément au-dessous (ID : 81) ;
    b. entre les nœuds 60 et 12 : un élément au-dessus (ID : 82) et un élément au-dessous (ID : 83).
