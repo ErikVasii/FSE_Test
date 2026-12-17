@@ -1,28 +1,44 @@
 name: Publication du site
 
+# Le site publié est celui des énoncés déjà générés dans le dépôt FSE_Test2.
 on:
   push:
     branches: main
-  workflow_dispatch:        # bouton « Run workflow » dans l'onglet Actions
+  workflow_dispatch:        # bouton « Run workflow » (onglet Actions) : reprend les changements de FSE_Test2
 
 permissions:
   contents: write
+
+concurrency:
+  group: publication
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: quarto-dev/quarto-actions/setup@v2
+      - uses: actions/checkout@v4
         with:
-          tinytex: true        # nécessaire pour les versions PDF
-      - uses: actions/setup-python@v5
+          repository: ErikVasii/FSE_Test2
+          path: FSE_Test2
+      - uses: actions/checkout@v4
         with:
-          python-version: "3.12"
-      - run: pip install -r mec8470-tp/requirements.txt
-      - uses: quarto-dev/quarto-actions/publish@v2
-        with:
-          target: gh-pages
-          path: mec8470-tp     # le site est dans ce dossier
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ref: gh-pages
+          path: gh-pages
+      - name: Assembler le site
+        run: |
+          find gh-pages -mindepth 1 -maxdepth 1 ! -name .git -exec rm -r {} +
+          site/assembler.sh FSE_Test2 gh-pages
+      - name: Publier si le site a changé
+        run: |
+          version=$(git -C FSE_Test2 rev-parse --short HEAD)
+          cd gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Aucun changement."
+          else
+            git commit -m "Site : FSE_Test2 $version"
+            git push
+          fi
