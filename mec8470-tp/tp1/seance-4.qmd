@@ -61,7 +61,7 @@ figure_zone_plaques()
 ## Notions à revoir
 
 - Le comportement de membrane et de flexion d'une plaque.
-- Les panneaux de cisaillement et leurs facteurs d'efficacité.
+- Les panneaux de cisaillement.
 - Les éléments rigides : nœud maître et nœuds esclaves.
 
 ## Fichiers
@@ -107,7 +107,7 @@ Les nœuds existants ont $T_x$ et $T_y$ bloqués en permanence. Les plaques trav
 
 | Exercice | Élément | Propriété | Comportement |
 |---|---|---|---|
-| H | `CSHEAR` | `PSHEAR`, facteurs d'efficacité $F_1 = F_2 = 1$ | Panneau de cisaillement |
+| H | `CSHEAR` | `PSHEAR` | Cisaillement dans le plan seulement |
 | I | `CQUAD4` | `PSHELL` sans `MID2` | Membrane seule |
 | J | `CQUAD4` | `PSHELL` avec `MID2` | Membrane et flexion |
 
@@ -115,7 +115,13 @@ Les nœuds existants ont $T_x$ et $T_y$ bloqués en permanence. Les plaques trav
 
 ### Exercice H : CSHEAR
 
-Le panneau de cisaillement ne reprend que du cisaillement dans son plan. Les facteurs d'efficacité $F_1$ et $F_2$ lui donnent aussi une rigidité en extension le long de ses bords ; prenez $F_1 = F_2 = 1$.
+Le panneau de cisaillement ne reprend que du cisaillement dans son plan : il n'a aucune rigidité en extension ni en flexion.
+
+::: {.callout-note}
+## Deux limites de MYSTRAN pour CSHEAR
+- **Facteurs d'efficacité** : dans Nastran, les champs `F1` et `F2` de `PSHEAR` ajoutent une rigidité en extension le long des bords du panneau. MYSTRAN les lit, mais ne les utilise pas. Laissez-les vides.
+- **Masse** : MYSTRAN ne compte pas la masse des éléments `CSHEAR`. Le poids des plaques manque donc dans l'exercice H, contrairement aux exercices I et J.
+:::
 
 ```{python}
 #| output: asis
@@ -218,7 +224,7 @@ Pour y remédier, on peut utiliser des `MPC`. Par exemple, imposez que $T_z$ de 
 - **Valeurs imposées sans effet** : imposez une valeur quelconque, non nulle, à un degré de liberté que vous jugez inutilisé (carte `SPC` avec une valeur). Les déplacements des autres nœuds et les efforts ne doivent pas changer. Si les résultats changent, ce degré de liberté était utilisé.
 - **Messages du logiciel** : lisez les messages du `.F06` et du `.ERR`. Aucun degré de liberté ne doit être signalé sans rigidité.
 - **Comparaison des renforcements** : comparez la flèche au nœud 27 des exercices H, I et J à celles des exercices A, E et F. L'exercice F est une référence : il rigidifie la zone en torsion seulement, alors que les plaques la rigidifient aussi en flexion.
-- **Comparaison des éléments** : les exercices I et J doivent donner des résultats proches.
+- **Comparaison des éléments** : les exercices I et J doivent donner des résultats proches. L'exercice H doit donner une flèche un peu plus grande, car ses plaques n'ont pas de rigidité en extension.
 
 # Préparer l'oral
 
@@ -227,7 +233,7 @@ Pour y remédier, on peut utiliser des `MPC`. Par exemple, imposez que $T_z$ de 
 - vos choix de degrés de liberté bloqués, exercice par exercice ;
 - le rôle des nœuds maîtres et esclaves des liens rigides ;
 - la différence entre le comportement de membrane et celui de flexion d'une plaque ;
-- les panneaux de cisaillement et leurs facteurs d'efficacité ;
+- ce qu'un panneau de cisaillement reprend, et ce qu'il ne reprend pas, par rapport à une membrane ;
 - la comparaison des solutions de renforcement : rigidité obtenue, contraintes, masse ajoutée ;
 - votre analyse de convergence : ce que l'agent a fait, et comment vous l'avez vérifié.
 
