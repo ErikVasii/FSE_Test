@@ -244,19 +244,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tp1/seance-2.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Séance 2 : exercices E et F</span></a>
+ <span class="menu-text">Séance 2 : contraintes, exercices E et F</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tp1/seance-3.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Séance 3 : exercice G et contraintes</span></a>
+ <span class="menu-text">Séance 3 : exercice G</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tp1/seance-4.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Séance 4 : exercices H à J</span></a>
+ <span class="menu-text">Séance 4 : exercices H à J, convergence</span></a>
   </div>
 </li>
       </ul>
@@ -320,7 +320,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Date de publication</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">2026/12/15</p>
+      <p class="date">2026/12/17</p>
     </div>
   </div>
   
@@ -345,7 +345,7 @@ window.Quarto = {
 <ul>
 <li><strong>Durée</strong> : 4 séances</li>
 <li><strong>Travail</strong> : en équipe</li>
-<li><strong>Logiciel</strong> : MYSTRAN (fichier d’instructions écrit à la main)</li>
+<li><strong>Logiciel</strong> : MYSTRAN (fichier d’instructions écrit à la main) ; un agent IA à la fin de la séance 4</li>
 <li><strong>Évaluation</strong> : oraux</li>
 </ul>
 </div>
@@ -360,7 +360,8 @@ window.Quarto = {
 <li>relâcher des degrés de liberté ;</li>
 <li>écrire des relations entre degrés de liberté (<em>Multi Point Constraints</em>, MPC) ;</li>
 <li>exploiter un plan de symétrie et combiner des cas de chargement ;</li>
-<li>post-traiter les contraintes dans des éléments de poutre.</li>
+<li>post-traiter les contraintes dans des éléments de poutre ;</li>
+<li>mener une analyse de convergence et vérifier le travail d’un agent IA.</li>
 </ul>
 </section>
 <section id="mise-en-situation" class="level1" data-number="2">
@@ -541,7 +542,7 @@ Figure&nbsp;5: Charges dues aux dalles de béton (kN) et poutres remplies de bé
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Pour chaque exercice, conservez le fichier d’instructions et les fichiers de résultats. Vous en aurez besoin aux séances suivantes, en particulier pour le calcul des contraintes, et ils servent de support à l’oral.</p>
+<p>Pour chaque exercice, conservez le fichier d’instructions et les fichiers de résultats. Vous en aurez besoin aux séances suivantes, en particulier à la séance 2 pour les contraintes des exercices A à D, et ils servent de support à l’oral.</p>
 </div>
 </div>
 </section>
@@ -556,35 +557,52 @@ Figure&nbsp;5: Charges dues aux dalles de béton (kN) et poutres remplies de bé
 </section>
 <section id="démarche" class="level1" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> Démarche</h1>
-<p>Le TP se déroule sur 4 séances. Chaque séance a sa page :</p>
+<p>Le TP se déroule sur 4 séances. Chaque séance répond à une question et a sa page. À partir de la séance 2, les contraintes d’un exercice se calculent dans la même séance que son modèle.</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 25%">
+<col style="width: 12%">
+<col style="width: 14%">
+<col style="width: 36%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Séance</th>
+<th>Question</th>
 <th>Exercices</th>
+<th>Contraintes</th>
 <th>Notions</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><a href="../tp1/seance-1.html">Séance 1</a></td>
+<td>Où la structure est-elle faible ?</td>
 <td>A à D</td>
-<td>Fichier de départ, cartes <code>PBAR</code> et <code>CBAR</code>, relâchement de degrés de liberté</td>
+<td>–</td>
+<td>Cartes <code>PBAR</code> et <code>CBAR</code>, relâchement de degrés de liberté</td>
 </tr>
 <tr class="even">
 <td><a href="../tp1/seance-2.html">Séance 2</a></td>
+<td>Tient-elle, et que gagne-t-on à la renforcer ?</td>
 <td>E et F</td>
-<td>Renforcement par des diagonales HSS, excentricités, flambement, relations MPC</td>
+<td>A à F</td>
+<td>Contraintes dans les poutres, diagonales HSS, excentricités, flambement, <code>MPC</code></td>
 </tr>
 <tr class="odd">
 <td><a href="../tp1/seance-3.html">Séance 3</a></td>
+<td>Et si le chargement est asymétrique ?</td>
 <td>G</td>
-<td>Symétrie et antisymétrie, combinaison de cas de chargement, calcul des contraintes</td>
+<td>G</td>
+<td>Symétrie et antisymétrie, combinaison de cas de chargement</td>
 </tr>
 <tr class="even">
 <td><a href="../tp1/seance-4.html">Séance 4</a></td>
+<td>Plaques ou diagonales ?</td>
 <td>H à J</td>
-<td>Renforcement par des plaques, éléments rigides <code>RBE2</code>, éléments <code>CSHEAR</code> et <code>CQUAD4</code></td>
+<td>H à J</td>
+<td><code>RBE2</code>, <code>CSHEAR</code>, <code>CQUAD4</code>, singularités, convergence avec un agent IA</td>
 </tr>
 </tbody>
 </table>

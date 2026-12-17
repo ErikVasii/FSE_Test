@@ -244,19 +244,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tp1/seance-2.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Séance 2 : exercices E et F</span></a>
+ <span class="menu-text">Séance 2 : contraintes, exercices E et F</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tp1/seance-3.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Séance 3 : exercice G et contraintes</span></a>
+ <span class="menu-text">Séance 3 : exercice G</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tp1/seance-4.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Séance 4 : exercices H à J</span></a>
+ <span class="menu-text">Séance 4 : exercices H à J, convergence</span></a>
   </div>
 </li>
       </ul>
@@ -315,7 +315,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Date de publication</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">2026/12/15</p>
+      <p class="date">2026/12/17</p>
     </div>
   </div>
   
@@ -354,13 +354,14 @@ window.Quarto = {
 <li>renseigner une carte <code>PBAR</code> à partir des propriétés d’une section composée ;</li>
 <li>orienter un élément <code>CBAR</code> et retrouver son repère local ;</li>
 <li>relâcher des degrés de liberté à l’extrémité d’une poutre (champs <code>PA</code> et <code>PB</code>) ;</li>
-<li>lire les déplacements, les efforts et les contraintes dans le <code>.F06</code>.</li>
+<li>lire les déplacements et les efforts dans le <code>.F06</code>.</li>
 </ul>
 </section>
 <section id="mise-en-situation" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Mise en situation</h1>
 <p>On étudie le bouclier anti-radiation présenté dans la <a href="../tp1/index.html">page du TP1</a> : géométrie, sections, conditions aux limites et chargement. Cette séance commence par le modèle du design étudié (exercice A), appelé ensuite « configuration initiale ».</p>
 <p>On étudie ensuite trois défaillances de la jonction entre les poutres 15 et 2, au nœud 13 (exercices B à D). Ces situations pourraient survenir si les deux poutres étaient boulonnées et que le joint perdait de son efficacité (<a href="#fig-joint" class="quarto-xref">Figure&nbsp;1</a>). Ce sont parmi les pires scénarios : cette zone est la plus sollicitée de la structure, à la fois en flexion et en torsion.</p>
+<p>La question de la séance : <strong>où la structure est-elle faible ?</strong> On y répond avec la flèche au nœud 27. Les contraintes seront calculées à la <a href="../tp1/seance-2.html">séance 2</a>, une fois la théorie vue en cours.</p>
 <div id="fig-joint" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-joint-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -430,7 +431,7 @@ Figure&nbsp;1: Joint boulonné défaillant entre les poutres 2 et 15 : la poutre
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="ea5bfa27" class="cell" data-execution_count="2">
+<div id="8f8c71c8" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -454,7 +455,7 @@ Figure&nbsp;1: Joint boulonné défaillant entre les poutres 2 et 15 : la poutre
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <p><code>SOL 101</code> demande une analyse statique linéaire. <code>ID</code> et <code>TIME</code> sont des cartes héritées de Nastran ; elles n’ont pas d’effet ici.</p>
-<div id="95c385f7" class="cell" data-execution_count="3">
+<div id="d554aafb" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -507,7 +508,7 @@ Figure&nbsp;1: Joint boulonné défaillant entre les poutres 2 et 15 : la poutre
 </tr>
 </tbody>
 </table>
-<div id="ffc01a8b" class="cell" data-execution_count="4">
+<div id="92627fd7" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -519,7 +520,7 @@ Figure&nbsp;1: Joint boulonné défaillant entre les poutres 2 et 15 : la poutre
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <p>Les 20 nœuds du maillage imposé. Le champ <code>PS = 126</code> bloque <span class="math inline">\(T_x\)</span>, <span class="math inline">\(T_y\)</span> et <span class="math inline">\(R_z\)</span> à tous les nœuds : la structure ne travaille qu’en flexion hors plan et en torsion.</p>
-<div id="b96ce963" class="cell" data-execution_count="5">
+<div id="2b7c45a7" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -584,7 +585,7 @@ Figure&nbsp;1: Joint boulonné défaillant entre les poutres 2 et 15 : la poutre
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
 <p>Une seule carte <code>MAT1</code>, sur deux lignes. Notez l’écriture abrégée des puissances de 10 : <code>200.0+3</code> signifie <span class="math inline">\(200{,}0 \times 10^3\)</span> et <code>7.85-9</code> signifie <span class="math inline">\(7{,}85 \times 10^{-9}\)</span>.</p>
-<div id="61c5cfc9" class="cell" data-execution_count="7">
+<div id="d6714ab2" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -662,7 +663,7 @@ Figure&nbsp;1: Joint boulonné défaillant entre les poutres 2 et 15 : la poutre
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
 <p>Six cartes <code>PBAR</code>, une par type de section (voir les couleurs du croquis). Chaque carte s’étend sur trois lignes : propriétés, points de calcul des contraintes, facteur de cisaillement. Le champ <code>I2</code> est laissé vide : avec <span class="math inline">\(R_z\)</span> bloqué, la flexion dans le plan 2 n’intervient pas.</p>
-<div id="767350dc" class="cell" data-execution_count="9">
+<div id="a95ef1ce" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -755,7 +756,7 @@ Figure&nbsp;1: Joint boulonné défaillant entre les poutres 2 et 15 : la poutre
 </div>
 <div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
 <p>Une carte <code>CBAR</code> par élément. Les trois derniers champs forment le vecteur d’orientation <span class="math inline">\(\vec{v} = (0, 0, 1)\)</span> : la verticale globale. Il fixe le plan de flexion 1 de chaque poutre (voir l’étape 4).</p>
-<div id="1a1389ce" class="cell" data-execution_count="11">
+<div id="a5fd9361" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -843,7 +844,7 @@ Figure&nbsp;1: Joint boulonné défaillant entre les poutres 2 et 15 : la poutre
 <li><code>SID = 203</code> : la gravité (<code>GRAV</code>), appliquée à la masse des poutres et au béton (<code>NSM</code>) ;</li>
 <li><code>LOAD, 200, …</code> : l’ensemble 200 active les trois à la fois. C’est lui qu’appelle <code>LOAD = 200</code>.</li>
 </ul>
-<div id="938bd839" class="cell" data-execution_count="13">
+<div id="283fe6ee" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -1035,7 +1036,7 @@ Figure&nbsp;1: Joint boulonné défaillant entre les poutres 2 et 15 : la poutre
 </div>
 <div id="tabset-1-8" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-8-tab">
 <p><code>SPC1, 100, 156, …</code> impose la symétrie aux nœuds 27, 33 et 43 ; <code>SPC1, 100, 3, …</code> bloque la translation verticale des appuis 11 et 14. <code>PARAM, AUTOSPC, YES</code> demande au logiciel de bloquer automatiquement les degrés de liberté sans rigidité.</p>
-<div id="fc403b0a" class="cell" data-execution_count="15">
+<div id="720bae18" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -1195,6 +1196,19 @@ K_y = \frac{A_\text{âme}}{A_\text{totale}} = \frac{2\,d\,w}{2\,\big[d\,w + 2\,(
 <p>Exécutez ensuite le calcul :</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mystran</span> TP1_A.dat</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Ce modèle est la <strong>configuration initiale</strong> : tous les exercices suivants repartent de lui.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Gardez vos propriétés de section
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Notez <span class="math inline">\(A\)</span>, <span class="math inline">\(I_z\)</span>, <span class="math inline">\(J\)</span> et l’aire <span class="math inline">\(A_m = (d - t)(2b - w)\)</span> de l’assemblage 2 MC 460, que vous venez d’utiliser pour calculer <span class="math inline">\(J\)</span>. Vous les réutiliserez à la séance 2 pour calculer les contraintes.</p>
+</div>
+</div>
 </section>
 <section id="étape-3-lire-les-résultats" class="level2" data-number="4.3">
 <h2 data-number="4.3" class="anchored" data-anchor-id="étape-3-lire-les-résultats"><span class="header-section-number">4.3</span> Étape 3 – Lire les résultats</h2>
@@ -1236,30 +1250,6 @@ K_y = \frac{A_\text{âme}}{A_\text{totale}} = \frac{2\,d\,w}{2\,\big[d\,w + 2\,(
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>       22 -8.006969E+07  7.142000E+06 -6.880606E+04 -4.024335E+07</span>
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>       23  4.024335E+07  1.131812E+08 -6.331407E+04  7.142000E+06</span>
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>      ⋯</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Contraintes dans les poutres.</strong> Contraintes normales aux points <code>C</code> (<code>SA1</code>, <code>SB1</code>) et <code>D</code> (<code>SA2</code>, <code>SB2</code>) définis dans la carte <code>PBAR</code>, aux extrémités A et B.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>           E L E M E N T   S T R E S S E S   ( B A R )</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  Element           SA1           SA2        SA-Max        SA-Min</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>       ID           SB1           SB2        SB-Max        SB-Min</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        1 -2.747802E-14  2.747802E-14  2.747802E-14 -2.747802E-14</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>          -8.293164E+00  8.293164E+00  8.293164E+00 -8.293164E+00</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        2 -8.415641E+00  8.415641E+00  8.415641E+00 -8.415641E+00</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>          -3.523148E+01  3.523148E+01  3.523148E+01 -3.523148E+01</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>        3 -6.705284E+01  6.705284E+01  6.705284E+01 -6.705284E+01</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>          -2.747802E-14  2.747802E-14  2.747802E-14 -2.747802E-14</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>      ⋯</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Noms des tableaux : MYSTRAN et Nastran
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>L’aide au calcul et le chiffrier des contraintes utilisent les noms de Nastran. Les correspondances sont les suivantes : <code>FORCES IN BAR ELEMENTS</code> correspond à <code>ELEMENT ENGINEERING FORCES … BAR</code>, <code>STRESSES IN BAR ELEMENTS</code> à <code>ELEMENT STRESSES … BAR</code>, et <code>LOAD VECTOR</code> à <code>APPLIED FORCES</code>. L’ordre des colonnes est le même.</p>
-</div>
-</div>
 </section>
 <section id="étape-4-exercices-b-à-d-structure-défaillante" class="level2" data-number="4.4">
 <h2 data-number="4.4" class="anchored" data-anchor-id="étape-4-exercices-b-à-d-structure-défaillante"><span class="header-section-number">4.4</span> Étape 4 – Exercices B à D : structure défaillante</h2>
@@ -1284,7 +1274,7 @@ K_y = \frac{A_\text{âme}}{A_\text{totale}} = \frac{2\,d\,w}{2\,\big[d\,w + 2\,(
 <li><span class="math inline">\(\bar{z} = \bar{x} \times \bar{y}\)</span> complète le repère direct.</li>
 </ul>
 <p>Les composantes locales sont numérotées <span class="math inline">\(1 = T_{\bar{x}}\)</span>, <span class="math inline">\(2 = T_{\bar{y}}\)</span>, <span class="math inline">\(3 = T_{\bar{z}}\)</span>, <span class="math inline">\(4 = R_{\bar{x}}\)</span>, <span class="math inline">\(5 = R_{\bar{y}}\)</span>, <span class="math inline">\(6 = R_{\bar{z}}\)</span>.</p>
-<div id="cell-fig-repere" class="cell" data-execution_count="20">
+<div id="cell-fig-repere" class="cell" data-execution_count="19">
 <div class="cell-output cell-output-display">
 <div id="fig-repere" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1305,8 +1295,8 @@ Figure&nbsp;2: Repère local de l’élément 2 (de 12 vers 13, <span class="mat
 <li><strong>Exercice D</strong> : la jonction ne transmet plus ni flexion ni torsion. Permettez à la membrure 15 de tourner librement autour des axes <span class="math inline">\(x\)</span> et <span class="math inline">\(y\)</span> globaux au nœud 13.</li>
 </ul>
 <p>Les champs <code>PA</code> et <code>PB</code> sont sur la seconde ligne de la carte <code>CBAR</code> :</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>CBAR, EID, PID, GA, GB, X1, X2, X3,</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    , PA, PB,</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>CBAR, EID, PID, GA, GB, X1, X2, X3,</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    , PA, PB,</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Pour ceux qui sont en avance</strong> : commencez l’exercice E (<a href="../tp1/seance-2.html">séance 2</a>).</p>
 </section>
 </section>
@@ -1315,7 +1305,7 @@ Figure&nbsp;2: Repère local de l’élément 2 (de 12 vers 13, <span class="mat
 <ul>
 <li><strong>Équilibre</strong> : la somme des réactions <code>T3</code> aux nœuds 11 et 14 doit égaler la somme des charges verticales du tableau <code>APPLIED FORCES</code>.</li>
 <li><strong>Relâchement effectif</strong> : dans le tableau des efforts, l’effort qui correspond au degré de liberté relâché doit être nul (à l’arrondi près) à l’extrémité concernée de l’élément 15. Si ce n’est pas le cas, le relâchement est mal orienté.</li>
-<li><strong>Hiérarchie</strong> : les flèches des exercices B, C et D doivent être plus grandes que celle de l’exercice A. Comparez-les entre elles.</li>
+<li><strong>Hiérarchie</strong> : avant de lancer les calculs, prédisez l’ordre des flèches des exercices A, B, C et D. Celles de B, C et D doivent être plus grandes que celle de A. Comparez ensuite avec vos résultats.</li>
 <li><strong>Modifications de l’exercice A</strong> : vérifiez dans l’écho du fichier, au début du <code>.F06</code>, que les coordonnées des nœuds 14 et 22 à 27 correspondent à <span class="math inline">\(L_1\)</span> et <span class="math inline">\(L_2\)</span>.</li>
 </ul>
 </section>
@@ -1820,8 +1810,8 @@ Figure&nbsp;2: Repère local de l’élément 2 (de 12 vers 13, <span class="mat
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../tp1/seance-2.html" class="pagination-link" aria-label="Séance 2 : exercices E et F">
-        <span class="nav-page-text">Séance 2 : exercices E et F</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../tp1/seance-2.html" class="pagination-link" aria-label="Séance 2 : contraintes, exercices E et F">
+        <span class="nav-page-text">Séance 2 : contraintes, exercices E et F</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
