@@ -25,7 +25,7 @@ from _tp1 import *
 ## En bref
 - **Durée** : 4 séances
 - **Travail** : en équipe
-- **Logiciel** : MYSTRAN (fichier d'instructions écrit à la main)
+- **Logiciel** : MYSTRAN (fichier d'instructions écrit à la main) ; Gmsh et un agent IA à la fin de la séance 4
 - **Évaluation** : oraux
 :::
 
@@ -39,7 +39,8 @@ from _tp1 import *
 - relâcher des degrés de liberté ;
 - écrire des relations entre degrés de liberté (*Multi Point Constraints*, MPC) ;
 - exploiter un plan de symétrie et combiner des cas de chargement ;
-- post-traiter les contraintes dans des éléments de poutre.
+- post-traiter les contraintes dans des éléments de poutre ;
+- mener une analyse de convergence et vérifier le travail d'un agent IA.
 
 # Mise en situation
 
@@ -120,7 +121,7 @@ C'est le fichier d'instructions du **design original**. Vous le modifierez à l'
 
 ::: {.callout-warning}
 ## Conservez tous vos fichiers
-Pour chaque exercice, conservez le fichier d'instructions et les fichiers de résultats. Vous en aurez besoin aux séances suivantes, en particulier pour le calcul des contraintes, et ils servent de support à l'oral.
+Pour chaque exercice, conservez le fichier d'instructions et les fichiers de résultats. Vous en aurez besoin aux séances suivantes, en particulier à la séance 2 pour les contraintes des exercices A à D, et ils servent de support à l'oral.
 :::
 
 ## Notions à revoir
@@ -131,14 +132,16 @@ Pour chaque exercice, conservez le fichier d'instructions et les fichiers de ré
 
 # Démarche
 
-Le TP se déroule sur 4 séances. Chaque séance a sa page :
+Le TP se déroule sur 4 séances. Chaque séance répond à une question et a sa page. À partir de la séance 2, les contraintes d'un exercice se calculent dans la même séance que son modèle.
 
-| Séance | Exercices | Notions |
-|--------|-----------|---------|
-| [Séance 1](seance-1.qmd) | A à D | Fichier de départ, cartes `PBAR` et `CBAR`, relâchement de degrés de liberté |
-| [Séance 2](seance-2.qmd) | E et F | Renforcement par des diagonales HSS, excentricités, flambement, relations MPC |
-| [Séance 3](seance-3.qmd) | G | Symétrie et antisymétrie, combinaison de cas de chargement, calcul des contraintes |
-| [Séance 4](seance-4.qmd) | H à J | Renforcement par des plaques, éléments rigides `RBE2`, éléments `CSHEAR` et `CQUAD4` |
+| Séance | Question | Exercices | Contraintes | Notions |
+|--------|----------|-----------|-------------|---------|
+| [Séance 1](seance-1.qmd) | Où la structure est-elle faible ? | A à D | – | Cartes `PBAR` et `CBAR`, relâchement de degrés de liberté |
+| [Séance 2](seance-2.qmd) | Tient-elle, et que gagne-t-on à la renforcer ? | E et F | A à F | Contraintes dans les poutres, diagonales HSS, excentricités, flambement, `MPC` |
+| [Séance 3](seance-3.qmd) | Et si le chargement est asymétrique ? | G | G | Symétrie et antisymétrie, combinaison de cas de chargement |
+| [Séance 4](seance-4.qmd) | Plaques ou diagonales ? | H à J | H à J | `RBE2`, `CSHEAR`, `CQUAD4`, singularités, convergence avec Gmsh et un agent IA |
+
+: {tbl-colwidths="[13,25,12,14,36]"}
 
 # Vérifier vos résultats
 

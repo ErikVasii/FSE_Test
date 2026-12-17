@@ -38,13 +38,15 @@ from _tp1 import *
 - renseigner une carte `PBAR` à partir des propriétés d'une section composée ;
 - orienter un élément `CBAR` et retrouver son repère local ;
 - relâcher des degrés de liberté à l'extrémité d'une poutre (champs `PA` et `PB`) ;
-- lire les déplacements, les efforts et les contraintes dans le `.F06`.
+- lire les déplacements et les efforts dans le `.F06`.
 
 # Mise en situation
 
 On étudie le bouclier anti-radiation présenté dans la [page du TP1](index.qmd) : géométrie, sections, conditions aux limites et chargement. Cette séance commence par le modèle du design étudié (exercice A), appelé ensuite « configuration initiale ».
 
 On étudie ensuite trois défaillances de la jonction entre les poutres 15 et 2, au nœud 13 (exercices B à D). Ces situations pourraient survenir si les deux poutres étaient boulonnées et que le joint perdait de son efficacité (@fig-joint). Ce sont parmi les pires scénarios : cette zone est la plus sollicitée de la structure, à la fois en flexion et en torsion.
+
+La question de la séance : **où la structure est-elle faible ?** On y répond avec la flèche au nœud 27. Les contraintes seront calculées à la [séance 2](seance-2.qmd), une fois la théorie vue en cours.
 
 ![Joint boulonné défaillant entre les poutres 2 et 15 : la poutre 15 peut tourner librement autour de l'axe $y$ global.](figures/joint_defaillant.png){#fig-joint width=75%}
 
@@ -213,6 +215,11 @@ mystran TP1_A.dat
 
 Ce modèle est la **configuration initiale** : tous les exercices suivants repartent de lui.
 
+::: {.callout-important}
+## Gardez vos propriétés de section
+Notez $A$, $I_z$, $J$ et l'aire $A_m = (d - t)(2b - w)$ de l'assemblage 2 MC 460, que vous venez d'utiliser pour calculer $J$. Vous les réutiliserez à la séance 2 pour calculer les contraintes.
+:::
+
 ## Étape 3 – Lire les résultats
 
 Les extraits ci-dessous proviennent d'une exécution de MYSTRAN sur le fichier de départ, c'est-à-dire le **design original**. Vos valeurs seront différentes, mais les tableaux auront la même forme. Pour la lisibilité, les colonnes toujours nulles dans ce modèle ont été retirées des extraits.
@@ -230,18 +237,6 @@ bloc(extrait_deplacements(20))
 #| output: asis
 bloc(extrait_efforts_barres(8))
 ```
-
-**Contraintes dans les poutres.** Contraintes normales aux points `C` (`SA1`, `SB1`) et `D` (`SA2`, `SB2`) définis dans la carte `PBAR`, aux extrémités A et B.
-
-```{python}
-#| output: asis
-bloc(extrait_contraintes_barres(3))
-```
-
-::: {.callout-note}
-## Noms des tableaux : MYSTRAN et Nastran
-L'aide au calcul et le chiffrier des contraintes utilisent les noms de Nastran. Les correspondances sont les suivantes : `FORCES IN BAR ELEMENTS` correspond à `ELEMENT ENGINEERING FORCES … BAR`, `STRESSES IN BAR ELEMENTS` à `ELEMENT STRESSES … BAR`, et `LOAD VECTOR` à `APPLIED FORCES`. L'ordre des colonnes est le même.
-:::
 
 ## Étape 4 – Exercices B à D : structure défaillante
 
@@ -285,7 +280,7 @@ CBAR, EID, PID, GA, GB, X1, X2, X3,
 
 - **Équilibre** : la somme des réactions `T3` aux nœuds 11 et 14 doit égaler la somme des charges verticales du tableau `APPLIED FORCES`.
 - **Relâchement effectif** : dans le tableau des efforts, l'effort qui correspond au degré de liberté relâché doit être nul (à l'arrondi près) à l'extrémité concernée de l'élément 15. Si ce n'est pas le cas, le relâchement est mal orienté.
-- **Hiérarchie** : les flèches des exercices B, C et D doivent être plus grandes que celle de l'exercice A. Comparez-les entre elles.
+- **Hiérarchie** : avant de lancer les calculs, prédisez l'ordre des flèches des exercices A, B, C et D. Celles de B, C et D doivent être plus grandes que celle de A. Comparez ensuite avec vos résultats.
 - **Modifications de l'exercice A** : vérifiez dans l'écho du fichier, au début du `.F06`, que les coordonnées des nœuds 14 et 22 à 27 correspondent à $L_1$ et $L_2$.
 
 # Préparer l'oral

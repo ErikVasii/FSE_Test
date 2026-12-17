@@ -95,8 +95,8 @@ Les informations utilisées à plusieurs endroits sont écrites **une seule fois
 | `tp1/_ref-donnees.qmd` | Données du design étudié (E, L1, L2, MC 460, HSS), communes à tous | TP1 : présentation, séances 1 et 2 |
 | `tp1/_ref-maillage.qmd` | Maillage numéroté (repliable) | TP1 : séances 1 à 4 |
 | `tp1/_ref-cl-chargement.qmd` | Conditions aux limites et chargement (repliable) | TP1 : séance 3 |
-| `tp1/_profils-mc.qmd`, `_profils-i.qmd`, `_profils-hss.qmd` | Tableaux de profilés | TP1 : annexes, séances 1, 2 et 3 |
-| `tp1/_formules-bogie.qmd`, `_formules-2mc.qmd`, `_formules-hss.qmd` | Formules de propriétés de section | TP1 : annexes, séances 1, 2 et 3 |
+| `tp1/_profils-mc.qmd`, `_profils-i.qmd`, `_profils-hss.qmd` | Tableaux de profilés | TP1 : annexes, séances 1 et 2 |
+| `tp1/_formules-bogie.qmd`, `_formules-2mc.qmd`, `_formules-hss.qmd` | Formules de propriétés de section | TP1 : annexes, séances 1 et 2 |
 
 > [!WARNING]
 > Après une modification d'un fichier partagé (`_*.qmd`, `_outils.py`, `_tp1.py`, ), supprimez le dossier `_freeze/` du TP concerné avant `quarto render`. Le cache ne détecte que les changements dans la page elle-même, pas dans les fichiers qu'elle insère.
