@@ -120,19 +120,6 @@ où $t$ est l'épaisseur à l'endroit où l'on évalue la contrainte.
 
 **Effort tranchant**, dans la semelle ($\tau_{xz}$) et dans l'âme ($\tau_{xy}$) : $\tau = \dfrac{V\,Q}{I_z\,t}$, avec $Q$ le premier moment de section et $t$ l'épaisseur totale coupée.
 
-Les valeurs de $Q$ et de $t$ sont fournies :
-
-| Section | $Q_\text{semelle}$ (mm³) | $t_\text{semelle}$ (mm) | $Q_\text{âme}$ (mm³) | $t_\text{âme}$ (mm) |
-|---|---|---|---|---|
-| Bogie | 1 085 280 | 38,0 | 2 640 261 | 35,6 |
-| 2 MC 460 × 77,2 | 622 798 | 31,8 | 1 416 424 | 30,4 |
-| W 460 × 128 | 591 472 | 19,6 | 1 515 529 | 12,2 |
-| S 460 × 81 | 271 250 | 17,6 | 847 942 | 11,7 |
-| HSS 76 × 51 × 8,0 (76 mm selon $y$) | 9 495 | 15,9 | 20 974 | 15,9 |
-
-::: {.callout-note collapse="true"}
-## D'où viennent ces valeurs (cliquer pour afficher)
-
 | Section | $Q_\text{semelle}$ | $t_\text{semelle}$ | $Q_\text{âme}$ | $t_\text{âme}$ |
 |---|---|---|---|---|
 | Bogie | $b_1 t_1 \dfrac{d + t_1}{2}$ | $2 t_1$ | $b_1 t_1 \dfrac{d + t_1}{2} + 2 b_2 t_2 \dfrac{d - t_2}{2} + w\left(\dfrac{d}{2} - t_2\right)^2$ | $2 w$ |
@@ -142,8 +129,6 @@ Les valeurs de $Q$ et de $t$ sont fournies :
 : {tbl-colwidths="[16,22,10,42,10]"}
 
 Pour le bogie, $b_1 \times t_1$ est la plaque de recouvrement ($240 \times 19$ mm), $b_2$ et $t_2$ la semelle du MC 460 × 86. Pour le HSS, $b$ est la demi-largeur du tube.
-
-:::
 
 ::: {.callout-note collapse="true"}
 ## Dimensions des sections (cliquer pour afficher)
@@ -172,7 +157,7 @@ La poutre 51 (PBAR 15) est une « demi-poutre » de calcul : ses propriétés va
 ### La procédure
 
 1. **À la main, une seule fois.** Pour l'exercice A, calculez la contrainte de Tresca à l'extrémité de la poutre 15 située au nœud 21, dans la semelle et dans l'âme.
-2. **Avec le chiffrier.** Collez-y le tableau des efforts dans les poutres de l'exercice A et complétez les propriétés de section : les cellules jaunes sont à remplir. Celles du 2 MC 460 ($A$, $I_z$, $J$, $A_m$) sont déjà calculées depuis la séance 1. Le chiffrier doit redonner votre calcul à la main.
+2. **Avec le chiffrier.** Collez-y le tableau des efforts dans les poutres de l'exercice A et complétez les propriétés des autres sections : les cellules jaunes sont à remplir. Celles de la poutre 1 (bogie) sont données en exemple : retrouvez-les d'abord pour vérifier votre méthode. Calculez $Q$ et les épaisseurs avec les formules ci-dessus. Pour le 2 MC 460, $A$, $I_z$, $J$ et $A_m$ sont déjà calculés depuis la séance 1. Pour les autres sections, $A$, $I_z$ et $J$ sont dans les cartes `PBAR` du fichier. Le chiffrier doit redonner votre calcul à la main.
 3. **Pour l'exercice D**, qui cumule les deux défaillances, remplacez seulement les efforts. Les exercices B et C sont facultatifs.
 4. Pour chaque exercice, relevez la contrainte de Tresca maximale, la poutre et le nœud où elle est atteinte, et comparez-la à 180 MPa.
 
