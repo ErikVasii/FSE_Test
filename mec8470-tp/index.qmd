@@ -10,7 +10,7 @@ Bienvenue aux travaux pratiques de MEC8470. Ce site contient l'énoncé de chaqu
 | TP | Sujet | Notions principales | Logiciel |
 |----|-------|---------------------|----------|
 | [TP0](tp0/index.qmd) | Introduction : treillis plan | Éléments de barreau, fichier d'instructions, lecture des résultats | MYSTRAN |
-| [TP1](tp1/index.qmd) (×4) | Bouclier anti-radiation | Poutres, plaques, symétries, relaxation de ddl, équations de contrainte, combinaisons de chargements, convergence | MYSTRAN, Gmsh |
+| [TP1](tp1/index.qmd) (×4) | Bouclier anti-radiation | Poutres, plaques, symétries, relaxation de ddl, équations de contrainte, combinaisons de chargements, convergence | MYSTRAN |
 | TP2 | Système de serrage d'une presse à injection | Introduction à Simcenter 3D | Simcenter |
 | TP3 | Plate-forme d'un camion | Hypothèses de modélisation | Simcenter |
 | TP4 | Flambement localisé d'un raidisseur | Analyse de flambement | Simcenter |

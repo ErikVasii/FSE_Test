@@ -25,7 +25,7 @@ from _tp1 import *
 ## En bref
 - **Durée** : 4 séances
 - **Travail** : en équipe
-- **Logiciel** : MYSTRAN (fichier d'instructions écrit à la main) ; Gmsh et un agent IA à la fin de la séance 4
+- **Logiciel** : MYSTRAN (fichier d'instructions écrit à la main) ; un agent IA à la fin de la séance 4
 - **Évaluation** : oraux
 :::
 
@@ -139,7 +139,7 @@ Le TP se déroule sur 4 séances. Chaque séance répond à une question et a sa
 | [Séance 1](seance-1.qmd) | Où la structure est-elle faible ? | A à D | – | Cartes `PBAR` et `CBAR`, relâchement de degrés de liberté |
 | [Séance 2](seance-2.qmd) | Tient-elle, et que gagne-t-on à la renforcer ? | E et F | A à F | Contraintes dans les poutres, diagonales HSS, excentricités, flambement, `MPC` |
 | [Séance 3](seance-3.qmd) | Et si le chargement est asymétrique ? | G | G | Symétrie et antisymétrie, combinaison de cas de chargement |
-| [Séance 4](seance-4.qmd) | Plaques ou diagonales ? | H à J | H à J | `RBE2`, `CSHEAR`, `CQUAD4`, singularités, convergence avec Gmsh et un agent IA |
+| [Séance 4](seance-4.qmd) | Plaques ou diagonales ? | H à J | H à J | `RBE2`, `CSHEAR`, `CQUAD4`, singularités, convergence avec un agent IA |
 
 : {tbl-colwidths="[13,25,12,14,36]"}
 
