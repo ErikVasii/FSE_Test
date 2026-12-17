@@ -36,11 +36,11 @@ website:
           - href: tp1/seance-1.qmd
             text: "Séance 1 : exercices A à D"
           - href: tp1/seance-2.qmd
-            text: "Séance 2 : exercices E et F"
+            text: "Séance 2 : contraintes, exercices E et F"
           - href: tp1/seance-3.qmd
-            text: "Séance 3 : exercice G et contraintes"
+            text: "Séance 3 : exercice G"
           - href: tp1/seance-4.qmd
-            text: "Séance 4 : exercices H à J"
+            text: "Séance 4 : exercices H à J, convergence"
   page-footer: "MEC8470 · Éléments finis en mécanique du solide"
 
 format:

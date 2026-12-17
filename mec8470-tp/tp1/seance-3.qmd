@@ -1,5 +1,5 @@
 ---
-title: "TP1 – Séance 3 : combinaison de cas de chargement et contraintes"
+title: "TP1 – Séance 3 : combinaison de cas de chargement"
 subtitle: "MEC8470 – Éléments finis en mécanique du solide"
 lang: fr
 author: "Voir CREDITS.md"
@@ -24,7 +24,7 @@ from _tp1 import *
 ::: {.callout-note}
 ## En bref
 - **Durée** : 1 séance (séance 3 du TP1)
-- **Exercices** : G, puis calcul des contraintes
+- **Exercice** : G, flèche et contraintes
 - **Travail** : en équipe
 - **Logiciel** : MYSTRAN, et un tableur pour les contraintes
 - **Évaluation** : oral
@@ -37,8 +37,7 @@ from _tp1 import *
 - décomposer un chargement quelconque en une partie symétrique et une partie antisymétrique ;
 - imposer des conditions de symétrie et d'antisymétrie sur un plan ;
 - combiner les résultats de plusieurs cas de chargement par superposition ;
-- calculer les contraintes dans une poutre à partir des efforts du `.F06` ;
-- identifier le point le plus sollicité de la structure avec le critère de Tresca.
+- calculer les contraintes qui résultent d'une combinaison de cas de chargement.
 
 # Mise en situation
 
@@ -48,7 +47,7 @@ Ce chargement n'est plus symétrique : une moitié de la structure porte trois d
 
 ![Disposition des quatre dalles sur la structure complète. Dans l'exercice G, la dalle n° 4 est posée sur la dalle n° 2.](figures/iso_avec_dalles.png){#fig-dalles width=70%}
 
-À partir de cette séance, on étudie aussi la répartition des contraintes dans la structure. Elles ne doivent pas dépasser la contrainte en service maximale autorisée, **180 MPa**.
+La question de la séance : **la structure respecte-t-elle encore la contrainte en service maximale autorisée de 180 MPa ?**
 
 # Préparation
 
@@ -56,14 +55,13 @@ Ce chargement n'est plus symétrique : une moitié de la structure porte trois d
 
 - Le principe de superposition en élasticité linéaire.
 - Les conditions de symétrie et d'antisymétrie.
-- Les contraintes dans une poutre : flexion, torsion des sections ouvertes et fermées, effort tranchant ($\tau = VQ/(It)$), critère de Tresca.
+- Le calcul des contraintes dans les poutres ([séance 2](seance-2.qmd), étape 1).
 
 ## Fichiers
 
-Partez de votre fichier de l'exercice A (configuration initiale).
+Partez de votre fichier de l'exercice A (configuration initiale) et du chiffrier des contraintes rempli à la séance 2.
 
 [Télécharger le gabarit de case control (Nastran)](fichiers-etudiants/TP1_G_case_control_Nastran.txt){.btn .btn-outline-primary download="TP1_G_case_control_Nastran.txt"}
-[Télécharger le chiffrier de calcul des contraintes](fichiers-etudiants/MEC8470_TP1_calcul_contraintes_demo.xlsx){.btn .btn-outline-primary download="MEC8470_TP1_calcul_contraintes_demo.xlsx"}
 
 ## Données de référence
 
@@ -129,82 +127,13 @@ Nastran accepte plusieurs ensembles de conditions aux limites dans un même fich
 Le gabarit de case control téléchargeable plus haut prévoit 5 `SUBCASE` (dont la gravité) et 2 `SUBCOM` (une par moitié de structure) : il reste à remplir les `SPC`, `LOAD` et `SUBSEQ`.
 :::
 
-## Étape 2 – Calculer les contraintes
+## Étape 2 – Contraintes dans chaque moitié
 
-### Ce que donne le logiciel
+Calculez les contraintes avec votre chiffrier, comme à la [séance 2](seance-2.qmd), pour la moitié à trois dalles puis pour la moitié à une dalle. Comparez chaque maximum à 180 MPa.
 
-Le calcul éléments finis donne les déplacements aux nœuds. Pour remonter aux contraintes, le logiciel fait une étape de post-traitement (*stress recovery*). Pour chaque élément `CBAR`, il calcule les efforts aux extrémités, puis applique les formules de la résistance des matériaux :
-
-- **Contraintes normales** (effort axial et flexion) : calculées aux 4 points `C`, `D`, `E` et `F` de la carte `PBAR`, et rapportées dans le tableau des contraintes :
-  $$\sigma_{xx} = \frac{F_x}{A} - \frac{M_z\,y}{I_z} - \frac{M_y\,z}{I_y}$$
-- **Torsion et effort tranchant** : **pas calculés**. Ces contraintes dépendent de la forme exacte de la section, que le logiciel ne connaît pas : il ne dispose que de `A`, `I1`, `I2` et `J`. C'est à vous de les calculer à partir des efforts du `.F06`.
-
-### Où chercher le maximum
-
-Dans notre modèle, $T_x$, $T_y$ et $R_z$ sont bloqués partout. Les poutres ne subissent donc qu'un moment de flexion (deux pour les HSS de l'exercice E), un effort tranchant et un couple de torsion. Pour ce chargement, les contraintes sont maximales soit sur les **fibres extérieures** (semelles), soit sur la **fibre neutre** (âme). Il suffit d'évaluer ces deux familles de points.
-
-### Les formules utiles
-
-**Torsion.**
-
-| Section fermée (bogie, 2 MC 460, HSS) | Section ouverte (S 460, W 460) |
-|---|---|
-| $\tau_{x\theta} = \dfrac{T}{2\,A_m\,t}$, avec $A_m$ l'aire enfermée par la ligne moyenne | $\tau_{x\theta} = \dfrac{T\,t}{J}$ |
-
-où $t$ est l'épaisseur à l'endroit où l'on évalue la contrainte.
-
-**Effort tranchant**, dans la semelle ($\tau_{xz}$) et dans l'âme ($\tau_{xy}$) : $\tau = \dfrac{V\,Q}{I_z\,t}$, avec $Q$ le premier moment de section et $t$ l'épaisseur totale coupée.
-
-| Section | $Q_\text{semelle}$ | $t_\text{semelle}$ | $Q_\text{âme}$ | $t_\text{âme}$ |
-|---|---|---|---|---|
-| Bogie | $b_1 t_1 \dfrac{d + t_1}{2}$ | $2 t_1$ | $b_1 t_1 \dfrac{d + t_1}{2} + 2 b_2 t_2 \dfrac{d - t_2}{2} + w\left(\dfrac{d}{2} - t_2\right)^2$ | $2 w$ |
-| 2 MC 460 et HSS | $2 (b - w)\, t\, \dfrac{d - t}{2}$ | $2 t$ | $2 b t \dfrac{d - t}{2} + 2 w \dfrac{1}{2}\left(\dfrac{d - 2t}{2}\right)^2$ | $2 w$ |
-| S 460 et W 460 | $\dfrac{b - w}{2}\, t\, \dfrac{d - t}{2}$ | $t$ | $b t \dfrac{d - t}{2} + \dfrac{w}{2}\left(\dfrac{d}{2} - t\right)^2$ | $w$ |
-
-: {tbl-colwidths="[16,22,10,42,10]"}
-
-Pour le bogie, $b_1 \times t_1$ est la plaque de recouvrement ($240 \times 19$ mm), $b_2$ et $t_2$ la semelle du MC 460 × 86.
-
-::: {.callout-note collapse="true"}
-## Dimensions des sections (cliquer pour afficher)
-
-{{< include _profils-mc.qmd >}}
-
-{{< include _profils-i.qmd >}}
-
-{{< include _profils-hss.qmd >}}
-
-{{< include _formules-bogie.qmd >}}
-:::
-
-**Contrainte équivalente de Tresca.**
-
-- Dans la semelle (fibre extérieure) : $\sigma_\text{Tresca} = \sqrt{\sigma_{xx}^2 + 4\,(\tau_{x\theta} + \tau_{xz})^2}$
-- Dans l'âme (fibre neutre, où $\sigma_{xx} = 0$) : $\sigma_\text{Tresca} = 2\,(\tau_{x\theta} + \tau_{xy})$
-
-### La poutre sur le plan de symétrie
-
-La poutre 51 (PBAR 15) est une « demi-poutre » de calcul : ses propriétés valent la moitié de celles d'une S 460 × 81, et elle reprend la moitié des efforts. Pour obtenir les contraintes dans la **vraie** poutre, au milieu de la structure, faites l'une ou l'autre de ces deux choses :
-
-- multipliez par 2 les efforts donnés par le logiciel, puis utilisez les propriétés d'une S 460 × 81 complète ;
-- ou gardez les efforts, et utilisez les propriétés de section divisées par 2.
-
-### La procédure
-
-Pour chaque exercice :
-
-1. Pour chaque type de section, calculez les quantités géométriques des formules ci-dessus : $I_z$, $Q$, épaisseurs, $A_m$ ou $J$.
-2. Pour chaque élément :
-   a. relevez les efforts aux extrémités (tableau des efforts dans les poutres) ;
-   b. calculez les contraintes aux points les plus sollicités (fibres extérieures et fibre neutre) ;
-   c. calculez la contrainte équivalente de Tresca en ces points.
-3. Identifiez l'élément et le nœud où la contrainte de Tresca est maximale, et comparez-la à 180 MPa.
-
-Le chiffrier téléchargeable organise ce calcul. Collez-y le tableau des efforts dans les poutres de votre `.F06`, puis complétez les propriétés de section et les points de contraintes. Les valeurs qu'il contient sont un exemple : remplacez-les par les vôtres.
-
-::: {.callout-tip}
-## Coller un tableau du .F06 dans le tableur
-Le `.F06` est un fichier texte en colonnes de largeur fixe. Pour répartir un tableau collé dans les cellules : onglet *Données*, *Convertir*, *Largeur fixe*, puis *Terminer*.
+::: {.callout-warning}
+## Combinez les efforts, pas les contraintes de Tresca
+Additionnez ou soustrayez d'abord les **efforts** des deux calculs, poutre par poutre, puis collez le résultat dans le chiffrier. La contrainte équivalente de Tresca n'est pas une fonction linéaire des efforts : on ne peut pas superposer les contraintes de Tresca de deux calculs.
 :::
 
 # Vérifier vos résultats
@@ -212,8 +141,6 @@ Le `.F06` est un fichier texte en colonnes de largeur fixe. Pour répartir un ta
 - **Votre décomposition** : appliquez-la au chargement de l'exercice A, avec les mêmes deux calculs. La partie antisymétrique doit donner des déplacements nuls, et la partie symétrique doit redonner les résultats de l'exercice A.
 - **Équilibre** : pour chaque moitié, la somme des réactions doit égaler la somme des charges de cette moitié.
 - **Ordre de grandeur** : la moitié à trois dalles doit fléchir davantage que dans l'exercice A, et la moitié à une dalle moins.
-- **Contraintes normales** : refaites à la main le calcul de $\sigma_{xx}$ pour un élément : vous devez retrouver la valeur du tableau des contraintes du `.F06`.
-- **Effort tranchant** : pour des poutres longues, les contraintes dues à l'effort tranchant doivent rester faibles devant les autres.
 
 # Préparer l'oral
 
@@ -222,9 +149,8 @@ Le `.F06` est un fichier texte en colonnes de largeur fixe. Pour répartir un ta
 - le principe de superposition, et la décomposition de votre chargement, cas par cas ;
 - les conditions de symétrie et d'antisymétrie, et leur sens physique ;
 - le comportement du plan de symétrie dans chacun des cas ;
-- ce que le logiciel calcule, et ne calcule pas, comme contraintes dans un élément `CBAR` ;
-- le choix des points où vous évaluez les contraintes, et le critère de Tresca.
+- ce que l'on peut superposer (déplacements, efforts) et ce que l'on ne peut pas superposer (contraintes équivalentes).
 
 # Crédits
 
-Sujet original : M. Lévesque et L. Marchand (2009), révisions 2015 à 2020. Aide au post-traitement des contraintes et FAQ sur les combinaisons de cas de chargement : équipe enseignante de MEC8470. Voir [CREDITS.md](../CREDITS.md).
+Sujet original : M. Lévesque et L. Marchand (2009), révisions 2015 à 2020. FAQ sur les combinaisons de cas de chargement : équipe enseignante de MEC8470. Voir [CREDITS.md](../CREDITS.md).

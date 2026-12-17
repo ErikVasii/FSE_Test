@@ -1,5 +1,5 @@
 ---
-title: "TP1 – Séance 2 : renforcer la zone critique en torsion"
+title: "TP1 – Séance 2 : contraintes et renforcement de la zone critique"
 subtitle: "MEC8470 – Éléments finis en mécanique du solide"
 lang: fr
 author: "Voir CREDITS.md"
@@ -24,9 +24,9 @@ from _tp1 import *
 ::: {.callout-note}
 ## En bref
 - **Durée** : 1 séance (séance 2 du TP1)
-- **Exercices** : E et F
+- **Exercices** : contraintes des exercices A à D, puis E et F
 - **Travail** : en équipe
-- **Logiciel** : MYSTRAN
+- **Logiciel** : MYSTRAN, et un tableur pour les contraintes
 - **Évaluation** : oral
 :::
 
@@ -34,6 +34,8 @@ from _tp1 import *
 
 À la fin de cette séance, vous serez capable de :
 
+- calculer les contraintes dans une poutre à partir des efforts du `.F06` ;
+- identifier le point le plus sollicité de la structure avec le critère de Tresca ;
 - ajouter des nœuds et des éléments à un modèle existant ;
 - définir une poutre qui fléchit dans deux plans (carte `PBAR` complète, 4 points de contraintes) ;
 - choisir l'orientation d'une poutre et la décaler par rapport à ses nœuds (excentricités) ;
@@ -41,6 +43,8 @@ from _tp1 import *
 - imposer une relation entre degrés de liberté avec une carte `MPC`.
 
 # Mise en situation
+
+La question de la séance : **la structure tient-elle, et que gagne-t-on à la renforcer ?** On calcule d'abord les contraintes dans la structure saine et dans la structure défaillante. Elles ne doivent pas dépasser la contrainte en service maximale autorisée, **180 MPa**. On renforce ensuite la zone critique.
 
 La séance 1 l'a montré : la zone délimitée par les nœuds 12, 13, 21 et 20 est critique. Les forces appliquées y créent un couple de torsion autour de l'axe $x$, et la flèche au nœud 27 dépend fortement de la rigidité en torsion de cette zone.
 
@@ -51,19 +55,22 @@ Deux solutions permettent de rigidifier cette zone :
 - ajouter des **diagonales**, qui bloquent la déformation en cisaillement du quadrilatère (exercice E, cette séance) ;
 - souder des **plaques** dessus et dessous (exercices H à J, séance 4).
 
-L'exercice F calcule la meilleure performance possible : une zone **infiniment rigide** en torsion. Ce résultat sert de borne pour juger l'efficacité des deux solutions.
+L'exercice F représente un cas idéal : une zone **infiniment rigide** en torsion. Ce résultat sert de référence pour juger l'efficacité des deux solutions.
 
 # Préparation
 
 ## Notions à revoir
 
+- Les contraintes dans une poutre : flexion, torsion des sections ouvertes et fermées, effort tranchant ($\tau = VQ/(It)$), critère de Tresca.
 - Rigidité en torsion des sections ouvertes et fermées.
 - Flambement d'Euler : $P_{cr} = \dfrac{\pi^2 E I_\text{min}}{(KL)^2}$.
 - Le repère local de l'élément `CBAR` ([séance 1](seance-1.qmd), étape 4).
 
 ## Fichiers
 
-Partez de votre fichier de l'exercice A (configuration initiale).
+Reprenez les fichiers `.F06` de la séance 1. Pour les exercices E et F, partez de votre fichier de l'exercice A (configuration initiale).
+
+[Télécharger le chiffrier de calcul des contraintes](fichiers-etudiants/MEC8470_TP1_calcul_contraintes_demo.xlsx){.btn .btn-outline-primary download="MEC8470_TP1_calcul_contraintes_demo.xlsx"}
 
 ## Données de référence
 
@@ -75,7 +82,100 @@ Valeurs du design étudié :
 
 # Démarche
 
-## Étape 1 – Exercice E : ajouter des diagonales HSS
+## Étape 1 – Calculer les contraintes des exercices A à D
+
+### Ce que donne le logiciel
+
+Le calcul éléments finis donne les déplacements aux nœuds. Pour remonter aux contraintes, le logiciel fait une étape de post-traitement (*stress recovery*). Pour chaque élément `CBAR`, il calcule les efforts aux extrémités, puis applique les formules de la résistance des matériaux :
+
+- **Contraintes normales** (effort axial et flexion) : calculées aux 4 points `C`, `D`, `E` et `F` de la carte `PBAR`, et rapportées dans le tableau des contraintes :
+  $$\sigma_{xx} = \frac{F_x}{A} - \frac{M_z\,y}{I_z} - \frac{M_y\,z}{I_y}$$
+- **Torsion et effort tranchant** : **pas calculés**. Ces contraintes dépendent de la forme exacte de la section, que le logiciel ne connaît pas : il ne dispose que de `A`, `I1`, `I2` et `J`. C'est à vous de les calculer à partir des efforts du `.F06`.
+
+Le tableau des contraintes du `.F06` a la forme suivante (extrait pour le design original). Il donne les contraintes normales aux points `C` (`SA1`, `SB1`) et `D` (`SA2`, `SB2`) définis dans la carte `PBAR`, aux extrémités A et B.
+
+```{python}
+#| output: asis
+bloc(extrait_contraintes_barres(3))
+```
+
+::: {.callout-note}
+## Noms des tableaux : MYSTRAN et Nastran
+L'aide au calcul et le chiffrier des contraintes utilisent les noms de Nastran. Les correspondances sont les suivantes : `FORCES IN BAR ELEMENTS` correspond à `ELEMENT ENGINEERING FORCES … BAR`, `STRESSES IN BAR ELEMENTS` à `ELEMENT STRESSES … BAR`, et `LOAD VECTOR` à `APPLIED FORCES`. L'ordre des colonnes est le même.
+:::
+
+### Où chercher le maximum
+
+Dans notre modèle, $T_x$, $T_y$ et $R_z$ sont bloqués partout. Les poutres ne subissent donc qu'un moment de flexion (deux pour les HSS de l'exercice E), un effort tranchant et un couple de torsion. Pour ce chargement, les contraintes sont maximales soit sur les **fibres extérieures** (semelles), soit sur la **fibre neutre** (âme). Il suffit d'évaluer ces deux familles de points.
+
+### Les formules utiles
+
+**Torsion.**
+
+| Section fermée (bogie, 2 MC 460, HSS) | Section ouverte (S 460, W 460) |
+|---|---|
+| $\tau_{x\theta} = \dfrac{T}{2\,A_m\,t}$, avec $A_m$ l'aire enfermée par la ligne moyenne | $\tau_{x\theta} = \dfrac{T\,t}{J}$ |
+
+où $t$ est l'épaisseur à l'endroit où l'on évalue la contrainte.
+
+**Effort tranchant**, dans la semelle ($\tau_{xz}$) et dans l'âme ($\tau_{xy}$) : $\tau = \dfrac{V\,Q}{I_z\,t}$, avec $Q$ le premier moment de section et $t$ l'épaisseur totale coupée.
+
+| Section | $Q_\text{semelle}$ | $t_\text{semelle}$ | $Q_\text{âme}$ | $t_\text{âme}$ |
+|---|---|---|---|---|
+| Bogie | $b_1 t_1 \dfrac{d + t_1}{2}$ | $2 t_1$ | $b_1 t_1 \dfrac{d + t_1}{2} + 2 b_2 t_2 \dfrac{d - t_2}{2} + w\left(\dfrac{d}{2} - t_2\right)^2$ | $2 w$ |
+| 2 MC 460 et HSS | $2 (b - w)\, t\, \dfrac{d - t}{2}$ | $2 t$ | $2 b t \dfrac{d - t}{2} + 2 w \dfrac{1}{2}\left(\dfrac{d - 2t}{2}\right)^2$ | $2 w$ |
+| S 460 et W 460 | $\dfrac{b - w}{2}\, t\, \dfrac{d - t}{2}$ | $t$ | $b t \dfrac{d - t}{2} + \dfrac{w}{2}\left(\dfrac{d}{2} - t\right)^2$ | $w$ |
+
+: {tbl-colwidths="[16,22,10,42,10]"}
+
+Pour le bogie, $b_1 \times t_1$ est la plaque de recouvrement ($240 \times 19$ mm), $b_2$ et $t_2$ la semelle du MC 460 × 86. Pour le HSS, $b$ est la demi-largeur du tube.
+
+::: {.callout-note collapse="true"}
+## Dimensions des sections (cliquer pour afficher)
+
+{{< include _profils-mc.qmd >}}
+
+{{< include _profils-i.qmd >}}
+
+{{< include _profils-hss.qmd >}}
+
+{{< include _formules-bogie.qmd >}}
+:::
+
+**Contrainte équivalente de Tresca.**
+
+- Dans la semelle (fibre extérieure) : $\sigma_\text{Tresca} = \sqrt{\sigma_{xx}^2 + 4\,(\tau_{x\theta} + \tau_{xz})^2}$
+- Dans l'âme (fibre neutre, où $\sigma_{xx} = 0$) : $\sigma_\text{Tresca} = 2\,(\tau_{x\theta} + \tau_{xy})$
+
+### La poutre sur le plan de symétrie
+
+La poutre 51 (PBAR 15) est une « demi-poutre » de calcul : ses propriétés valent la moitié de celles d'une S 460 × 81, et elle reprend la moitié des efforts. Pour obtenir les contraintes dans la **vraie** poutre, au milieu de la structure, faites l'une ou l'autre de ces deux choses :
+
+- multipliez par 2 les efforts donnés par le logiciel, puis utilisez les propriétés d'une S 460 × 81 complète ;
+- ou gardez les efforts, et utilisez les propriétés de section divisées par 2.
+
+### La procédure
+
+1. **À la main, une seule fois.** Pour l'exercice A, calculez la contrainte de Tresca à l'extrémité de la poutre 15 située au nœud 21, dans la semelle et dans l'âme.
+2. **Avec le chiffrier.** Collez-y le tableau des efforts dans les poutres de l'exercice A et complétez les propriétés des autres sections : les cellules jaunes sont à remplir. Celles de la poutre 1 (bogie) sont données en exemple : retrouvez-les d'abord pour vérifier votre méthode. Calculez $Q$ et les épaisseurs avec les formules ci-dessus. Pour le 2 MC 460, $A$, $I_z$, $J$ et $A_m$ sont déjà calculés depuis la séance 1. Pour les autres sections, $A$, $I_z$ et $J$ sont dans les cartes `PBAR` du fichier. Le chiffrier doit redonner votre calcul à la main.
+3. **Pour l'exercice D**, qui cumule les deux défaillances, remplacez seulement les efforts. Les exercices B et C sont facultatifs.
+4. Pour chaque exercice, relevez la contrainte de Tresca maximale, la poutre et le nœud où elle est atteinte, et comparez-la à 180 MPa.
+
+::: {.callout-tip}
+## Coller un tableau du .F06 dans le tableur
+Le `.F06` est un fichier texte en colonnes de largeur fixe. Pour répartir un tableau collé dans les cellules : onglet *Données*, *Convertir*, *Largeur fixe*, puis *Terminer*. Si votre tableur utilise la virgule décimale, indiquez à la dernière étape (*Avancé*) que le séparateur décimal du fichier est le point.
+:::
+
+### Votre tableau de bord
+
+Tenez à jour un tableau, une ligne par exercice, jusqu'à la fin du TP1. Il vous servira de support à l'oral.
+
+| Exercice | Flèche au nœud 27 (mm) | Tresca maximale (MPa) | Poutre et nœud | 180 MPa respectés ? |
+|---|---|---|---|---|
+| A | | | | |
+| … | | | | |
+
+## Étape 2 – Exercice E : ajouter des diagonales HSS
 
 L'idée est de créer l'équivalent d'une section « fermée », qui devrait offrir une grande rigidité en torsion (@fig-diagonales).
 
@@ -117,15 +217,19 @@ CBAR, EID, PID, GA, GB, X1, X2, X3,
 
 Par exemple, pour une poutre dont l'axe neutre est 40 mm au-dessus de ses deux nœuds : `W3A = W3B = 40.0`, les autres composantes étant nulles. Pour trouver votre décalage, comparez les hauteurs des poutres sur lesquelles reposent les diagonales, puis ajoutez la demi-hauteur du tube dans l'orientation choisie.
 
+### Calculer les contraintes
+
+Ajoutez les éléments 70, 71 et 80 à 83 au chiffrier, avec les propriétés et les 4 points de contrainte du HSS. Relevez la contrainte de Tresca maximale de la structure et comparez-la à celle de l'exercice A.
+
 ### Vérifier le flambement
 
-Parmi les diagonales, certaines travaillent en compression. Il faut s'assurer qu'elle ne flambe pas. En première approximation, utilisez la formule d'Euler avec des conditions rotule-rotule ($K = 1$), très conservatrice :
+Parmi les diagonales, certaines travaillent en compression. Il faut s'assurer qu'elles ne flambent pas. Cette vérification ne demande aucun nouveau calcul dans MYSTRAN : faites-la pour préparer l'oral. En première approximation, utilisez la formule d'Euler avec des conditions rotule-rotule ($K = 1$), très conservatrice :
 
 $$P_{cr} = \frac{\pi^2 E I_\text{min}}{(K L)^2}$$
 
-Comparez $P_{cr}$ à l'effort axial de compression lu dans le tableau des efforts. Vérifiez aussi que la limite d'écoulement n'est pas atteinte dans les diagonales.
+Comparez $P_{cr}$ à l'effort axial de compression lu dans le tableau des efforts. Vérifiez aussi que la contrainte de 180 MPa n'est pas dépassée dans les diagonales.
 
-## Étape 2 – Exercice F : zone infiniment rigide en torsion
+## Étape 3 – Exercice F : zone infiniment rigide en torsion
 
 On veut simuler une zone 12-13-21-20 infiniment rigide en torsion.
 
@@ -152,9 +256,13 @@ Une carte `MPC` doit être activée dans la section *case control*, comme les co
 La ligne de suite d'une carte `MPC` commence par **un champ vide** avant le troisième nœud. Avec MYSTRAN, si ce champ manque, le fichier est refusé : les messages d'erreur signalent un réel trouvé là où un entier était attendu.
 :::
 
+Calculez ensuite les contraintes avec le chiffrier et complétez votre tableau de bord.
+
 # Vérifier vos résultats
 
-- **Effet du renforcement** : la flèche au nœud 27 doit diminuer de l'exercice A à l'exercice E, puis de l'exercice E à l'exercice F. L'exercice F est une borne : aucun renforcement ne peut faire mieux.
+- **Contraintes normales** : refaites à la main le calcul de $\sigma_{xx}$ pour un élément : vous devez retrouver la valeur du tableau des contraintes du `.F06`.
+- **Effort tranchant** : pour des poutres longues, les contraintes dues à l'effort tranchant doivent rester faibles devant les autres.
+- **Effet du renforcement** : la flèche au nœud 27 doit diminuer de l'exercice A à l'exercice E, puis de l'exercice E à l'exercice F.
 - **Diagonales** : les diagonales 80 à 83 doivent reprendre des efforts axiaux importants. La diagonale du dessus et celle du dessous qui relient les mêmes nœuds doivent avoir des efforts de signes opposés (l'une tendue, l'autre comprimée) : en torsion, le flux de cisaillement circule en sens inverse dans la face supérieure et la face inférieure.
 - **Excentricités** : dans l'écho du `.F06`, vérifiez que les excentricités sont identiques aux deux extrémités de chaque diagonale.
 - **Relation MPC** : à partir des déplacements `T3` des nœuds 12, 13, 20 et 21, calculez les deux rotations $\theta_x$ : elles doivent être égales.
@@ -163,6 +271,8 @@ La ligne de suite d'une carte `MPC` commence par **un champ vide** avant le troi
 
 À l'oral, on vous demandera d'expliquer vos choix de modélisation et vos résultats. Soyez prêts à discuter des points suivants :
 
+- ce que le logiciel calcule, et ne calcule pas, comme contraintes dans un élément `CBAR` ;
+- le choix des points où vous évaluez les contraintes, et le critère de Tresca ;
 - la rigidité en torsion des sections ouvertes et fermées ;
 - vos choix d'orientation et d'excentricité pour les diagonales, et leur justification ;
 - les hypothèses de votre vérification au flambement ;
@@ -170,4 +280,4 @@ La ligne de suite d'une carte `MPC` commence par **un champ vide** avant le troi
 
 # Crédits
 
-Sujet original : M. Lévesque et L. Marchand (2009), révisions 2015 à 2020. Diapositives sur la rigidité en torsion : M. Lévesque, éd. M. Moeini et O. Lampron (2020). Voir [CREDITS.md](../CREDITS.md).
+Sujet original : M. Lévesque et L. Marchand (2009), révisions 2015 à 2020. Diapositives sur la rigidité en torsion : M. Lévesque, éd. M. Moeini et O. Lampron (2020). Aide au post-traitement des contraintes : équipe enseignante de MEC8470. Voir [CREDITS.md](../CREDITS.md).
