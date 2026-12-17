@@ -172,7 +172,7 @@ La poutre 51 (PBAR 15) est une « demi-poutre » de calcul : ses propriétés va
 ### La procédure
 
 1. **À la main, une seule fois.** Pour l'exercice A, calculez la contrainte de Tresca à l'extrémité de la poutre 15 située au nœud 21, dans la semelle et dans l'âme.
-2. **Avec le chiffrier.** Collez-y le tableau des efforts dans les poutres de l'exercice A et complétez les propriétés de section. Celles du 2 MC 460 ($A$, $I_z$, $J$, $A_m$) sont déjà calculées depuis la séance 1. Le chiffrier doit redonner votre calcul à la main. Les valeurs qu'il contient au départ sont un exemple : remplacez-les par les vôtres.
+2. **Avec le chiffrier.** Collez-y le tableau des efforts dans les poutres de l'exercice A et complétez les propriétés de section : les cellules jaunes sont à remplir. Celles du 2 MC 460 ($A$, $I_z$, $J$, $A_m$) sont déjà calculées depuis la séance 1. Le chiffrier doit redonner votre calcul à la main.
 3. **Pour l'exercice D**, qui cumule les deux défaillances, remplacez seulement les efforts. Les exercices B et C sont facultatifs.
 4. Pour chaque exercice, relevez la contrainte de Tresca maximale, la poutre et le nœud où elle est atteinte, et comparez-la à 180 MPa.
 

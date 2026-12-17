@@ -167,40 +167,94 @@ Pour chacun des exercices H, I et J, calculez les contraintes dans les poutres a
 
 ## Étape 5 – Analyse de convergence avec un agent IA
 
-Jusqu'ici, vous avez tout fait à la main. Vous savez donc reconnaître un modèle juste : c'est ce qui permet de déléguer une tâche répétitive à un agent IA, et de vérifier son travail. La question : **le maillage 3 × 2 des plaques était-il assez fin ?** Partez de votre exercice J, une fois validé.
+Jusqu'ici, vous avez tout fait à la main. Vous savez donc reconnaître un modèle juste : c'est ce qui permet de déléguer une tâche répétitive à un agent IA, et de vérifier son travail. La question : **le maillage 3 × 2 des plaques était-il assez fin ?**
 
-| | Qui | Quoi |
+Partez de votre exercice J, une fois validé. On compare trois maillages. À chaque raffinement, on divise par 2 la taille des éléments des plaques, dans les deux directions :
+
+| Maillage | Division | Éléments par plaque |
 |---|---|---|
-| 1 | Vous | Prédisez l'effet d'un maillage plus fin sur la flèche au nœud 27 |
-| 2 | Agent | Écrit un script Python qui subdivise les plaques et crée un nouveau `.dat` à partir du vôtre |
-| 3 | Vous | Validez le script avec le maillage 3 × 2 : il doit redonner **votre** flèche de l'exercice J. Sinon, ne raffinez pas |
-| 4 | Agent | Génère les maillages 6 × 4, puis 12 × 8 |
-| 5 | Vous | Vérifiez les modèles, tracez la flèche en fonction du nombre de nœuds et concluez |
+| M1, l'original | 1 | 3 × 2 |
+| M2 | 2 | 6 × 4 |
+| M3 | 4 | 12 × 8 |
 
-: {tbl-colwidths="[5,15,80]"}
+Avant de commencer, **prédisez** : la flèche au nœud 27 va-t-elle augmenter, diminuer ou rester stable ?
 
-Faites au moins les lignes 1 à 3 pendant la séance. Terminez les autres en préparation de l'oral.
+### Procédure avec l'agent
 
-Les plaques sont des rectangles : une simple boucle suffit à calculer les nœuds et les éléments, sans logiciel de maillage. Demandez aussi à l'agent de tracer le maillage, avec les numéros des nœuds, pour pouvoir le contrôler visuellement.
-
-::: {.callout-tip}
-## Donner le contexte à l'agent
-Placez ce texte dans un fichier `AGENTS.md`, dans le dossier de votre modèle, et complétez-le au besoin :
+**1. Donnez le contexte.** Placez `TP1_J.dat` dans un nouveau dossier. Ajoutez-y un fichier `AGENTS.md` qui contient :
 
 ```default
 - Unités : N, mm, MPa. Solveur : MYSTRAN.
-- Partir de mon fichier TP1_J.dat, déjà validé.
-- Ne jamais modifier ce fichier : créer une copie.
+- TP1_J.dat est mon modèle validé. Ne jamais le modifier.
 - Plaques : CQUAD4, maillage structuré, sans triangles.
-- Après chaque calcul : lire les erreurs et les avertissements
-  du .F06 et du .ERR, puis donner la flèche au nœud 27.
+- Après chaque calcul, lire les erreurs et les avertissements
+  du .F06 et du .ERR.
 - Proposer un plan et attendre mon accord avant d'écrire du code.
 ```
-:::
 
-::: {.callout-warning}
-## L'agent propose, vous vérifiez
-Un modèle faux peut se résoudre sans aucun message d'erreur. Avant de faire confiance à un résultat, relisez le fichier généré avec les mêmes questions que pour votre propre modèle : nœuds, éléments, liaisons, appuis, charges.
+**2. Faites-lui lire le modèle.** Ouvrez l'agent dans ce dossier et demandez :
+
+```default
+Lis TP1_J.dat et résume le modèle : nœuds, éléments, liaisons,
+blocages et charges. N'écris aucun fichier.
+```
+
+Corrigez-le si son résumé ne correspond pas à votre modèle.
+
+**3. Demandez le script.**
+
+```default
+Écris un script Python, raffiner.py, qui lit TP1_J.dat et divise
+chaque élément des plaques par n dans chaque direction.
+Il écrit un nouveau fichier TP1_J_n1.dat, TP1_J_n2.dat ou
+TP1_J_n4.dat, selon n. Le reste de la structure doit garder
+le même comportement. Montre-moi d'abord ton plan.
+```
+
+Lisez le plan avant de l'accepter : que deviennent les nœuds du bord des plaques ?
+
+**4. Validez avec n = 1.**
+
+```default
+Lance n = 1 dans MYSTRAN et donne la flèche T3 au nœud 27.
+```
+
+Vous devez retrouver **votre** flèche de l'exercice J. Sinon, ne raffinez pas : trouvez l'erreur.
+
+**5. Lancez les trois maillages.**
+
+```default
+Lance n = 1, 2 et 4. Pour chaque maillage, donne dans un tableau
+la flèche au nœud 27 et le nombre de cartes GRID, CQUAD4, CBAR,
+RBE2 et SPC1. Trace aussi le maillage des plaques.
+```
+
+**6. Vérifiez vous-même.** Un modèle faux peut se résoudre sans aucun message d'erreur. Pour chaque type de carte, expliquez pourquoi le nombre change, ou pourquoi il ne change pas, d'un maillage à l'autre. Ouvrez ensuite `TP1_J_n2.dat` et contrôlez quelques lignes.
+
+Faites au moins les étapes 1 à 4 pendant la séance. Terminez les autres en préparation de l'oral.
+
+### Comparer les trois maillages
+
+L'écart relatif entre un maillage et le précédent s'écrit :
+
+$$\varepsilon_i = \left|\frac{u_i - u_{i-1}}{u_i}\right| \times 100\ \%$$
+
+où $u_i$ est la flèche au nœud 27 obtenue avec le maillage $i$. Remplissez le tableau à partir des `.F06` :
+
+| Maillage | Nombre de nœuds | Flèche au nœud 27 (mm) | Écart $\varepsilon$ (%) |
+|---|---|---|---|
+| M1 | | | – |
+| M2 | | | |
+| M3 | | | |
+
+Tracez la flèche en fonction du nombre de nœuds, puis concluez :
+
+- Pour ce TP, on considère que la flèche a convergé si l'écart entre M2 et M3 est inférieur à **1 %**.
+- Si l'écart ne diminue pas, ou s'il reste élevé, cherchez d'abord une erreur dans les modèles raffinés avant de raffiner davantage.
+
+::: {.callout-note}
+## Un écart, pas une erreur exacte
+On ne connaît pas la solution exacte. L'écart entre deux maillages mesure la sensibilité du résultat à la taille des éléments. Il ne dit rien des autres hypothèses du modèle : liaisons, appuis, charges.
 :::
 
 ## Bonus – Une déformée plus naturelle
